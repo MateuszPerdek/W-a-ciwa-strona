@@ -1,3 +1,4 @@
+/* © 2026 Mateusz Perdek, Gabinety CBT Młyńska. Wszelkie prawa zastrzeżone. Kopiowanie i rozpowszechnianie bez pisemnej zgody autora zabronione. */
 /* Moja Mapa – ćwiczenia i dzienniki, pogrupowane według etapów terapii.
    Typy pól: text, area, scale (0–10), pct (0–100%), chips (wielokrotny wybór), choice (jeden wybór),
    num (liczba z jednostką), sec (nagłówek kroku).

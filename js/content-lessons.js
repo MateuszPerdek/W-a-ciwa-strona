@@ -1,3 +1,4 @@
+/* © 2026 Mateusz Perdek, Gabinety CBT Młyńska. Wszelkie prawa zastrzeżone. Kopiowanie i rozpowszechnianie bez pisemnej zgody autora zabronione. */
 /* Moja Mapa – treści edukacyjne (ścieżka wiedzy w etapach)
    Każda lekcja: id, etap, tytul, min (czas czytania), opis, html, cwiczenia (powiązane ćwiczenia). */
 

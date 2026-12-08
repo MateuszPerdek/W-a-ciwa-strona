@@ -4,10 +4,13 @@
 const CONFIG = {
   nazwa: "Moja Mapa",
   gabinet: "Gabinety CBT Młyńska",
-  wersja: "2.0.0",
+  wersja: "2.2.0",
   /* Adres wersji internetowej (GitHub Pages) – potrzebny w aplikacji natywnej do tworzenia linków z zadaniami */
-  adresWWW: "https://mateuszperdek.github.io/W-a-ciwa-strona/"
+  adresWWW: "https://mateuszperdek.github.io/W-a-ciwa-strona/",
+  autor: "Mateusz Perdek, Gabinety CBT Młyńska",
+  rok: "2026"
 };
+const COPYRIGHT = `© ${CONFIG.rok} ${CONFIG.autor}. Wszelkie prawa zastrzeżone. Treści i materiały aplikacji (teksty, ćwiczenia, grafiki) są utworami chronionymi prawem autorskim i są przeznaczone wyłącznie do osobistego użytku pacjentów gabinetu. Kopiowanie, rozpowszechnianie, publikowanie i wykorzystywanie ich w całości lub w części, w tym w celach zarobkowych lub w pracy z innymi osobami, bez pisemnej zgody autora jest zabronione.`;
 
 /* Aplikacja natywna (Capacitor): iPhone / Android */
 const NATIVE = !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform());
@@ -83,7 +86,7 @@ function setHeader(title, back) {
   else b.hidden = true;
   $("#hdr-status").textContent = "";
 }
-function setTab(t) { $$(".tabbar a").forEach(a => a.classList.toggle("on", a.dataset.tab === t)); }
+function setTab(t) { const sb = document.getElementById("hdr-search"); if (sb) sb.hidden = curRoute === "szukaj"; $$(".tabbar a").forEach(a => a.classList.toggle("on", a.dataset.tab === t)); }
 const isStandalone = () => NATIVE || matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 let installEvt = null;
@@ -96,11 +99,68 @@ function render() {
   const p = h.split("/").filter(Boolean).map(decodeURIComponent);
   const main = $("#main");
   curRoute = p[0] || "start";
-  const views = { zadania: vNoweZadania, przypomnienia: vPrzypomnienia, start: vStart, wiedza: vWiedza, lekcja: vLekcja, cwiczenia: vCwiczenia, cwiczenie: vCwiczenie, wpis: vWpis, karta: vKarta, raport: vRaport, wiecej: vWiecej, terapeuta: vTerapeuta, instalacja: vInstalacja };
+  const views = { szukaj: vSzukaj, zadania: vNoweZadania, przypomnienia: vPrzypomnienia, start: vStart, wiedza: vWiedza, lekcja: vLekcja, cwiczenia: vCwiczenia, cwiczenie: vCwiczenie, wpis: vWpis, karta: vKarta, raport: vRaport, wiecej: vWiecej, terapeuta: vTerapeuta, instalacja: vInstalacja };
   (views[curRoute] || vStart)(main, p);
   window.scrollTo(0, 0);
 }
 addEventListener("hashchange", render);
+
+/* ───────── NOWOŚCI (karta na ekranie Start, znika po „Rozumiem”) ───────── */
+const NOWOSCI = {
+  id: "2026-12-przypomnienia-szukaj",
+  tytul: "Nowe: przypomnienia i wyszukiwarka",
+  tekst: "Możesz teraz sam(a) ustawić codzienne przypomnienia o ćwiczeniach: wybierz godziny, a telefon przypomni Ci o nich z kalendarza. Lupa w prawym górnym rogu pozwala szybko znaleźć lekcję, ćwiczenie albo własny wpis.",
+  przycisk: "Ustaw przypomnienia",
+  link: "#/przypomnienia"
+};
+
+/* ───────── WYSZUKIWANIE ───────── */
+const norm = t => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ł/g, "l");
+const plain = h => String(h || "").replace(/<svg[\s\S]*?<\/svg>/g, " ").replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/g, " ").replace(/\s+/g, " ").trim();
+let SEARCH_IDX = null;
+/* dopasowanie od początku słowa: „złość” nie trafia w „przeszłości” */
+const wordAt = (n, w) => { const m = n.match(new RegExp("(^|[^a-z0-9])" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))); return m ? m.index + m[1].length : -1; };
+function searchIndex() {
+  if (SEARCH_IDX) return SEARCH_IDX;
+  const L = LEKCJE.map(l => ({ typ: "lekcja", id: l.id, tytul: l.tytul, sub: etapById(l.etap).tytul, href: "#/lekcja/" + l.id, text: plain(l.html), t: norm(l.tytul + " " + l.opis + " " + plain(l.html)) }));
+  const C = CWICZENIA.map(c => { const o = c.opis || {}; const txt = [c.krotko, o.cel, o.kiedy, (o.kroki || []).join(" "), o.przyklad, (o.wskazowki || []).join(" "), c.pola.map(f => f.l + " " + (f.h || "")).join(" ")].join(" "); return { typ: "ćwiczenie", id: c.id, tytul: c.tytul, sub: etapCwById(c.etap).tytul, href: "#/cwiczenie/" + c.id, text: txt, t: norm(c.tytul + " " + txt) }; });
+  return (SEARCH_IDX = { L, C });
+}
+function snippet(text, words) {
+  const n = norm(text); let i = -1;
+  for (const w of words) { i = wordAt(n, w); if (i >= 0) break; }
+  if (i < 0) return esc(text.slice(0, 110)) + (text.length > 110 ? "…" : "");
+  const a = Math.max(0, i - 45), b = Math.min(text.length, i + 75);
+  let out = esc(text.slice(a, b));
+  return (a > 0 ? "…" : "") + out + (b < text.length ? "…" : "");
+}
+function entryText(e) {
+  const ex = exById(e.ex); if (!ex) return "";
+  return ex.pola.map(f => fmtVal(f, e.data)).filter(Boolean).join(" · ");
+}
+function vSzukaj(m, p) {
+  setHeader("Szukaj", "history"); setTab("");
+  const q0 = p[1] || "";
+  m.innerHTML = `<div class="searchbox"><input type="search" id="q" placeholder="Szukaj w lekcjach, ćwiczeniach i swoich wpisach" value="${esc(q0)}" autocomplete="off" enterkeyhint="search"></div><div id="res"></div>`;
+  const q = $("#q"), res = $("#res");
+  const run = () => {
+    const words = norm(q.value).split(/\s+/).filter(w => w.length >= 2);
+    history.replaceState(null, "", "#/szukaj/" + encodeURIComponent(q.value));
+    if (!words.length) { res.innerHTML = `<p class="empty">Wpisz co najmniej dwie litery, np. „Krytyk”, „złość”, „potrzeby”.</p>`; return; }
+    const ix = searchIndex(), hit = it => words.every(w => wordAt(it.t, w) >= 0);
+    const score = it => words.reduce((s, w) => s + (wordAt(norm(it.tytul), w) >= 0 ? 5 : 0) + 1, 0);
+    const L = ix.L.filter(hit).sort((a, b) => score(b) - score(a));
+    const C = ix.C.filter(hit).sort((a, b) => score(b) - score(a));
+    const E = S.entries.map(e => ({ e, ex: exById(e.ex), txt: entryText(e) })).filter(x => x.ex && words.every(w => wordAt(norm(x.ex.tytul + " " + x.txt), w) >= 0)).sort((a, b) => b.e.when.localeCompare(a.e.when)).slice(0, 30);
+    const block = (title, items) => items.length ? `<h2 class="h2">${title} <span class="badge">${items.length}</span></h2><div class="list">${items.join("")}</div>` : "";
+    const html = block("Ćwiczenia", C.map(it => `<a class="item" href="${it.href}"><span class="it">${esc(it.tytul)}<small>${snippet(it.text, words)}</small><small class="meta">${esc(it.sub)}</small></span>${ICON.chev}</a>`))
+      + block("Lekcje", L.map(it => `<a class="item" href="${it.href}"><span class="it">${esc(it.tytul)}<small>${snippet(it.text, words)}</small><small class="meta">${esc(it.sub)}</small></span>${ICON.chev}</a>`))
+      + block("Moje wpisy", E.map(x => `<a class="item" href="${x.ex.karta ? "#/karta/" + x.e.id : "#/wpis/" + x.ex.id + "/" + x.e.id}"><span class="it"><small class="date">${fmtDT(x.e.when)} · ${esc(x.ex.tytul)}</small>${snippet(x.txt, words)}</span>${ICON.chev}</a>`));
+    res.innerHTML = html || `<p class="empty">Nic nie znaleziono. Spróbuj innego słowa.</p>`;
+  };
+  let t; q.addEventListener("input", () => { clearTimeout(t); t = setTimeout(run, 150); });
+  run(); setTimeout(() => q.focus(), 50);
+}
 
 /* ───────── START ───────── */
 function vStart(m) {
@@ -114,6 +174,10 @@ function vStart(m) {
   const readN = order.filter(l => S.read[l.id]).length;
   let html = `<section class="hero"><div class="hero-txt"><span class="pill light">Terapia schematów</span><h1>${hello}${name}.</h1><p class="it">Twoja mapa, krok po kroku.</p><p class="small">Wiedza i ćwiczenia w jednym miejscu. Wszystko, co zapiszesz, zostaje tylko w tym telefonie.</p></div><div class="hero-art">${ART.glowa}</div><div class="hero-brand">${LOGO}<span>${esc(CONFIG.gabinet)}</span></div></section>`;
 
+  if (S.settings.nowosci !== NOWOSCI.id) {
+    html += `<div class="card news"><span class="pill">Nowość</span><b>${esc(NOWOSCI.tytul)}</b><p>${esc(NOWOSCI.tekst)}</p>
+      <div class="row"><a class="btn" href="${NOWOSCI.link}" id="news-go">${esc(NOWOSCI.przycisk)}</a><button class="btn ghost" id="news-hide">Rozumiem</button></div></div>`;
+  }
   if (!isStandalone() && !S.settings.hideInstall) {
     html += `<div class="card install"><b>Dodaj aplikację do ekranu głównego</b><p>Będzie działać jak zwykła aplikacja, także bez internetu.</p>${isIOS() ? `<p><b>Masz ją już na ekranie?</b> Otwórz ją z ikony. Tam są Twoje wpisy.</p>` : ""}
       <div class="row">${installEvt ? `<button class="btn" id="do-install">Zainstaluj</button>` : `<a class="btn" href="#/instalacja">Jak to zrobić?</a>`}<button class="btn ghost" id="hide-install">Nie teraz</button></div></div>`;
@@ -140,6 +204,9 @@ function vStart(m) {
   html += `<h2 class="h2">Szybki wpis</h2><div class="quick">${["mysli", "tryby-krytyk", "tryby-dziecko", "kolo"].map((id, i) => { const e = exById(id); return `<a href="#/wpis/${id}/nowy" class="q${i}"><b>${esc(e.tytul)}</b><small>${esc(e.czas)}</small></a>`; }).join("")}</div>`;
   html += `<a class="card week" href="#/raport"><b>Ostatnie 7 dni: ${wk} ${plural(wk, "wpis", "wpisy", "wpisów")}</b><p>Przed sesją przygotuj raport i wyślij go terapeucie.</p>${ICON.chev}</a>`;
   m.innerHTML = html;
+  const seen = () => { S.settings.nowosci = NOWOSCI.id; save(); };
+  $("#news-hide")?.addEventListener("click", () => { seen(); render(); });
+  $("#news-go")?.addEventListener("click", seen);
   $("#hide-install")?.addEventListener("click", () => { S.settings.hideInstall = true; save(); render(); });
   $("#do-install")?.addEventListener("click", async () => { installEvt.prompt(); await installEvt.userChoice; installEvt = null; render(); });
   $("#paste").onclick = pasteTasks;
@@ -455,7 +522,7 @@ ${withLessons ? `<li>Przeczytane lekcje w okresie: ${lessons.length ? lessons.ma
 ${S.tasks.items.length ? `<li>Zadania od terapeuty: ${S.tasks.items.map(id => esc(exById(id)?.tytul || lessonById(id)?.tytul || id)).join(", ")}</li>` : ""}
 </ul></div>
 ${body || "<section><p>Brak wpisów w tym okresie.</p></section>"}
-<footer>${esc(CONFIG.nazwa)} · ${esc(CONFIG.gabinet)}<br>Dokument poufny, przeznaczony wyłącznie dla terapeuty.</footer>
+<footer>${esc(CONFIG.nazwa)} · ${esc(CONFIG.gabinet)}<br>Dokument poufny, przeznaczony wyłącznie dla terapeuty.<br>© ${CONFIG.rok} ${esc(CONFIG.autor)}. Wszelkie prawa zastrzeżone.</footer>
 <script type="application/json" id="dane">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>
 </main></body></html>`;
 }
@@ -473,7 +540,7 @@ function vWiecej(m) {
     <div class="row"><button class="btn" id="bk">Zapisz kopię</button><label class="btn ghost">Wczytaj kopię<input type="file" id="imp" accept=".json,application/json" hidden></label></div>
     <p class="meta">Wpisów: ${S.entries.length} · zajęte miejsce: ${(used / 1024).toFixed(0)} KB</p></div>
   <div class="list">
-    ${NATIVE ? `<a class="item" href="#/przypomnienia"><span class="it">Przypomnienia<small>${S.reminders.filter(r => r.on).length ? S.reminders.filter(r => r.on).map(r => r.h).join(", ") : "wyłączone"}</small></span>${ICON.chev}</a>` : ""}
+    <a class="item" href="#/przypomnienia"><span class="it">Przypomnienia<small>${NATIVE ? (S.reminders.filter(r => r.on).length ? S.reminders.filter(r => r.on).map(r => r.h).join(", ") : "wyłączone") : "codzienne powiadomienia z kalendarza w telefonie"}</small></span>${ICON.chev}</a>
     ${NATIVE ? "" : `<a class="item" href="#/instalacja"><span class="it">Instalacja i działanie offline<small>Jak dodać aplikację do ekranu głównego</small></span>${ICON.chev}</a>`}
     <a class="item" href="#/terapeuta"><span class="it">Dla terapeuty<small>Tworzenie linku i kodu z zadaniami</small></span>${ICON.chev}</a>
   </div>
@@ -481,7 +548,8 @@ function vWiecej(m) {
   <p>Uwaga: wyczyszczenie danych przeglądarki albo usunięcie aplikacji usuwa też wpisy. Dlatego warto co jakiś czas zapisać kopię zapasową.</p>
   ${NATIVE ? (CONFIG.adresWWW ? `<p><a href="${esc(CONFIG.adresWWW)}polityka-prywatnosci.html" target="_blank" rel="noopener">Pełna polityka prywatności</a></p>` : "") : `<p><a href="./polityka-prywatnosci.html">Pełna polityka prywatności</a></p>`}</div>
   <button class="btn danger ghost" id="wipe">Usuń wszystkie moje dane</button>
-  <p class="meta center">${esc(CONFIG.nazwa)} ${CONFIG.wersja}<br>${esc(CONFIG.gabinet)}</p>`;
+  <div class="card"><b>Prawa autorskie</b><p>${esc(COPYRIGHT)}</p></div>
+  <p class="meta center">${esc(CONFIG.nazwa)} ${CONFIG.wersja}<br>© ${CONFIG.rok} ${esc(CONFIG.autor)}</p>`;
   $("#nm").oninput = ev => { S.settings.name = ev.target.value.trim(); save(); };
   $("#addCode").onclick = () => { if (applyTasks($("#code").value)) render(); };
   $("#clrTasks")?.addEventListener("click", () => { S.tasks = { items: [], od: null }; save(); render(); });
@@ -589,6 +657,8 @@ function vNoweZadania(m) {
 /* ───────── PRZYPOMNIENIA (tylko aplikacja natywna) ───────── */
 function vPrzypomnienia(m) {
   setHeader("Przypomnienia", "#/wiecej"); setTab("wiecej");
+  ensureReminders();
+  if (!NATIVE) return vPrzypomnieniaKalendarz(m);
   const opts = id => CWICZENIA.map(c => `<option value="${c.id}" ${c.id === id ? "selected" : ""}>${esc(c.tytul)}</option>`).join("");
   m.innerHTML = `<p class="lead">Telefon przypomni Ci o ćwiczeniu codziennie o wybranej godzinie. Dotknięcie powiadomienia otwiera nowy wpis.</p>
     <div id="rems">${S.reminders.map(r => `<div class="card rem" data-id="${r.id}">
@@ -636,6 +706,7 @@ async function scheduleReminders(ask) {
   } catch (e) { toast("Nie udało się ustawić przypomnień."); return -1; }
 }
 
+function ensureReminders() { if (!Array.isArray(S.reminders)) { S.reminders = defaultReminders(); save(); } }
 function initNative() {
   if (!NATIVE) return;
   if (!Array.isArray(S.reminders)) { S.reminders = defaultReminders(); save(); }
@@ -647,6 +718,79 @@ function initNative() {
     if (curRoute === "start") PLUG.App.exitApp(); else history.back();
   });
   scheduleReminders(false);
+}
+
+/* Wersja internetowa: przypomnienia przez kalendarz telefonu (bez serwera) */
+function vPrzypomnieniaKalendarz(m) {
+  const opts = id => CWICZENIA.map(c => `<option value="${c.id}" ${c.id === id ? "selected" : ""}>${esc(c.tytul)}</option>`).join("");
+  const apple = isIOS() || /Macintosh/.test(navigator.userAgent);
+  m.innerHTML = `<p class="lead">Ustaw godziny i ćwiczenia, a potem dodaj przypomnienia do kalendarza w telefonie. Kalendarz powiadomi Cię codziennie o tej porze, nawet gdy aplikacja jest zamknięta.</p>
+    <div id="rems">${S.reminders.map(r => `<div class="card rem" data-id="${r.id}">
+      <label class="switch"><input type="checkbox" data-k="on" ${r.on ? "checked" : ""}><span>${r.on ? "Dodam do kalendarza" : "Pomiń"}</span></label>
+      <div class="row"><input type="time" data-k="h" value="${esc(r.h)}"><select data-k="ex">${opts(r.ex)}</select></div>
+      <input type="text" data-k="txt" value="${esc(r.txt)}" placeholder="Treść przypomnienia">
+      <button type="button" class="btn ghost danger sm" data-del="${r.id}">Usuń</button></div>`).join("")}</div>
+    <button type="button" class="btn ghost" id="addRem">+ Dodaj godzinę</button>
+    <div class="card soft"><b>Dodaj zaznaczone do kalendarza</b>
+      <div class="row stack">
+        <button type="button" class="btn${apple ? "" : " ghost"}" id="calApple">Kalendarz Apple (iPhone, iPad, Mac)</button>
+        <button type="button" class="btn${apple ? " ghost" : ""}" id="calGoogle">Kalendarz Google (Android)</button>
+      </div>
+      <div id="gLinks"></div>
+      <p class="meta">iPhone: po dotknięciu przycisku wybierz „Dodaj wszystkie”. Android: dla każdej godziny otworzy się Kalendarz Google, dotknij „Zapisz”.</p></div>
+    <details class="howto"><summary>Jak zmienić lub wyłączyć przypomnienia?</summary><p>Przypomnienia są zwykłymi wydarzeniami w Twoim kalendarzu, powtarzanymi codziennie. Aby je zmienić lub usunąć, otwórz wydarzenie „Moja Mapa…” w kalendarzu i wybierz <b>Usuń wydarzenie → Usuń wszystkie przyszłe wydarzenia</b>. Potem możesz dodać nowe godziny tutaj.</p>
+    <p>Po powiadomieniu otwórz Moją Mapę <b>z ikony na ekranie</b>. Tam są Twoje wpisy.</p></details>`;
+  const box = $("#rems");
+  box.addEventListener("input", ev => {
+    const c = ev.target.closest(".rem"), k = ev.target.dataset.k; if (!c || !k) return;
+    const r = S.reminders.find(x => x.id === Number(c.dataset.id));
+    r[k] = ev.target.type === "checkbox" ? ev.target.checked : ev.target.value;
+    if (k === "on") ev.target.nextElementSibling.textContent = r.on ? "Dodam do kalendarza" : "Pomiń";
+    if (k === "ex") { const ex = exById(r.ex); if (ex) { r.txt = `${ex.tytul}: czas na krótki wpis.`; c.querySelector("[data-k=txt]").value = r.txt; } }
+    save();
+  });
+  box.addEventListener("click", ev => { const id = Number(ev.target.dataset.del); if (!id) return; S.reminders = S.reminders.filter(x => x.id !== id); save(); render(); });
+  $("#addRem").onclick = () => { const id = Math.max(0, ...S.reminders.map(r => r.id)) + 1; S.reminders.push({ id, on: true, h: "19:00", ex: "pauza", txt: "Pauza: co teraz czuję i czego potrzebuję?" }); save(); render(); };
+  const chosen = () => { const a = S.reminders.filter(r => r.on && /^\d{2}:\d{2}$/.test(r.h)); if (!a.length) toast("Zaznacz co najmniej jedną godzinę."); return a; };
+  $("#calApple").onclick = () => { const a = chosen(); if (a.length) openIcs(buildIcs(a)); };
+  $("#calGoogle").onclick = () => {
+    const a = chosen(); if (!a.length) return;
+    const links = a.map(r => ({ r, url: googleCalUrl(r) }));
+    if (links.length === 1) { window.open(links[0].url, "_blank"); return; }
+    $("#gLinks").innerHTML = `<p class="meta">Dotknij po kolei każdej godziny:</p><div class="list">${links.map(l => `<a class="item" href="${esc(l.url)}" target="_blank" rel="noopener"><span class="it">${esc(l.r.h)} · ${esc(exById(l.r.ex)?.tytul || "")}</span>${ICON.chev}</a>`).join("")}</div>`;
+  };
+}
+
+function calStart(h) {
+  const [hh, mm] = h.split(":").map(Number);
+  const d = new Date(); d.setSeconds(0, 0); d.setHours(hh, mm);
+  if (d < new Date()) d.setDate(d.getDate() + 1);
+  return d;
+}
+const icsDate = d => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+const icsEsc = s => String(s || "").replace(/\\/g, "\\\\").replace(/[,;]/g, m => "\\" + m).replace(/\n/g, "\\n");
+function buildIcs(list) {
+  const now = new Date(), stamp = now.toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+  const ev = list.map(r => {
+    const ex = exById(r.ex);
+    return ["BEGIN:VEVENT", `UID:mojamapa-${r.id}-${now.getTime()}@gabinety-cbt-mlynska`, `DTSTAMP:${stamp}`,
+      `DTSTART:${icsDate(calStart(r.h))}`, "DURATION:PT10M", "RRULE:FREQ=DAILY",
+      `SUMMARY:${icsEsc("Moja Mapa: " + (r.txt || (ex ? ex.tytul : "krótki wpis")))}`,
+      `DESCRIPTION:${icsEsc("Otwórz Moją Mapę z ikony na ekranie telefonu i zrób krótki wpis" + (ex ? ": " + ex.tytul : "") + ".")}`,
+      "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${icsEsc(r.txt || "Moja Mapa")}`, "TRIGGER:PT0M", "END:VALARM", "END:VEVENT"].join("\r\n");
+  });
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Gabinety CBT Mlynska//Moja Mapa//PL", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", ...ev, "END:VCALENDAR"].join("\r\n") + "\r\n";
+}
+function openIcs(ics) {
+  if (isIOS()) { location.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics); return; }
+  download(new Blob([ics], { type: "text/calendar" }), "Moja_Mapa_przypomnienia.ics");
+}
+function googleCalUrl(r) {
+  const ex = exById(r.ex), d = calStart(r.h), e = new Date(d.getTime() + 10 * 60000);
+  const q = new URLSearchParams({ action: "TEMPLATE", text: "Moja Mapa: " + (r.txt || (ex ? ex.tytul : "krótki wpis")),
+    dates: `${icsDate(d)}/${icsDate(e)}`, ctz: "Europe/Warsaw", recur: "RRULE:FREQ=DAILY",
+    details: "Otwórz Moją Mapę i zrób krótki wpis" + (ex ? ": " + ex.tytul : "") + (CONFIG.adresWWW ? "\n" + CONFIG.adresWWW : "") });
+  return "https://calendar.google.com/calendar/render?" + q.toString();
 }
 
 /* ───────── start ───────── */
@@ -664,5 +808,6 @@ function initNative() {
     navigator.serviceWorker.addEventListener("controllerchange", () => { if (had) $("#update").hidden = false; had = true; });
   }
   $("#update").onclick = () => location.reload();
+  $("#hdr-search").onclick = () => { location.hash = "#/szukaj/"; };
   render();
 })();
