@@ -6,7 +6,7 @@ const CONFIG = {
   gabinet: "Gabinety CBT Młyńska",
   wersja: "2.0.0",
   /* Adres wersji internetowej (GitHub Pages) – potrzebny w aplikacji natywnej do tworzenia linków z zadaniami */
-  adresWWW: ""
+  adresWWW: "https://mateuszperdek.github.io/W-a-ciwa-strona/"
 };
 
 /* Aplikacja natywna (Capacitor): iPhone / Android */
