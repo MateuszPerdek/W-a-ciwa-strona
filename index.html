@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F3EEE8">
+<meta name="description" content="Wiedza i ćwiczenia z terapii schematów. Dzienniki trybów, Koło Świadomości i raport na sesję.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Moja Mapa">
+<meta name="robots" content="noindex">
+<title>Moja Mapa – Gabinety CBT Młyńska</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="top">
+  <button id="hdr-back" class="iconbtn" aria-label="Wstecz" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <svg class="logo" viewBox="0 0 44 40" aria-hidden="true"><path d="M22 3c6 6 6.5 14 0 20.5C15.5 17 16 9 22 3z"/><path d="M5 12.5c8.5-.5 14 5.5 14 13.5-8.5.3-14-5.5-14-13.5z"/><path d="M38.5 9.5c-.5 8.5-6.5 14-14.5 14.2.2-8.4 6.3-13.9 14.5-14.2z"/><path d="M3 25.5c4 10 19 13.5 36 2.5-8 8.5-27 10.5-36-2.5z"/></svg>
+  <span id="hdr-title">Moja Mapa</span>
+  <span id="hdr-status" aria-live="polite"></span>
+</header>
+<button id="update" class="update" hidden>Dostępna nowa wersja treści – dotknij, aby odświeżyć</button>
+<main id="main"><p class="lead">Ładowanie…</p></main>
+<nav class="tabbar" aria-label="Nawigacja">
+  <a href="#/" data-tab="start"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Start</span></a>
+  <a href="#/wiedza" data-tab="wiedza"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 5v16M8 7h7M8 11h7"/></svg><span>Wiedza</span></a>
+  <a href="#/cwiczenia" data-tab="cwiczenia"><svg viewBox="0 0 24 24"><path d="M9 4h6v3H9zM7 5H5v16h14V5h-2M8 12l2.5 2.5L16 9"/></svg><span>Ćwiczenia</span></a>
+  <a href="#/raport" data-tab="raport"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Raport</span></a>
+  <a href="#/wiecej" data-tab="wiecej"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>Więcej</span></a>
+</nav>
+<div id="toast" role="status"></div>
+<script src="./js/content-lessons.js"></script>
+<script src="./js/content-exercises.js"></script>
+<script src="./js/app.js"></script>
+</body>
+</html>

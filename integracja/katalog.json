@@ -1,0 +1,603 @@
+{
+ "adres": "https://ADRES-STRONY/",
+ "aliasy": {
+  "abc": "mysli",
+  "emocja-potrzeba": "niechce",
+  "tryby": "tryby-dziecko",
+  "karta-zd": "karta"
+ },
+ "pozycje": [
+  {
+   "id": "mysli",
+   "typ": "ćwiczenie",
+   "tytul": "Dziennik myśli automatycznych",
+   "grupa": "Poznaję siebie",
+   "opis": "Klasyczny zapis ABC: zdarzenie, myśli, konsekwencje, a na końcu odpowiedź Zdrowego Dorosłego.",
+   "link": "https://ADRES-STRONY/?zadania=mysli"
+  },
+  {
+   "id": "pauza",
+   "typ": "ćwiczenie",
+   "tytul": "Pauza: emocja i potrzeba",
+   "grupa": "Poznaję siebie",
+   "opis": "Minuta, żeby sprawdzić, co czuję, gdzie to czuję i czego potrzebuję.",
+   "link": "https://ADRES-STRONY/?zadania=pauza"
+  },
+  {
+   "id": "potrzeby-tydzien",
+   "typ": "ćwiczenie",
+   "tytul": "Tygodniowe koło potrzeb",
+   "grupa": "Poznaję siebie",
+   "opis": "Raz w tygodniu: na ile zadbałem(-am) o każdą grupę potrzeb.",
+   "link": "https://ADRES-STRONY/?zadania=potrzeby-tydzien"
+  },
+  {
+   "id": "historia",
+   "typ": "ćwiczenie",
+   "tytul": "Moja historia potrzeb",
+   "grupa": "Poznaję siebie",
+   "opis": "Jednorazowa refleksja: co z moich potrzeb było zaspokajane w dzieciństwie, a czego brakowało.",
+   "link": "https://ADRES-STRONY/?zadania=historia"
+  },
+  {
+   "id": "czas",
+   "typ": "ćwiczenie",
+   "tytul": "Czas dla siebie",
+   "grupa": "Poznaję siebie",
+   "opis": "Ile czasu w ciągu dnia było naprawdę dla mnie i jak go spędziłem(-am).",
+   "link": "https://ADRES-STRONY/?zadania=czas"
+  },
+  {
+   "id": "kontakty",
+   "typ": "ćwiczenie",
+   "tytul": "Kontakty z ludźmi",
+   "grupa": "Poznaję siebie",
+   "opis": "Każdy kontakt z drugą osobą i jego bliskość w skali 0–10.",
+   "link": "https://ADRES-STRONY/?zadania=kontakty"
+  },
+  {
+   "id": "tryby-krytyk",
+   "typ": "ćwiczenie",
+   "tytul": "Dziennik trybów: Krytyk",
+   "grupa": "Rozpoznaję tryby",
+   "opis": "Łapanie głosu Krytyka: co mówi, skąd go znam, jak na mnie działa.",
+   "link": "https://ADRES-STRONY/?zadania=tryby-krytyk"
+  },
+  {
+   "id": "tryby-dziecko",
+   "typ": "ćwiczenie",
+   "tytul": "Dziennik trybów: Dziecko",
+   "grupa": "Rozpoznaję tryby",
+   "opis": "Kiedy odzywa się Wrażliwe, Rozzłoszczone lub Impulsywne Dziecko i czego potrzebuje.",
+   "link": "https://ADRES-STRONY/?zadania=tryby-dziecko"
+  },
+  {
+   "id": "tryby-ochrona",
+   "typ": "ćwiczenie",
+   "tytul": "Dziennik trybów: tryby ochronne",
+   "grupa": "Rozpoznaję tryby",
+   "opis": "Kiedy się wycofuję, odcinam, dostosowuję albo kontroluję, i przed czym to mnie chroni.",
+   "link": "https://ADRES-STRONY/?zadania=tryby-ochrona"
+  },
+  {
+   "id": "tryby-zd",
+   "typ": "ćwiczenie",
+   "tytul": "Dziennik trybów: Zdrowy Dorosły",
+   "grupa": "Rozpoznaję tryby",
+   "opis": "Codzienne chwile, w których zachowałem(-am) się jak Zdrowy Dorosły.",
+   "link": "https://ADRES-STRONY/?zadania=tryby-zd"
+  },
+  {
+   "id": "niechce",
+   "typ": "ćwiczenie",
+   "tytul": "Od „nie chcę” do „chcę”",
+   "grupa": "Rozpoznaję tryby",
+   "opis": "Od emocji, przez „nie chcę”, do „chcę” i potrzeby, która za tym stoi.",
+   "link": "https://ADRES-STRONY/?zadania=niechce"
+  },
+  {
+   "id": "stop-dziecko",
+   "typ": "ćwiczenie",
+   "tytul": "Moja chwila STOP",
+   "grupa": "Rozpoznaję tryby",
+   "opis": "Gdy coś mocno poruszy: ciało, emocja, które Dziecko i czego potrzebuje.",
+   "link": "https://ADRES-STRONY/?zadania=stop-dziecko"
+  },
+  {
+   "id": "kolo",
+   "typ": "ćwiczenie",
+   "tytul": "Koło Świadomości",
+   "grupa": "Rozpoznaję tryby",
+   "opis": "Pełne rozpisanie sytuacji: od faktów, przez pragnienia i potrzeby, do rezultatu.",
+   "link": "https://ADRES-STRONY/?zadania=kolo"
+  },
+  {
+   "id": "pdt",
+   "typ": "ćwiczenie",
+   "tytul": "Poznawczy Dziennik Trybów",
+   "grupa": "Rozpoznaję tryby",
+   "opis": "Pogłębiona analiza: pięć aspektów mnie, reakcja uzasadniona i nadmiarowa.",
+   "link": "https://ADRES-STRONY/?zadania=pdt"
+  },
+  {
+   "id": "moje-tryby",
+   "typ": "ćwiczenie",
+   "tytul": "Moja mapa trybów",
+   "grupa": "Rozpoznaję tryby",
+   "opis": "Własne nazwy i opisy moich trybów: jak wyglądają, co mówią, czego potrzebują.",
+   "link": "https://ADRES-STRONY/?zadania=moje-tryby"
+  },
+  {
+   "id": "karta",
+   "typ": "ćwiczenie",
+   "tytul": "Karta przypominająca",
+   "grupa": "Zmieniam reakcje",
+   "opis": "Gotowa odpowiedź Zdrowego Dorosłego na powracającą sytuację. Do czytania w trudnej chwili.",
+   "link": "https://ADRES-STRONY/?zadania=karta"
+  },
+  {
+   "id": "zasoby",
+   "typ": "ćwiczenie",
+   "tytul": "Zasoby Zdrowego Dorosłego",
+   "grupa": "Zmieniam reakcje",
+   "opis": "Moja lista mocnych stron, wspierających osób, sukcesów i sposobów, które pomagają.",
+   "link": "https://ADRES-STRONY/?zadania=zasoby"
+  },
+  {
+   "id": "krytyk",
+   "typ": "ćwiczenie",
+   "tytul": "Karta: granica dla Krytyka",
+   "grupa": "Zmieniam reakcje",
+   "opis": "Osiem kroków, by postawić Krytykowi granicę i zadbać o Dziecko.",
+   "link": "https://ADRES-STRONY/?zadania=krytyk"
+  },
+  {
+   "id": "dowody",
+   "typ": "ćwiczenie",
+   "tytul": "Dziennik dowodów",
+   "grupa": "Zmieniam reakcje",
+   "opis": "Codziennie zbieram fakty, które przeczą mojemu schematowi.",
+   "link": "https://ADRES-STRONY/?zadania=dowody"
+  },
+  {
+   "id": "zyski",
+   "typ": "ćwiczenie",
+   "tytul": "Zyski i koszty trybu",
+   "grupa": "Zmieniam reakcje",
+   "opis": "Uczciwy bilans: co daje mi tryb ochronny lub Krytyk, a ile mnie kosztuje.",
+   "link": "https://ADRES-STRONY/?zadania=zyski"
+  },
+  {
+   "id": "listy",
+   "typ": "ćwiczenie",
+   "tytul": "List, którego nie wyślę",
+   "grupa": "Zmieniam reakcje",
+   "opis": "List do Krytyka, do siebie z dzieciństwa albo od Zdrowego Dorosłego.",
+   "link": "https://ADRES-STRONY/?zadania=listy"
+  },
+  {
+   "id": "troska",
+   "typ": "ćwiczenie",
+   "tytul": "Codzienny gest troski",
+   "grupa": "Zmieniam reakcje",
+   "opis": "Jedna mała rzecz dziennie dla mojego Wrażliwego Dziecka.",
+   "link": "https://ADRES-STRONY/?zadania=troska"
+  },
+  {
+   "id": "bezpieczne",
+   "typ": "ćwiczenie",
+   "tytul": "Bezpieczne miejsce",
+   "grupa": "Zmieniam reakcje",
+   "opis": "Krótki dziennik praktyki ćwiczenia wyobrażeniowego „bezpieczne miejsce”.",
+   "link": "https://ADRES-STRONY/?zadania=bezpieczne"
+  },
+  {
+   "id": "interpretacja",
+   "typ": "ćwiczenie",
+   "tytul": "STOP: zmień interpretację",
+   "grupa": "Zmieniam reakcje",
+   "opis": "Gdy pierwsza interpretacja budzi silny lęk, przygnębienie lub złość.",
+   "link": "https://ADRES-STRONY/?zadania=interpretacja"
+  },
+  {
+   "id": "zlosc",
+   "typ": "ćwiczenie",
+   "tytul": "Termometr złości",
+   "grupa": "Zmieniam reakcje",
+   "opis": "Najwyższy poziom złości w ciągu dnia, wczesne sygnały i co pomogło.",
+   "link": "https://ADRES-STRONY/?zadania=zlosc"
+  },
+  {
+   "id": "liscie",
+   "typ": "ćwiczenie",
+   "tytul": "Liście na strumieniu",
+   "grupa": "Zmieniam reakcje",
+   "opis": "Dziennik praktyki: obserwowanie myśli z dystansu.",
+   "link": "https://ADRES-STRONY/?zadania=liscie"
+  },
+  {
+   "id": "stop-act",
+   "typ": "ćwiczenie",
+   "tytul": "STOP: chwila wolności",
+   "grupa": "Zmieniam reakcje",
+   "opis": "Zatrzymaj się, zrób krok w tył, obserwuj, wybierz działanie.",
+   "link": "https://ADRES-STRONY/?zadania=stop-act"
+  },
+  {
+   "id": "ugruntowanie",
+   "typ": "ćwiczenie",
+   "tytul": "Powrót do tu i teraz",
+   "grupa": "Zmieniam reakcje",
+   "opis": "Które techniki ugruntowania działają u mnie najlepiej.",
+   "link": "https://ADRES-STRONY/?zadania=ugruntowanie"
+  },
+  {
+   "id": "eksperyment",
+   "typ": "ćwiczenie",
+   "tytul": "Eksperyment behawioralny",
+   "grupa": "Działam po nowemu",
+   "opis": "Sprawdzam w praktyce, czy to, co przewiduje schemat, naprawdę się dzieje.",
+   "link": "https://ADRES-STRONY/?zadania=eksperyment"
+  },
+  {
+   "id": "asertywnosc",
+   "typ": "ćwiczenie",
+   "tytul": "Wyrażam potrzebę",
+   "grupa": "Działam po nowemu",
+   "opis": "Jedno „nie”, jedna prośba albo własne zdanie w tygodniu, i co z tego wyszło.",
+   "link": "https://ADRES-STRONY/?zadania=asertywnosc"
+  },
+  {
+   "id": "wartosci",
+   "typ": "ćwiczenie",
+   "tytul": "Mały krok w stronę wartości",
+   "grupa": "Działam po nowemu",
+   "opis": "Plan i realizacja małych kroków zgodnych z tym, co ważne.",
+   "link": "https://ADRES-STRONY/?zadania=wartosci"
+  },
+  {
+   "id": "radosc",
+   "typ": "ćwiczenie",
+   "tytul": "Dziennik Szczęśliwego Dziecka",
+   "grupa": "Działam po nowemu",
+   "opis": "Chwile radości, zabawy, ciekawości i lekkości, które celowo zapraszam.",
+   "link": "https://ADRES-STRONY/?zadania=radosc"
+  },
+  {
+   "id": "dobre",
+   "typ": "ćwiczenie",
+   "tytul": "Dobre chwile i to, co zrobione",
+   "grupa": "Działam po nowemu",
+   "opis": "Wieczorem: trzy rzeczy zrobione i jedna dobra chwila.",
+   "link": "https://ADRES-STRONY/?zadania=dobre"
+  },
+  {
+   "id": "plan",
+   "typ": "ćwiczenie",
+   "tytul": "Mój plan na trudniejsze dni",
+   "grupa": "Działam po nowemu",
+   "opis": "Sygnały ostrzegawcze, co pomaga, kto wspiera. Plan zapobiegania nawrotom.",
+   "link": "https://ADRES-STRONY/?zadania=plan"
+  },
+  {
+   "id": "cykl-para",
+   "typ": "ćwiczenie",
+   "tytul": "Nasz cykl trybów",
+   "grupa": "Dla par",
+   "opis": "Mapa naszego powtarzającego się „tańca”: co uruchamia mnie, co partnera i jak się nakręcamy.",
+   "link": "https://ADRES-STRONY/?zadania=cykl-para"
+  },
+  {
+   "id": "gora-lodowa",
+   "typ": "ćwiczenie",
+   "tytul": "Góra lodowa",
+   "grupa": "Dla par",
+   "opis": "Co było widać w kłótni, a co było pod spodem.",
+   "link": "https://ADRES-STRONY/?zadania=gora-lodowa"
+  },
+  {
+   "id": "przerwa",
+   "typ": "ćwiczenie",
+   "tytul": "Przerwa w kłótni",
+   "grupa": "Dla par",
+   "opis": "Jak poszła umówiona przerwa i powrót do rozmowy.",
+   "link": "https://ADRES-STRONY/?zadania=przerwa"
+  },
+  {
+   "id": "rozmowa",
+   "typ": "ćwiczenie",
+   "tytul": "Rozmowa partnerska",
+   "grupa": "Dla par",
+   "opis": "Przygotowanie i podsumowanie umówionej rozmowy o jednej sprawie.",
+   "link": "https://ADRES-STRONY/?zadania=rozmowa"
+  },
+  {
+   "id": "l1-1",
+   "typ": "lekcja",
+   "tytul": "Czym jest terapia schematów?",
+   "grupa": "Podstawy",
+   "opis": "Główna idea terapii, jak przebiega i jak korzystać z tej aplikacji.",
+   "link": "https://ADRES-STRONY/?zadania=l1-1"
+  },
+  {
+   "id": "l1-6",
+   "typ": "lekcja",
+   "tytul": "Relacja z terapeutą",
+   "grupa": "Podstawy",
+   "opis": "Dlaczego w terapii schematów relacja jest tak ważna i jak o niej rozmawiać.",
+   "link": "https://ADRES-STRONY/?zadania=l1-6"
+  },
+  {
+   "id": "l1-2",
+   "typ": "lekcja",
+   "tytul": "Twoje potrzeby emocjonalne",
+   "grupa": "Podstawy",
+   "opis": "Cztery grupy potrzeb i poczucie wartości w ich centrum.",
+   "link": "https://ADRES-STRONY/?zadania=l1-2"
+  },
+  {
+   "id": "l1-3",
+   "typ": "lekcja",
+   "tytul": "Emocje jako sygnały",
+   "grupa": "Podstawy",
+   "opis": "Co mówią nam podstawowe emocje i jak je rozpoznawać w ciele.",
+   "link": "https://ADRES-STRONY/?zadania=l1-3"
+  },
+  {
+   "id": "l1-4",
+   "typ": "lekcja",
+   "tytul": "Myśli automatyczne",
+   "grupa": "Podstawy",
+   "opis": "Jak szybkie myśli wpływają na to, co czujemy i robimy.",
+   "link": "https://ADRES-STRONY/?zadania=l1-4"
+  },
+  {
+   "id": "l1-5",
+   "typ": "lekcja",
+   "tytul": "Jak pracować z ćwiczeniami między sesjami",
+   "grupa": "Podstawy",
+   "opis": "Po co są zadania domowe, jak często je robić i co, gdy się nie udaje.",
+   "link": "https://ADRES-STRONY/?zadania=l1-5"
+  },
+  {
+   "id": "l2-1",
+   "typ": "lekcja",
+   "tytul": "Skąd się biorą schematy?",
+   "grupa": "Schematy – okulary z przeszłości",
+   "opis": "Droga od niezaspokojonej potrzeby do schematu, który działa dziś.",
+   "link": "https://ADRES-STRONY/?zadania=l2-1"
+  },
+  {
+   "id": "l2-2",
+   "typ": "lekcja",
+   "tytul": "Osiemnaście schematów",
+   "grupa": "Schematy – okulary z przeszłości",
+   "opis": "Krótki przewodnik po schematach w pięciu obszarach. Do zaglądania.",
+   "link": "https://ADRES-STRONY/?zadania=l2-2"
+  },
+  {
+   "id": "l2-3",
+   "typ": "lekcja",
+   "tytul": "Jak radzimy sobie ze schematem",
+   "grupa": "Schematy – okulary z przeszłości",
+   "opis": "Poddanie się, unikanie i nadkompensacja: trzy strategie, które podtrzymują schemat.",
+   "link": "https://ADRES-STRONY/?zadania=l2-3"
+  },
+  {
+   "id": "l2-4",
+   "typ": "lekcja",
+   "tytul": "Schematy w relacjach",
+   "grupa": "Schematy – okulary z przeszłości",
+   "opis": "Dlaczego powtarzamy znane scenariusze i jak schematy dwóch osób się zazębiają.",
+   "link": "https://ADRES-STRONY/?zadania=l2-4"
+  },
+  {
+   "id": "l3-1",
+   "typ": "lekcja",
+   "tytul": "Czym jest tryb?",
+   "grupa": "Tryby – kto teraz prowadzi?",
+   "opis": "Różnica między schematem a trybem i cztery grupy trybów.",
+   "link": "https://ADRES-STRONY/?zadania=l3-1"
+  },
+  {
+   "id": "l3-2",
+   "typ": "lekcja",
+   "tytul": "Tryby dziecięce",
+   "grupa": "Tryby – kto teraz prowadzi?",
+   "opis": "Wrażliwe, Rozzłoszczone, Impulsywne i Szczęśliwe Dziecko.",
+   "link": "https://ADRES-STRONY/?zadania=l3-2"
+  },
+  {
+   "id": "l3-3",
+   "typ": "lekcja",
+   "tytul": "Krytyk",
+   "grupa": "Tryby – kto teraz prowadzi?",
+   "opis": "Surowy głos w głowie: jak go rozpoznać i skąd się wziął.",
+   "link": "https://ADRES-STRONY/?zadania=l3-3"
+  },
+  {
+   "id": "l3-4",
+   "typ": "lekcja",
+   "tytul": "Tryby radzenia sobie",
+   "grupa": "Tryby – kto teraz prowadzi?",
+   "opis": "Uległy, Odłączony Obrońca, Samokoiciel i tryby nadkompensacji.",
+   "link": "https://ADRES-STRONY/?zadania=l3-4"
+  },
+  {
+   "id": "l3-5",
+   "typ": "lekcja",
+   "tytul": "Zdrowy Dorosły",
+   "grupa": "Tryby – kto teraz prowadzi?",
+   "opis": "Część, którą wzmacniamy przez całą terapię.",
+   "link": "https://ADRES-STRONY/?zadania=l3-5"
+  },
+  {
+   "id": "l3-6",
+   "typ": "lekcja",
+   "tytul": "Błędne koło trybów",
+   "grupa": "Tryby – kto teraz prowadzi?",
+   "opis": "Jak tryby nakręcają się nawzajem i gdzie można wyjść z koła.",
+   "link": "https://ADRES-STRONY/?zadania=l3-6"
+  },
+  {
+   "id": "l3-7",
+   "typ": "lekcja",
+   "tytul": "Kiedy nic nie czuję: Odłączony Obrońca",
+   "grupa": "Tryby – kto teraz prowadzi?",
+   "opis": "Odcięcie od emocji: skąd się bierze, jak je rozpoznać i jak z nim pracujemy.",
+   "link": "https://ADRES-STRONY/?zadania=l3-7"
+  },
+  {
+   "id": "l4-1",
+   "typ": "lekcja",
+   "tytul": "Trzy pułapki interpretacji",
+   "grupa": "Umiejętności na co dzień",
+   "opis": "Katastroficzna, czarnowidzka i wroga: trzy interpretacje i trzy emocje.",
+   "link": "https://ADRES-STRONY/?zadania=l4-1"
+  },
+  {
+   "id": "l4-2",
+   "typ": "lekcja",
+   "tytul": "Uważność: powrót do teraz",
+   "grupa": "Umiejętności na co dzień",
+   "opis": "Wahadło czasu i czym naprawdę jest uważność.",
+   "link": "https://ADRES-STRONY/?zadania=l4-2"
+  },
+  {
+   "id": "l4-3",
+   "typ": "lekcja",
+   "tytul": "Dystans do myśli: liście na strumieniu",
+   "grupa": "Umiejętności na co dzień",
+   "opis": "„Mam myśl, że…” i ćwiczenie obserwowania myśli.",
+   "link": "https://ADRES-STRONY/?zadania=l4-3"
+  },
+  {
+   "id": "l4-4",
+   "typ": "lekcja",
+   "tytul": "STOP: przestrzeń między bodźcem a reakcją",
+   "grupa": "Umiejętności na co dzień",
+   "opis": "Cztery kroki, które przerywają automatyczne reakcje.",
+   "link": "https://ADRES-STRONY/?zadania=l4-4"
+  },
+  {
+   "id": "l4-5",
+   "typ": "lekcja",
+   "tytul": "Okno tolerancji i powrót do tu i teraz",
+   "grupa": "Umiejętności na co dzień",
+   "opis": "Co robić, gdy emocji jest za dużo albo nic nie czuć.",
+   "link": "https://ADRES-STRONY/?zadania=l4-5"
+  },
+  {
+   "id": "l4-6",
+   "typ": "lekcja",
+   "tytul": "Złość: sygnał, nie wróg",
+   "grupa": "Umiejętności na co dzień",
+   "opis": "Termometr złości i co robić w każdej strefie.",
+   "link": "https://ADRES-STRONY/?zadania=l4-6"
+  },
+  {
+   "id": "l4-7",
+   "typ": "lekcja",
+   "tytul": "Życzliwość wobec siebie",
+   "grupa": "Umiejętności na co dzień",
+   "opis": "Samowspółczucie jako przeciwwaga dla Krytyka: czym jest, a czym nie jest.",
+   "link": "https://ADRES-STRONY/?zadania=l4-7"
+  },
+  {
+   "id": "l5-1",
+   "typ": "lekcja",
+   "tytul": "Granice dla Krytyka",
+   "grupa": "Głębsza zmiana",
+   "opis": "Jak rozmawiać z Krytykiem z pozycji Zdrowego Dorosłego.",
+   "link": "https://ADRES-STRONY/?zadania=l5-1"
+  },
+  {
+   "id": "l5-2",
+   "typ": "lekcja",
+   "tytul": "Troska o Wrażliwe Dziecko",
+   "grupa": "Głębsza zmiana",
+   "opis": "Jak Zdrowy Dorosły może dać sobie to, czego kiedyś zabrakło.",
+   "link": "https://ADRES-STRONY/?zadania=l5-2"
+  },
+  {
+   "id": "l5-3",
+   "typ": "lekcja",
+   "tytul": "Praca w wyobraźni i na krzesłach",
+   "grupa": "Głębsza zmiana",
+   "opis": "Czego się spodziewać podczas tych technik i jak o siebie zadbać.",
+   "link": "https://ADRES-STRONY/?zadania=l5-3"
+  },
+  {
+   "id": "l5-6",
+   "typ": "lekcja",
+   "tytul": "Eksperymenty: sprawdzam schemat w praktyce",
+   "grupa": "Głębsza zmiana",
+   "opis": "Dlaczego nowe doświadczenie zmienia schemat skuteczniej niż przekonywanie.",
+   "link": "https://ADRES-STRONY/?zadania=l5-6"
+  },
+  {
+   "id": "l5-7",
+   "typ": "lekcja",
+   "tytul": "Asertywność: mówię, czego potrzebuję",
+   "grupa": "Głębsza zmiana",
+   "opis": "Jak wyrażać potrzeby, odmawiać i stawiać granice bez ataku i bez uległości.",
+   "link": "https://ADRES-STRONY/?zadania=l5-7"
+  },
+  {
+   "id": "l5-4",
+   "typ": "lekcja",
+   "tytul": "Wartości i małe kroki",
+   "grupa": "Głębsza zmiana",
+   "opis": "Kompas wartości i jak zamieniać go na działanie.",
+   "link": "https://ADRES-STRONY/?zadania=l5-4"
+  },
+  {
+   "id": "l5-5",
+   "typ": "lekcja",
+   "tytul": "Utrwalanie zmian i trudniejsze dni",
+   "grupa": "Głębsza zmiana",
+   "opis": "Schematy słabną, ale nie znikają. Jak przygotować się na nawroty.",
+   "link": "https://ADRES-STRONY/?zadania=l5-5"
+  },
+  {
+   "id": "p-1",
+   "typ": "lekcja",
+   "tytul": "Terapia schematów dla par",
+   "grupa": "Dla par",
+   "opis": "Dwie grupy potrzeb i dlaczego w parze tryby nakręcają się nawzajem.",
+   "link": "https://ADRES-STRONY/?zadania=p-1"
+  },
+  {
+   "id": "p-2",
+   "typ": "lekcja",
+   "tytul": "Jak przerwać cykl kłótni",
+   "grupa": "Dla par",
+   "opis": "Umówiona przerwa, STOP i powrót do rozmowy.",
+   "link": "https://ADRES-STRONY/?zadania=p-2"
+  },
+  {
+   "id": "p-3",
+   "typ": "lekcja",
+   "tytul": "Góra lodowa: co jest pod złością",
+   "grupa": "Dla par",
+   "opis": "Co widać na powierzchni, a co kryje się pod spodem.",
+   "link": "https://ADRES-STRONY/?zadania=p-3"
+  },
+  {
+   "id": "p-4",
+   "typ": "lekcja",
+   "tytul": "Rozmowa partnerska",
+   "grupa": "Dla par",
+   "opis": "Struktura rozmowy, w której oboje są wysłuchani.",
+   "link": "https://ADRES-STRONY/?zadania=p-4"
+  },
+  {
+   "id": "s-1",
+   "typ": "lekcja",
+   "tytul": "Słowniczek pojęć",
+   "grupa": "Słowniczek",
+   "opis": "Krótkie wyjaśnienia najważniejszych pojęć terapii schematów.",
+   "link": "https://ADRES-STRONY/?zadania=s-1"
+  }
+ ]
+}

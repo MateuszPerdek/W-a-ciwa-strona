@@ -1,0 +1,14 @@
+{
+  "appId": "pl.gabinetycbt.mojamapa",
+  "appName": "Moja Mapa",
+  "webDir": "www",
+  "backgroundColor": "#F3EEE8",
+  "ios": { "contentInset": "never" },
+  "android": { "allowMixedContent": false },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_moja_mapa",
+      "iconColor": "#45303F"
+    }
+  }
+}
