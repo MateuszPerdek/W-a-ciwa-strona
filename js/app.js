@@ -192,6 +192,7 @@ function vStart(m) {
       else if (lk) html += `<a class="item" href="#/lekcja/${id}"><span class="tag t-lk">lekcja</span><span class="it">${esc(lk.tytul)}<small>${lk.min} min czytania</small></span>${S.read[id] ? `<span class="ok">${ICON.check}</span>` : ICON.chev}</a>`;
     });
     html += `</div><button class="linkbtn" id="paste">Wklej nowy kod zadań</button>`;
+    if (isIOS() && !isStandalone()) html += `<div class="card soft"><b>Masz już ${"Moją Mapę"} na ekranie początkowym?</b><p>Aplikacja z ikony ma osobną pamięć. Skopiuj kod i wklej go tam: Start → „Wklej kod zadań”.</p><div class="row"><input type="text" readonly value="${esc(S.tasks.items.join(","))}" id="kodz"><button class="btn" id="cpkz">Kopiuj kod</button></div></div>`;
   } else {
     html += `<div class="card soft"><p>Gdy terapeuta prześle Ci kod zadań (np. w mailu po sesji), skopiuj go i wklej tutaj.</p><button class="btn" id="paste">Wklej kod zadań</button></div>`;
   }
@@ -204,6 +205,7 @@ function vStart(m) {
   html += `<h2 class="h2">Szybki wpis</h2><div class="quick">${["mysli", "tryby-krytyk", "tryby-dziecko", "kolo"].map((id, i) => { const e = exById(id); return `<a href="#/wpis/${id}/nowy" class="q${i}"><b>${esc(e.tytul)}</b><small>${esc(e.czas)}</small></a>`; }).join("")}</div>`;
   html += `<a class="card week" href="#/raport"><b>Ostatnie 7 dni: ${wk} ${plural(wk, "wpis", "wpisy", "wpisów")}</b><p>Przed sesją przygotuj raport i wyślij go terapeucie.</p>${ICON.chev}</a>`;
   m.innerHTML = html;
+  $("#cpkz")?.addEventListener("click", async () => { try { await navigator.clipboard.writeText($("#kodz").value); toast("Kod skopiowany"); } catch (e) { $("#kodz").select(); } });
   const seen = () => { S.settings.nowosci = NOWOSCI.id; save(); };
   $("#news-hide")?.addEventListener("click", () => { seen(); render(); });
   $("#news-go")?.addEventListener("click", seen);
@@ -798,7 +800,7 @@ function googleCalUrl(r) {
   const q = new URLSearchParams(location.search);
   if (q.get("zadania")) {
     const ok = applyTasks(q.get("zadania"));
-    history.replaceState(null, "", location.pathname + (ok && isIOS() && !isStandalone() ? "#/zadania" : location.hash));
+    history.replaceState(null, "", location.pathname + "#/");
   }
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   initNative();
