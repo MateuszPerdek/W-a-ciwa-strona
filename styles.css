@@ -1,3 +1,4 @@
+/* © 2026 Mateusz Perdek, Gabinety CBT Młyńska. Wszelkie prawa zastrzeżone. Kopiowanie i rozpowszechnianie bez pisemnej zgody autora zabronione. */
 /* Moja Mapa – styl Gabinetów CBT Młyńska: śliwka, przygaszony róż, ciepły krem, papierowe warstwy */
 :root{
   --plum:#45303F; --plum2:#6B4560; --rose:#B28B81; --rose2:#C9A79D; --roseBg:#F1E6E2;
@@ -213,3 +214,11 @@ ul.plain{list-style:none;padding:0;margin:8px 0} ul.plain li{display:flex;justif
 
 @media (min-width:560px){.cards3{grid-template-columns:repeat(3,1fr)}.cards3.two{grid-template-columns:1fr 1fr}.quick{grid-template-columns:repeat(4,1fr)}}
 @media (max-width:360px){.scale button{font-size:12.5px;padding:8px 0}body{font-size:16px}h1{font-size:26px}}
+
+.card.news{background:var(--roseBg);border-color:transparent}.card.news b{display:block;font-family:var(--serif);font-weight:500;font-size:20px;color:var(--plum);margin:10px 0 2px}
+
+/* wyszukiwanie */
+.iconbtn.sbtn{margin:0 -6px 0 0}
+.searchbox{position:sticky;top:calc(54px + env(safe-area-inset-top));z-index:5;background:var(--cream);padding:4px 0 8px}
+.searchbox input{width:100%;font:inherit;font-size:17px;padding:13px 14px 13px 42px;border:1.5px solid var(--line);border-radius:14px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237C6D74' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") no-repeat 13px center/20px;outline:none;-webkit-appearance:none;appearance:none;color:var(--ink)}
+.searchbox input:focus{border-color:var(--rose)}
