@@ -14,12 +14,12 @@ const ETAPY_CW = [
 ];
 
 /* Stare identyfikatory → nowe (żeby działały wcześniejsze linki i kody) */
-const ALIASY = { "abc": "mysli", "emocja-potrzeba": "niechce", "tryby": "tryby-dziecko", "karta-zd": "karta" };
+const ALIASY = { "abc": "mysli", "emocja-potrzeba": "niechce", "tryby": "tryby-dziecko", "karta-zd": "karta", "stop-dziecko": "stop-act" };
 
 const L = {
-  emocje: ["lęk", "niepokój", "smutek", "samotność", "złość", "irytacja", "wstyd", "poczucie winy", "bezradność", "zazdrość", "pustka", "zmęczenie", "radość", "spokój", "ulga", "ciekawość"],
+  emocje: ["lęk", "strach", "niepokój", "smutek", "żal", "złość", "irytacja", "zazdrość", "wstyd", "poczucie winy", "radość"],
   cialo: ["ściśnięty żołądek", "ucisk w gardle", "ciężar w klatce", "szybkie bicie serca", "napięte ramiona", "zaciśnięta szczęka", "gorąco", "drżenie", "płytki oddech", "ból głowy", "odrętwienie", "nic nie czuję"],
-  potrzeby: ["bliskość", "bezpieczeństwo", "akceptacja", "zrozumienie", "pocieszenie", "szacunek", "wpływ / decydowanie", "wyrażenie siebie", "odpoczynek", "zabawa i radość", "granice / struktura", "docenienie", "przestrzeń dla siebie", "ruch", "jedzenie / picie / sen"],
+  potrzeby: ["bezpieczne przywiązanie (bezpieczeństwo, stabilność, opieka, akceptacja)", "autonomia, kompetencje i poczucie tożsamości", "swoboda wyrażania potrzeb i emocji", "spontaniczność i zabawa", "realistyczne granice i samokontrola"],
   tryby: ["Wrażliwe Dziecko", "Rozzłoszczone Dziecko", "Impulsywne Dziecko", "Krytyk", "Uległy", "Odłączony Obrońca", "Odłączony Samokoiciel", "Samowywyższający się", "Nadkontrolujący Perfekcjonista", "Zdrowy Dorosły", "Szczęśliwe Dziecko"],
   ochrona: ["Uległy", "Odłączony Obrońca", "Odłączony Samokoiciel", "Samowywyższający się", "Nadkontrolujący Perfekcjonista", "Atakujący / Zastraszający", "inny"],
   dzieci: ["Wrażliwe Dziecko", "Rozzłoszczone Dziecko", "Impulsywne Dziecko", "Nie wiem"]
@@ -43,11 +43,10 @@ const CWICZENIA = [
       "A: opisz sytuację jak kamera, same fakty, bez ocen: gdzie, kiedy, kto, co się stało.",
       "B: zapisz myśli dosłownie, tak jak brzmiały w głowie („Znowu zawaliłem”, a nie „pomyślałem, że coś poszło źle”). Oceń, na ile w nie wierzysz (0–100%).",
       "C: zaznacz emocje i ich siłę (0–10), odczucia w ciele i to, co zrobiłeś(-aś) albo miałeś(-aś) ochotę zrobić.",
-      "Zdrowy Dorosły: zbierz fakty za myślą i przeciw niej. Zapytaj: co powiedziałby mądry, życzliwy przyjaciel? Jakiej potrzeby to dotyczyło? Co zrobię teraz?",
-      "Na koniec oceń jeszcze raz wiarę w pierwszą myśl i siłę emocji."
+      "Zdrowy Dorosły (opcjonalnie, rozwiń tę część): zbierz fakty za myślą i przeciw niej. Zapytaj: co powiedziałby mądry, życzliwy przyjaciel? Jakiej potrzeby to dotyczyło? Co zrobię teraz?", "Po ćwiczeniu oceń jeszcze raz wiarę w pierwszą myśl i siłę emocji."
     ],
     przyklad: "A: koleżanka nie odpowiedziała na powitanie. B: „Jest na mnie zła, coś zrobiłem nie tak” (80%). C: lęk 6/10, ścisk w żołądku, unikam jej cały dzień. Zdrowy Dorosły: „Mogła mnie nie zauważyć. Nie mam dowodów, że chodzi o mnie. Zapytam, jak się czuje”. Po: wiara 30%, lęk 3/10.",
-    wskazowki: ["Jeśli nie umiesz znaleźć innej myśli, zostaw część Zdrowego Dorosłego pustą. Dokończymy ją razem na sesji.", "Nie chodzi o „pozytywne myślenie”, tylko o realistyczne: takie, które bierze pod uwagę wszystkie fakty."]
+    wskazowki: ["Część Zdrowego Dorosłego jest opcjonalna i domyślnie zwinięta. Jeśli nie umiesz znaleźć innej myśli, zostaw ją pustą. Dokończymy ją razem na sesji.", "Nie chodzi o „pozytywne myślenie”, tylko o realistyczne: takie, które bierze pod uwagę wszystkie fakty."]
   },
   pola: [
     { id: "sA", t: "sec", l: "A – Zdarzenie aktywujące" },
@@ -56,14 +55,14 @@ const CWICZENIA = [
     { id: "b", t: "area", l: "Co sobie pomyślałem(-am)?", h: "Zapisz dosłownie, tak jak brzmiało w głowie." },
     { id: "b_wiara", t: "pct", l: "Na ile w to wierzę?" },
     { id: "sC", t: "sec", l: "C – Konsekwencje" },
-    { id: "c_emocje", t: "chips", l: "Emocje", o: L.emocje, inne: true },
+    { id: "c_emocje", t: "chips", l: "Emocje", o: L.emocje },
     { id: "c_sila", t: "scale", l: "Siła emocji", lo: "słaba", hi: "najsilniejsza" },
     { id: "c_cialo", t: "chips", l: "Ciało", o: L.cialo, inne: true },
     { id: "c_zach", t: "area", l: "Co zrobiłem(-am) albo miałem(-am) ochotę zrobić?" },
-    { id: "sZD", t: "sec", l: "Odpowiedź Zdrowego Dorosłego", c: "zd" },
+    { id: "sZD", t: "sec", l: "Odpowiedź Zdrowego Dorosłego", c: "zd", zwin: true, h: "Tę część możesz pominąć albo uzupełnić później, np. razem z terapeutą na sesji." },
     { id: "zd_fakty", t: "area", l: "Co mówią fakty?", h: "Co przemawia za moją myślą, a co przeciw niej?", c: "zd" },
     { id: "zd_mysl", t: "area", l: "Co powiedziałby Zdrowy Dorosły?", h: "Życzliwie i realistycznie, jak mądry przyjaciel", c: "zd" },
-    { id: "zd_potrzeba", t: "chips", l: "Czego potrzebowałem(-am)?", o: L.potrzeby, inne: true, c: "zd" },
+    { id: "zd_potrzeba", t: "chips", l: "Czego potrzebowałem(-am)?", o: L.potrzeby, c: "zd" },
     { id: "zd_dzialanie", t: "area", l: "Co zrobię teraz lub następnym razem?", c: "zd" },
     { id: "sPo", t: "sec", l: "Po ćwiczeniu" },
     { id: "b_wiara_po", t: "pct", l: "Na ile teraz wierzę w pierwszą myśl?" },
@@ -76,54 +75,53 @@ const CWICZENIA = [
     cel: "Wiele osób zauważa emocje dopiero wtedy, gdy są bardzo silne. Krótkie, regularne pauzy uczą odczytywać sygnały wcześniej, gdy jeszcze łatwo o nie zadbać.",
     kiedy: "Trzy razy dziennie o stałych porach. Ustaw sobie przypomnienia w telefonie.",
     kroki: ["Zatrzymaj się. Weź jeden spokojny oddech, z wydechem dłuższym niż wdech.", "Zaznacz, co teraz czujesz i jak silnie.", "Sprawdź ciało: gdzie jest napięcie, ciężar, ciepło?", "Zapytaj: czego teraz potrzebuję?", "Wpisz jeden mały krok, który choć trochę zaspokoi tę potrzebę, i zrób go, jeśli się da."],
-    przyklad: "14:00 · zmęczenie i irytacja 5/10 · napięte ramiona · potrzeba: odpoczynek, jedzenie · krok: 10 minut przerwy i kanapka.",
+    przyklad: "14:00 · irytacja 5/10 · napięte ramiona · potrzeba: autonomia (chcę sam(a) zdecydować o tempie pracy) · krok: mówię, że odpowiem na maila po przerwie, i robię 10 minut przerwy.",
     wskazowki: ["Nie ma złych odpowiedzi. „Nie wiem, co czuję” to też ważna informacja.", "Gdy nazwa emocji nie przychodzi, zacznij od ciała."]
   },
   pola: [
-    { id: "emocje", t: "chips", l: "Co teraz czuję?", o: L.emocje, inne: true },
+    { id: "emocje", t: "chips", l: "Co teraz czuję?", o: L.emocje },
     { id: "sila", t: "scale", l: "Jak silnie?", lo: "wcale", hi: "bardzo" },
     { id: "napiecie", t: "scale", l: "Napięcie w ciele", lo: "rozluźnienie", hi: "bardzo silne" },
     { id: "cialo", t: "chips", l: "Gdzie to czuję w ciele?", o: L.cialo, inne: true },
-    { id: "potrzeba", t: "chips", l: "Czego teraz potrzebuję?", o: L.potrzeby, inne: true },
+    { id: "potrzeba", t: "chips", l: "Czego teraz potrzebuję?", o: L.potrzeby },
     { id: "krok", t: "text", l: "Jeden mały krok dla tej potrzeby", h: "np. szklanka wody, wiadomość do przyjaciela" }
   ],
   podsumowanie: es => [`Średnia siła emocji: ${avg(es.map(e => e.data.sila)) ?? "–"}/10, napięcie: ${avg(es.map(e => e.data.napiecie)) ?? "–"}/10`, `Najczęstsze emocje: ${topN(es, "emocje") || "–"}`, `Najczęstsze potrzeby: ${topN(es, "potrzeba") || "–"}`] },
 
-{ id: "potrzeby-tydzien", etap: 1, tytul: "Tygodniowe koło potrzeb", krotko: "Raz w tygodniu: na ile zadbałem(-am) o każdą grupę potrzeb.", czas: "5 min", kiedy: "raz w tygodniu, np. w niedzielę wieczorem",
+{ id: "potrzeby-tydzien", etap: 1, tytul: "Tygodniowe koło potrzeb", krotko: "Raz w tygodniu: na ile zadbałem(-am) o każdą z pięciu podstawowych potrzeb.", czas: "5 min", kiedy: "raz w tygodniu, np. w niedzielę wieczorem",
   opis: {
     cel: "Pokazuje, które potrzeby w Twoim życiu są zaspokajane, a które czekają. Po kilku tygodniach widać wyraźny wzór, z którym możemy pracować.",
     kiedy: "Raz w tygodniu, najlepiej o stałej porze.",
-    kroki: ["Przypomnij sobie miniony tydzień.", "Oceń każdą grupę potrzeb od 0 (wcale nie była zaspokojona) do 10 (w pełni).", "Wybierz grupę z najniższą oceną.", "Zaplanuj jeden mały, konkretny krok na kolejny tydzień: co, kiedy, gdzie."],
-    przyklad: "Więź 3, autonomia 6, zabawa 2, granice 7, wartość 4. Krok: w sobotę spacer z przyjacielem i godzina na rysowanie, bez telefonu.",
+    kroki: ["Przypomnij sobie miniony tydzień.", "Oceń każdą z pięciu podstawowych potrzeb od 0 (wcale nie była zaspokojona) do 10 (w pełni).", "Wybierz potrzebę z najniższą oceną.", "Zaplanuj jeden mały, konkretny krok na kolejny tydzień: co, kiedy, gdzie."],
+    przyklad: "Przywiązanie 3, autonomia 6, wyrażanie 4, zabawa 2, granice 7. Krok: w sobotę spacer z przyjacielem i godzina na rysowanie, bez telefonu.",
     wskazowki: ["Opis grup potrzeb znajdziesz w lekcji „Twoje potrzeby emocjonalne”."]
   },
   pola: [
-    { id: "wiez", t: "scale", l: "Więź i bezpieczeństwo", lo: "wcale", hi: "w pełni" },
-    { id: "autonomia", t: "scale", l: "Samostanowienie i autonomia", lo: "wcale", hi: "w pełni" },
+    { id: "wiez", t: "scale", l: "Bezpieczne przywiązanie (bezpieczeństwo, stabilność, opieka, akceptacja)", lo: "wcale", hi: "w pełni" },
+    { id: "autonomia", t: "scale", l: "Autonomia, kompetencje i poczucie tożsamości", lo: "wcale", hi: "w pełni" },
+    { id: "wyrazanie", t: "scale", l: "Swoboda wyrażania potrzeb i emocji", lo: "wcale", hi: "w pełni" },
     { id: "zabawa", t: "scale", l: "Spontaniczność i zabawa", lo: "wcale", hi: "w pełni" },
-    { id: "granice", t: "scale", l: "Realne granice i samokontrola", lo: "wcale", hi: "w pełni" },
-    { id: "wartosc", t: "scale", l: "Poczucie własnej wartości", lo: "wcale", hi: "w pełni" },
+    { id: "granice", t: "scale", l: "Realistyczne granice i samokontrola", lo: "wcale", hi: "w pełni" },
     { id: "krok", t: "area", l: "Mój mały krok na następny tydzień", c: "zd" }
   ],
-  podsumowanie: es => [`Średnio – więź: ${avg(es.map(e => e.data.wiez)) ?? "–"}, autonomia: ${avg(es.map(e => e.data.autonomia)) ?? "–"}, zabawa: ${avg(es.map(e => e.data.zabawa)) ?? "–"}, granice: ${avg(es.map(e => e.data.granice)) ?? "–"}, wartość: ${avg(es.map(e => e.data.wartosc)) ?? "–"}`] },
+  podsumowanie: es => [`Średnio – przywiązanie: ${avg(es.map(e => e.data.wiez)) ?? "–"}, autonomia: ${avg(es.map(e => e.data.autonomia)) ?? "–"}, wyrażanie: ${avg(es.map(e => e.data.wyrazanie)) ?? "–"}, zabawa: ${avg(es.map(e => e.data.zabawa)) ?? "–"}, granice: ${avg(es.map(e => e.data.granice)) ?? "–"}`] },
 
 { id: "historia", etap: 1, tytul: "Moja historia potrzeb", krotko: "Jednorazowa refleksja: co z moich potrzeb było zaspokajane w dzieciństwie, a czego brakowało.", czas: "20–30 min", kiedy: "raz, na początku terapii (możesz wracać i uzupełniać)", karta: true,
   opis: {
     cel: "Schematy powstają tam, gdzie potrzeby dziecka zbyt często zostawały bez odpowiedzi. To ćwiczenie pomaga połączyć dzisiejsze trudności z ich źródłem. Nie chodzi o szukanie winnych, tylko o zrozumienie.",
     kiedy: "W spokojnej chwili, gdy masz czas i poczucie bezpieczeństwa. Możesz rozłożyć je na kilka dni.",
-    kroki: ["Przy każdej grupie potrzeb przypomnij sobie dzieciństwo i młodość (do ok. 18 lat).", "Zapisz krótko: co było dobre, a czego brakowało. Wystarczą hasła.", "Zastanów się, jakie wnioski o sobie i świecie mogłeś(-aś) wtedy wyciągnąć.", "Na końcu zapisz, gdzie widzisz te wnioski dziś."],
-    przyklad: "Więź: „Mama była ciepła, ale często chora. Tata rzadko był w domu”. Wniosek: „Nie mogę liczyć, że ktoś przy mnie będzie”. Dziś: „Nie proszę o pomoc, wszystko robię sam”.",
+    kroki: ["Przy każdej z pięciu podstawowych potrzeb przypomnij sobie dzieciństwo i młodość (do ok. 18 lat).", "Zapisz krótko: co było dobre, a czego brakowało. Wystarczą hasła.", "Na końcu zapisz, jakie wnioski o sobie i o świecie wyciągnąłeś(-ęłaś)."],
+    przyklad: "Bezpieczne przywiązanie: „Mama była ciepła, ale często chora. Tata rzadko był w domu”. Wniosek: „Nie mogę liczyć, że ktoś przy mnie będzie. Muszę radzić sobie sam”.",
     wskazowki: ["Jeśli wspomnienia są bardzo trudne, zatrzymaj się. Zajmiemy się nimi razem na sesji.", "Po ćwiczeniu zrób coś kojącego: spacer, ciepły napój, rozmowa z bliską osobą."]
   },
   pola: [
     { id: "nazwa", t: "text", l: "Tytuł", h: "np. „Moja historia – wersja 1”" },
-    { id: "wiez", t: "area", l: "Więź i bezpieczeństwo", h: "Czy ktoś był blisko, pocieszał, był przewidywalny?", c: "dz" },
-    { id: "autonomia", t: "area", l: "Samostanowienie i autonomia", h: "Czy mogłem(-am) mieć własne zdanie, próbować, decydować?", c: "dz" },
-    { id: "zabawa", t: "area", l: "Spontaniczność i zabawa", h: "Czy było miejsce na radość, wygłupy, emocje?", c: "dz" },
-    { id: "granice", t: "area", l: "Granice", h: "Czy zasady były jasne i rozsądne? Za surowe? Ich brak?", c: "dz" },
-    { id: "wartosc", t: "area", l: "Poczucie wartości", h: "Czy czułem(-am) się kochany(-a) bez warunków?", c: "dz" },
-    { id: "wnioski", t: "area", l: "Jakie wnioski o sobie i świecie wtedy wyciągnąłem(-am)?", c: "kr" },
-    { id: "dzis", t: "area", l: "Gdzie widzę te wnioski dziś?", c: "zd" }
+    { id: "wiez", t: "area", l: "Bezpieczne przywiązanie (bezpieczeństwo, stabilność, opieka, akceptacja)", h: "Czy ktoś był blisko, pocieszał, był przewidywalny? Czy czułem(-am) się kochany(-a) bez warunków?", c: "dz" },
+    { id: "autonomia", t: "area", l: "Autonomia, kompetencje i poczucie tożsamości", h: "Czy mogłem(-am) mieć własne zdanie, próbować, decydować?", c: "dz" },
+    { id: "wyrazanie", t: "area", l: "Swoboda wyrażania potrzeb i emocji", h: "Czy mogłem(-am) mówić, czego chcę i co czuję, także złość i smutek?", c: "dz" },
+    { id: "zabawa", t: "area", l: "Spontaniczność i zabawa", h: "Czy było miejsce na radość, wygłupy, beztroskę?", c: "dz" },
+    { id: "granice", t: "area", l: "Realistyczne granice i samokontrola", h: "Czy zasady były jasne i rozsądne? Za surowe? Ich brak?", c: "dz" },
+    { id: "wnioski", t: "area", l: "Jakie wnioski o sobie i o świecie wyciągnąłem(-am)?", c: "kr" }
   ] },
 
 { id: "czas", etap: 1, tytul: "Czas dla siebie", krotko: "Ile czasu w ciągu dnia było naprawdę dla mnie i jak go spędziłem(-am).", czas: "3 min", kiedy: "codziennie wieczorem, przez tydzień",
@@ -179,7 +177,7 @@ const CWICZENIA = [
     { id: "wiara", t: "pct", l: "Na ile mu wierzę?" },
     { id: "glosnosc", t: "scale", l: "Jak głośny był?", lo: "szept", hi: "krzyk" },
     { id: "skad", t: "area", l: "Czyim głosem to brzmi? Skąd znam te słowa?" },
-    { id: "emocje", t: "chips", l: "Co poczułem(-am)?", o: L.emocje, inne: true },
+    { id: "emocje", t: "chips", l: "Co poczułem(-am)?", o: L.emocje },
     { id: "zachowanie", t: "area", l: "Co potem zrobiłem(-am)?" },
     { id: "zd", t: "area", l: "Co mógłby odpowiedzieć Krytykowi Zdrowy Dorosły?", c: "zd" }
   ],
@@ -190,17 +188,17 @@ const CWICZENIA = [
     cel: "Tryby dziecięce to części Ciebie, które czują jak dziecko: mocno, całym ciałem i „tu i teraz”. Niosą dawne emocje i potrzeby. Wrażliwe Dziecko czuje smutek, lęk, samotność, wstyd. Rozzłoszczone Dziecko czuje złość i poczucie niesprawiedliwości. Impulsywne Dziecko chce „teraz” i nie znosi czekania. Celem dziennika jest zauważyć, kiedy się odzywają, i nauczyć się pytać: czego to Dziecko potrzebuje?",
     kiedy: "Gdy emocja jest wyraźnie silniejsza, niż wymaga sytuacja, albo masz poczucie „znowu to samo”. 3–5 wpisów w tygodniu.",
     kroki: ["Opisz sytuację: same fakty.", "Zaznacz emocje i ich siłę oraz odczucia w ciele.", "Zapytaj siebie: „Ile mam teraz lat?”. Wpisz pierwszą odpowiedź, która przyjdzie.", "Wybierz, które Dziecko się odezwało.", "Zapytaj Dziecko: „Czego teraz potrzebujesz?”. Zaznacz potrzebę.", "Zastanów się, co było uzasadnione w Twojej reakcji, a co „pochodziło z przeszłości”.", "Zapisz, co Zdrowy Dorosły powiedział albo zrobił (lub mógłby zrobić) dla tego Dziecka."],
-    przyklad: "Partner wrócił później i nie napisał. Lęk 8/10, ścisk w gardle. Czuję się jak 8-latek. Wrażliwe Dziecko. Potrzeba: pewność, że więź jest bezpieczna. Uzasadnione: chciałem wiedzieć, że wszystko w porządku. Z przeszłości: przekonanie, że mnie zostawi. Zdrowy Dorosły: „Boisz się, rozumiem. Jestem przy tobie. Zapytamy go spokojnie”.",
+    przyklad: "Partner wrócił później i nie napisał. Lęk 8/10, ścisk w gardle. Czuję się jak 8-latek. Wrażliwe Dziecko. Potrzeba: bezpieczne przywiązanie (pewność, że więź jest bezpieczna). Uzasadnione: chciałem wiedzieć, że wszystko w porządku. Z przeszłości: przekonanie, że mnie zostawi. Zdrowy Dorosły: „Boisz się, rozumiem. Jestem przy tobie. Zapytamy go spokojnie”.",
     wskazowki: ["Sama emocja nie przesądza o trybie. Smutek po stracie to często zdrowa reakcja dorosłego. O Dziecku świadczy siła, sztywność i poczucie bycia młodszym.", "Gdy emocja jest bardzo silna (8–10), najpierw zadbaj o uspokojenie, wpis zrób później."]
   },
   pola: [
     { id: "sytuacja", t: "area", l: "Sytuacja" },
-    { id: "emocje", t: "chips", l: "Emocje", o: L.emocje, inne: true },
+    { id: "emocje", t: "chips", l: "Emocje", o: L.emocje },
     { id: "sila", t: "scale", l: "Siła emocji", lo: "słaba", hi: "najsilniejsza" },
     { id: "cialo", t: "chips", l: "Ciało", o: L.cialo, inne: true },
     { id: "lata", t: "text", l: "Ile mam teraz lat?", h: "Pierwsza odpowiedź, która przyjdzie" },
     { id: "dziecko", t: "choice", l: "Które Dziecko się odezwało?", o: L.dzieci, c: "dz" },
-    { id: "potrzeba", t: "chips", l: "Czego potrzebuje?", o: L.potrzeby, inne: true, c: "dz" },
+    { id: "potrzeba", t: "chips", l: "Czego potrzebuje?", o: L.potrzeby, c: "dz" },
     { id: "uzasadnione", t: "area", l: "Co w mojej reakcji było uzasadnione, a co z przeszłości?" },
     { id: "zd", t: "area", l: "Co Zdrowy Dorosły powiedział lub zrobił dla Dziecka?", c: "zd" }
   ],
@@ -210,18 +208,18 @@ const CWICZENIA = [
   opis: {
     cel: "Tryby ochronne (radzenia sobie) chronią przed bólem Wrażliwego Dziecka i atakami Krytyka. Kiedyś były potrzebne, dziś często kosztują: odcinają od emocji, bliskości i tego, czego naprawdę potrzebujesz. Dziennik pomaga zobaczyć, kiedy się włączają, przed czym chronią i ile Cię to kosztuje.",
     kiedy: "2–4 wpisy w tygodniu, gdy zauważysz, że coś Cię „wyłączyło”, że powiedziałeś(-aś) „tak”, myśląc „nie”, albo że uciekłeś(-aś) w telefon, jedzenie, pracę czy perfekcjonizm.",
-    kroki: ["Opisz sytuację.", "Zaznacz, który tryb ochronny się włączył i co konkretnie robiłeś(-aś).", "Zapytaj: przed jakim uczuciem ten tryb mnie chronił? Co by było, gdyby się nie włączył?", "Zapisz zysk (co dał na krótko) i koszt (co straciłem(-am) na dłużej).", "Zapisz, czego naprawdę potrzebowałeś(-aś) i jak Zdrowy Dorosły mógłby o to zadbać inaczej."],
-    przyklad: "Kłótnia z siostrą przez telefon. Odłączony Samokoiciel: dwie godziny seriali i słodycze. Chronił przed smutkiem i poczuciem odrzucenia. Zysk: ulga, nie myślałam o tym. Koszt: wieczór stracony, rano znowu przykro, nic się nie wyjaśniło. Potrzeba: pocieszenie. Zdrowy Dorosły: napisałabym do przyjaciółki i dała sobie 15 minut na płacz.",
+    kroki: ["Opisz sytuację.", "Zaznacz, który tryb ochronny się włączył i co konkretnie robiłeś(-aś).", "Zapytaj: przed czym ten tryb mnie chronił: przed jakim uczuciem, jakimi myślami? Co by było, gdyby się nie włączył?", "Zapisz zysk (co dał na krótko) i koszt (co straciłem(-am) na dłużej).", "Zapisz, czego naprawdę potrzebowałeś(-aś) i jak Zdrowy Dorosły mógłby o to zadbać inaczej."],
+    przyklad: "Kłótnia z siostrą przez telefon. Odłączony Samokoiciel: dwie godziny seriali i słodycze. Chronił przed smutkiem i myślą „nikt mnie nie chce”. Zysk: ulga, nie myślałam o tym. Koszt: wieczór stracony, rano znowu przykro, nic się nie wyjaśniło. Potrzeba: bezpieczne przywiązanie (opieka, akceptacja). Zdrowy Dorosły: napisałabym do przyjaciółki i dała sobie 15 minut na płacz.",
     wskazowki: ["Doceniaj te tryby: kiedyś pomagały przetrwać. Nie walczymy z nimi, tylko szukamy zdrowszych sposobów.", "Pytanie pomocnicze: „Przed czym ten tryb mnie teraz chroni?”."]
   },
   pola: [
     { id: "sytuacja", t: "area", l: "Sytuacja" },
     { id: "tryb", t: "chips", l: "Który tryb ochronny się włączył?", o: L.ochrona, inne: true, c: "rs" },
     { id: "co", t: "area", l: "Co konkretnie robiłem(-am)?", c: "rs" },
-    { id: "przed", t: "area", l: "Przed jakim uczuciem mnie chronił?", h: "Co by było, gdyby się nie włączył?", c: "dz" },
+    { id: "przed", t: "area", l: "Przed czym mnie chronił? (przed jakim uczuciem, jakimi myślami)", h: "Co by było, gdyby się nie włączył?", c: "dz" },
     { id: "zysk", t: "area", l: "Zysk na krótko" },
     { id: "koszt", t: "area", l: "Koszt na dłużej" },
-    { id: "potrzeba", t: "chips", l: "Czego naprawdę potrzebowałem(-am)?", o: L.potrzeby, inne: true },
+    { id: "potrzeba", t: "chips", l: "Czego naprawdę potrzebowałem(-am)?", o: L.potrzeby },
     { id: "zd", t: "area", l: "Jak Zdrowy Dorosły mógłby zadbać o to inaczej?", c: "zd" }
   ],
   podsumowanie: es => [`Najczęstsze tryby ochronne: ${topN(es, "tryb") || "–"}`, `Potrzeby pod spodem: ${topN(es, "potrzeba") || "–"}`] },
@@ -242,45 +240,24 @@ const CWICZENIA = [
   ],
   podsumowanie: es => [`Średnia siła Zdrowego Dorosłego: ${avg(es.map(e => e.data.sila)) ?? "–"}/10`, `Najczęściej: ${topN(es, "co", 4) || "–"}`] },
 
-{ id: "niechce", etap: 2, tytul: "Od „nie chcę” do „chcę”", krotko: "Od emocji, przez „nie chcę”, do „chcę” i potrzeby, która za tym stoi.", czas: "5 min", kiedy: "gdy pojawi się emocja, której nie rozumiesz, albo gdy łapiesz się na myśleniu „nie chcę, żeby…”",
+{ id: "niechce", etap: 2, tytul: "Od „nie chcę” do „chcę”", krotko: "Od emocji, przez „nie chcę” i „chcę”, do potrzeby, która za nimi stoi.", czas: "5 min", kiedy: "gdy pojawi się emocja zbyt silna, nieadekwatna do sytuacji albo taka, która długo nie mija",
   opis: {
-    cel: "Często wiemy, czego nie chcemy („nie chcę, żeby mnie krytykował”), ale trudno nam powiedzieć, czego chcemy. Tymczasem dopiero „chcę” pokazuje potrzebę i drogę do działania. Ćwiczenie prowadzi od emocji, przez jej znaczenie i głos trybu, do potrzeby wyrażonej jako „chcę”.",
+    cel: "Każda emocja jest nam potrzebna. Z natury jest przystosowawcza: mówi nam coś ważnego o sytuacji, w której jesteśmy. Bywa jednak, że emocja jest nieadekwatna do sytuacji, bardzo silna albo trwa długo. To również jest informacja: mówi nam, że w tej sytuacji jakaś głęboka, podstawowa potrzeba nie została zaspokojona. Ćwiczenie pomaga tę informację odczytać: najpierw czego nie chcesz, potem czego chcesz zamiast tego, a na końcu jaka potrzeba za tym stoi.",
     kiedy: "Odnoś się do konkretnych wydarzeń z dziś lub z ostatnich dni, a nie do ogólnego niezadowolenia z życia. 3–4 wpisy w tygodniu.",
-    kroki: ["Opisz krótko, co się wydarzyło.", "Nazwij, co czujesz. Emocja to sygnał, a nie problem do usunięcia.", "Zapytaj: co mówi mi ta emocja? (np. złość: „ktoś przekroczył granicę”; smutek: „czegoś mi brakuje”).", "Sprawdź, czyj to głos: któregoś Dziecka, Krytyka czy Zdrowego Dorosłego?", "Zapisz, czego nie chcesz.", "Przeformułuj to na „chcę”: co chciałbyś(-abyś) zamiast tego? Konkretnie, jako coś, co może się wydarzyć.", "Nazwij niezaspokojoną potrzebę, która za tym stoi.", "Jeśli odezwał się Krytyk („nie powinieneś tego chcieć”), zapisz go osobno."],
-    przyklad: "Tata skrytykował moją decyzję o zmianie pracy. Złość i smutek. Emocja mówi: „moje wybory się nie liczą”. Głos: Rozzłoszczone Dziecko. Nie chcę: żeby oceniał moje decyzje. Chcę: żeby docenił, że sam(a) to przemyślałem(-am), i zapytał, jak się z tym czuję. Potrzeba: akceptacja, szacunek. Krytyk: „Jesteś niewdzięczny”.",
-    wskazowki: ["„Chcę” nie musi być realne od razu. Ważne, żeby było jasne.", "Jedną potrzebę można zaspokoić na wiele sposobów. Jeśli ta osoba nie da Ci tego, czego chcesz, zapytaj: kto lub co jeszcze może?"]
+    kroki: ["Opisz krótko, co się wydarzyło. Same fakty, tak jak nagrałaby je kamera.", "Nazwij, co czujesz. Wybierz jedną lub kilka emocji podstawowych.", "Sprawdź, czyj to głos. Często odzywa się kilka trybów naraz, więc możesz zaznaczyć dwa lub trzy.", "Zapytaj: co mówi mi ta emocja? Najpierw zapisz, czego w tej sytuacji nie chcesz. To głos Rozzłoszczonego Dziecka, które sprzeciwia się temu, co je rani.", "Potem przeformułuj to na „chcę”: co chciałbyś(-abyś) zamiast tego? To głos Wrażliwego Dziecka, które mówi, czego mu brakuje. Zapisz to konkretnie, jako coś, co może się wydarzyć.", "Wybierz, która z podstawowych potrzeb nie została zaspokojona."],
+    przyklad: "Tata skrytykował moją decyzję o zmianie pracy. Czuję: złość, smutek. Czyj głos: Rozzłoszczone Dziecko, Wrażliwe Dziecko. Nie chcę (Rozzłoszczone Dziecko): żeby oceniał moje decyzje i mówił mi, co powinienem. Chcę (Wrażliwe Dziecko): żeby docenił, że sam to przemyślałem, i zapytał, jak się z tym czuję. Potrzeba: autonomia, kompetencje i poczucie tożsamości; bezpieczne przywiązanie (akceptacja).",
+    wskazowki: ["Emocja nie jest problemem do usunięcia. Jest sygnałem, który warto odczytać.", "„Chcę” nie musi być realne od razu. Ważne, żeby było jasne.", "Jedną potrzebę można zaspokoić na wiele sposobów. Jeśli ta osoba nie da Ci tego, czego chcesz, zapytaj: kto lub co jeszcze może?"]
   },
   pola: [
     { id: "sytuacja", t: "text", l: "Co się wydarzyło?" },
-    { id: "emocje", t: "chips", l: "1. Co czuję?", o: L.emocje, inne: true },
-    { id: "mowi", t: "area", l: "2. Co mówi mi ta emocja?" },
-    { id: "glos", t: "choice", l: "3. Czyj to głos?", o: ["Wrażliwe Dziecko", "Rozzłoszczone Dziecko", "Impulsywne Dziecko", "Krytyk", "Zdrowy Dorosły", "Nie wiem"] },
-    { id: "niechce", t: "area", l: "Czego nie chcę?", c: "kr" },
-    { id: "chce", t: "area", l: "4. Czego chcę zamiast tego?", c: "zd" },
-    { id: "potrzeba", t: "chips", l: "5. Jaka niezaspokojona potrzeba za tym stoi?", o: L.potrzeby, inne: true, c: "dz" },
-    { id: "krytyk", t: "area", l: "Jeśli odezwał się Krytyk: co powiedział?", c: "kr" }
+    { id: "emocje", t: "chips", l: "1. Co czuję?", o: L.emocje },
+    { id: "glos", t: "chips", l: "2. Czyj to głos?", h: "Możesz zaznaczyć dwie lub trzy odpowiedzi.", o: ["Wrażliwe Dziecko", "Rozzłoszczone Dziecko", "Impulsywne Dziecko", "Krytyk", "Zdrowy Dorosły", "Nie wiem"], max: 3 },
+    { id: "s_mowi", t: "sec", l: "3. Co mówi mi ta emocja?" },
+    { id: "niechce", t: "area", l: "Że czegoś nie chcę. Czego nie chcę?", h: "To głos Rozzłoszczonego Dziecka: pokazuje, co przekroczyło moje granice.", c: "kr" },
+    { id: "chce", t: "area", l: "Że czegoś chcę. Czego chcę zamiast tego?", h: "To głos Wrażliwego Dziecka: pokazuje, czego mi brakuje i za czym tęsknię.", c: "dz" },
+    { id: "potrzeba", t: "chips", l: "4. Jaka niezaspokojona potrzeba za tym stoi?", o: L.potrzeby, c: "dz" }
   ],
-  podsumowanie: es => [`Najczęstsze potrzeby: ${topN(es, "potrzeba") || "–"}`, `Czyj głos: ${topN(es, "glos") || "–"}`] },
-
-{ id: "stop-dziecko", etap: 2, tytul: "Moja chwila STOP", krotko: "Gdy coś mocno poruszy: ciało, emocja, które Dziecko i czego potrzebuje.", czas: "2 min", kiedy: "w chwili silnej emocji albo zaraz po niej",
-  opis: {
-    cel: "Szybka wersja dziennika trybów na „gorące” chwile. Pomaga przerwać automatyczną reakcję i zamienić ją na troskę o potrzebę.",
-    kiedy: "W trakcie lub zaraz po sytuacji, która mocno Cię poruszyła.",
-    kroki: ["Trzy spokojne oddechy, z wydechem dłuższym niż wdech.", "Gdzie to czuję w ciele? Jaka to emocja i jak silna?", "„Ile mam teraz lat?” Które Dziecko się odezwało?", "„Czego teraz potrzebujesz?”", "Jaki mały krok wybieram jako Zdrowy Dorosły?"],
-    przyklad: "Wiadomość bez odpowiedzi · ściśnięty żołądek · lęk 7 · 10 lat · Wrażliwe Dziecko · pewność, że więź jest bezpieczna · mówię sobie: „To młodsza część mnie się boi, jestem przy niej” i zajmuję się czymś przyjemnym, zamiast sprawdzać telefon co minutę.",
-    wskazowki: ["Zdania dla Dziecka: Wrażliwe – „Widzę, że się boisz. Jestem tu”. Rozzłoszczone – „Masz prawo być zły. Zobaczymy, jak to powiedzieć”. Impulsywne – „Rozumiem, że chcesz tego teraz. Poczekamy 10 minut”."]
-  },
-  pola: [
-    { id: "co", t: "text", l: "Co się stało?" },
-    { id: "cialo", t: "chips", l: "Gdzie to czuję w ciele?", o: L.cialo, inne: true },
-    { id: "emocje", t: "chips", l: "Jaka to emocja?", o: L.emocje, inne: true },
-    { id: "sila", t: "scale", l: "Jak silna?", lo: "słaba", hi: "najsilniejsza" },
-    { id: "lata", t: "text", l: "Ile mam teraz lat?" },
-    { id: "dziecko", t: "choice", l: "Które Dziecko się odezwało?", o: L.dzieci, c: "dz" },
-    { id: "potrzeba", t: "chips", l: "Czego teraz potrzebuje?", o: L.potrzeby, inne: true, c: "dz" },
-    { id: "krok", t: "area", l: "Jaki mały krok wybieram jako Zdrowy Dorosły?", c: "zd" }
-  ],
-  podsumowanie: es => [`Średnia siła: ${avg(es.map(e => e.data.sila)) ?? "–"}/10`, `Najczęstsze potrzeby: ${topN(es, "potrzeba") || "–"}`] },
+  podsumowanie: es => [`Najczęstsze emocje: ${topN(es, "emocje") || "–"}`, `Najczęstsze potrzeby: ${topN(es, "potrzeba") || "–"}`, `Czyj głos: ${topN(es, "glos") || "–"}`] },
 
 { id: "kolo", etap: 2, tytul: "Koło Świadomości", krotko: "Pełne rozpisanie sytuacji: od faktów, przez pragnienia i potrzeby, do rezultatu.", czas: "15 min", kiedy: "2–3 razy w tygodniu, dla jednej ważnej sytuacji",
   opis: {
@@ -293,11 +270,11 @@ const CWICZENIA = [
   pola: [
     { id: "fakty", t: "area", l: "Sytuacja i fakty", h: "Co nagrałaby kamera?" },
     { id: "cialo", t: "area", l: "Doznania cielesne" },
-    { id: "uczucia", t: "chips", l: "Uczucia", o: L.emocje, inne: true },
+    { id: "uczucia", t: "chips", l: "Uczucia", o: L.emocje },
     { id: "sila", t: "scale", l: "Siła uczuć", lo: "słaba", hi: "najsilniejsza" },
     { id: "mysli", t: "area", l: "Myśli" },
     { id: "pragnienia", t: "area", l: "Pragnienia", h: "Czego chciałem(-am) w tamtej chwili?" },
-    { id: "potrzeby", t: "chips", l: "Potrzeby", o: L.potrzeby, inne: true, c: "dz" },
+    { id: "potrzeby", t: "chips", l: "Potrzeby", o: L.potrzeby, c: "dz" },
     { id: "tryby", t: "chips", l: "Tryby schematów", o: L.tryby, inne: true },
     { id: "dzialania", t: "area", l: "Podjęte działania" },
     { id: "wybory", t: "area", l: "Wybory w celu zaspokojenia potrzeby", h: "Co mógłby zrobić Zdrowy Dorosły?", c: "zd" },
@@ -316,7 +293,7 @@ const CWICZENIA = [
   },
   pola: [
     { id: "wydarzenie", t: "area", l: "Wydarzenie aktywujące" },
-    { id: "emocje", t: "chips", l: "Emocje", o: L.emocje, inne: true },
+    { id: "emocje", t: "chips", l: "Emocje", o: L.emocje },
     { id: "sila", t: "scale", l: "Siła emocji", lo: "słaba", hi: "najsilniejsza" },
     { id: "mysli", t: "area", l: "Myśli" },
     { id: "zachowanie", t: "area", l: "Zachowanie" },
@@ -355,13 +332,13 @@ const CWICZENIA = [
   ] },
 
 /* ═════════════ ETAP 3 · ZMIENIAM REAKCJE ═════════════ */
-{ id: "karta", etap: 3, tytul: "Karta przypominająca", krotko: "Gotowa odpowiedź Zdrowego Dorosłego na powracającą sytuację. Do czytania w trudnej chwili.", czas: "15 min", kiedy: "przygotuj raz (najlepiej na sesji), czytaj w trudnych chwilach", karta: true,
+{ id: "karta", etap: 3, tytul: "Karta przypominająca", krotko: "Gotowa odpowiedź Zdrowego Dorosłego na powracającą sytuację. Do czytania w trudnej chwili.", czas: "15 min", kiedy: "przygotuj raz (najlepiej na sesji), czytaj w trudnych chwilach", karta: true, bezDaty: true,
   opis: {
     cel: "Karta przypominająca (karta wspierająca) to klasyczne narzędzie terapii schematów. Gdy schemat jest aktywny, trudno myśleć jasno. Karta przypomina wtedy to, co wiesz w spokojnych chwilach: skąd bierze się ta reakcja, jak wygląda rzeczywistość i co możesz zrobić. Ma cztery części: uznanie emocji, nazwanie schematu, sprawdzenie rzeczywistości i wskazówkę, co zrobić.",
     kiedy: "Przygotuj kartę na sytuację, która często się powtarza i uruchamia schemat. Czytaj ją, gdy ta sytuacja się zdarza, a na początku także codziennie, żeby się utrwaliła.",
     kroki: ["Nazwij kartę, np. „Gdy partner się spóźnia”.", "Uznanie: „Teraz czuję…, bo…”. Nazwij emocję i wyzwalacz bez oceniania.", "Schemat: „Wiem, że to prawdopodobnie mój schemat/tryb…, który powstał, bo… Przez niego mam skłonność do…”.", "Rzeczywistość: „Choć wierzę, że…, to w rzeczywistości… Dowody: …”.", "Do Dziecka: jedno ciepłe zdanie od Zdrowego Dorosłego.", "Działanie: „Dlatego, choć mam ochotę…, zamiast tego…”.", "Gotową kartę przeczytaj na głos. Jeśli coś brzmi fałszywie, popraw to razem z terapeutą."],
     przyklad: "„Gdy szef krytykuje”. Teraz czuję wstyd i lęk, bo szef zwrócił uwagę na błąd. Wiem, że to mój schemat Wadliwości, który powstał, bo w domu każdy błąd oznaczał karę. Przez niego mam skłonność do myślenia, że się nie nadaję. Choć wierzę, że zaraz mnie zwolnią, w rzeczywistości szef uwagi daje wszystkim, a w ocenie rocznej dostałem dobrą opinię. Do Dziecka: „Masz prawo do błędów. Jesteś w porządku”. Dlatego, choć mam ochotę poprawiać wszystko do nocy, poprawię ten jeden punkt i skończę pracę o 17.",
-    wskazowki: ["Najlepsze karty są krótkie i pisane Twoim językiem.", "Możesz mieć kilka kart na różne sytuacje. Zobaczysz je na liście i otworzysz jednym dotknięciem."]
+    wskazowki: ["Najlepsze karty są krótkie i pisane Twoim językiem.", "Możesz mieć kilka kart na różne sytuacje. Wszystkie znajdziesz na ekranie Start, w części „Moje karty przypominające”, i otworzysz jednym dotknięciem."]
   },
   pola: [
     { id: "nazwa", t: "text", l: "Nazwa karty", h: "np. „Gdy szef krytykuje”" },
@@ -390,6 +367,53 @@ const CWICZENIA = [
     { id: "wartosci", t: "area", l: "Co jest dla mnie ważne (wartości)", c: "zd" },
     { id: "miejsca", t: "area", l: "Miejsca, rzeczy, zmysły, które mnie koją", c: "zd" },
     { id: "zdania", t: "area", l: "Moje zdania-kotwice", c: "zd" }
+  ] },
+
+{ id: "zd-obraz", etap: 3, tytul: "Mój Zdrowy Dorosły w obrazie", krotko: "Żywy obraz siebie w najlepszej formie. Do przeczytania przed trudną sytuacją.", czas: "15 min", kiedy: "przygotuj raz (najlepiej po sesji o Zdrowym Dorosłym), czytaj przed trudnymi sytuacjami", karta: true, bezDaty: true,
+  opis: {
+    cel: "Zdrowy Dorosły jest w Tobie, nawet jeśli w trudnych chwilach trudno go znaleźć. Najłatwiej przywołać go przez wspomnienie sytuacji, w której już nim byłeś(-aś). Im dokładniej ją opiszesz (uczucia, ciało, postawę, obraz siebie), tym łatwiej będzie Ci do niej wrócić, gdy będzie potrzebna. Ćwiczenie pochodzi z pracy z wyobrażeniami w terapii schematów.",
+    kiedy: "W spokojnej chwili. Gotową kartę przeczytaj przed sytuacją, która Cię niepokoi, i przypomnij sobie przy tym swoją postawę.",
+    kroki: ["Usiądź wygodnie, weź kilka spokojnych oddechów. Możesz zamknąć oczy.", "Przypomnij sobie sytuację, która była trudna, ale poradziłeś(-aś) sobie z nią dobrze i patrzysz na nią z pewną dumą. Wystarczy coś małego.", "Poczuj na nowo, co wtedy czułeś(-aś) i gdzie w ciele to było.", "Znajdź postawę ciała, która pasuje do tego uczucia. Przyjmij ją teraz.", "Wyobraź sobie zdjęcie siebie z tamtej chwili. Co na nim widać?", "Nadaj swojemu Zdrowemu Dorosłemu imię lub nazwę i zapisz zdanie, które mógłby Ci powiedzieć."],
+    przyklad: "Sytuacja: spokojnie powiedziałem szefowi, że nie zdążę z dwoma projektami naraz, i zaproponowałem kolejność. Czułem: spokój i dumę, ciepło w klatce piersiowej. Postawa: wyprostowany, stopy mocno na podłodze, spokojny oddech. Na zdjęciu: patrzę prosto, mówię wolno, ręce leżą spokojnie na stole. Nazwa: „Spokojny Kapitan”. Zdanie: „Wiesz, czego potrzebujesz, i możesz to powiedzieć”.",
+    wskazowki: ["Jeśli nic nie przychodzi do głowy, poszukaj sytuacji, w której zadbałeś(-aś) o kogoś innego. To też jest Twój Zdrowy Dorosły.", "Możesz mieć kilka takich kart, z różnych sytuacji."]
+  },
+  pola: [
+    { id: "nazwa", t: "text", l: "Jak nazywam swojego Zdrowego Dorosłego?", h: "np. „Spokojny Kapitan”, „Mądra Ja”" },
+    { id: "sytuacja", t: "area", l: "Sytuacja, w której nim byłem(-am)", h: "Trudna, ale dobrze sobie z nią poradziłem(-am)." },
+    { id: "uczucia", t: "area", l: "Co czułem(-am) i gdzie w ciele?", c: "zd" },
+    { id: "postawa", t: "area", l: "Jaka postawa ciała do tego pasuje?", c: "zd" },
+    { id: "obraz", t: "area", l: "Co widać na moim „zdjęciu” z tamtej chwili?", c: "zd" },
+    { id: "zdanie", t: "area", l: "Co mówi do mnie mój Zdrowy Dorosły?", c: "zd" }
+  ] },
+
+{ id: "zd-codziennie", etap: 3, tytul: "Codzienne wzmacnianie Zdrowego Dorosłego", krotko: "Wieczorem zaznacz, co dziś wzmocniło Twojego Zdrowego Dorosłego.", czas: "1 min", kiedy: "codziennie wieczorem",
+  opis: {
+    cel: "Zdrowy Dorosły rośnie jak mięsień: od codziennych, zwykłych czynności. Niektóre zajęcia szczególnie go uruchamiają, np. uczenie się czegoś nowego, ruch czy branie odpowiedzialności. To ćwiczenie pomaga je zauważać i świadomie planować.",
+    kiedy: "Codziennie wieczorem, przez co najmniej dwa tygodnie. Wystarczy minuta.",
+    kroki: ["Przypomnij sobie dzień.", "Zaznacz wszystko, co dziś zrobiłeś(-aś) z listy. Jeśli zrobiłeś(-aś) coś innego, co Cię wzmocniło, dopisz to.", "Oceń, jak silny był dziś Twój Zdrowy Dorosły.", "Jeśli chcesz, zapisz jedną rzecz, którą zrobisz jutro."],
+    przyklad: "Zaznaczone: ruch, odhaczyłem zadanie i nagrodziłem się, rozmowa o tym, co ważne. Siła: 6/10. Jutro: nowy przepis na kolację.",
+    wskazowki: ["Jeśli w gorszy dzień nic nie zaznaczysz, to też jest informacja. Zaplanuj wtedy na jutro jedną, najprostszą rzecz z listy.", "Po dwóch tygodniach zobaczysz w raporcie, co najczęściej Cię wzmacnia. Warto mieć te rzeczy w planie tygodnia."]
+  },
+  pola: [
+    { id: "co", t: "chips", l: "Co dziś zrobiłem(-am)?", o: ["nauczyłem(-am) się czegoś nowego", "rozmawiałem(-am) o tym, co ważne", "wziąłem(-ęłam) za coś odpowiedzialność", "ruszałem(-am) się", "coś naprawiłem(-am)", "zadbałem(-am) o zdrowie", "poczytałem(-am)", "zajmowałem(-am) się swoją pasją", "pomogłem(-am) komuś albo coś wyjaśniłem(-am)", "skończyłem(-am) zadanie i nagrodziłem(-am) się", "spróbowałem(-am) czegoś nowego", "napisałem(-am) sobie coś życzliwego"], inne: true, c: "zd" },
+    { id: "sila", t: "scale", l: "Jak silny był dziś mój Zdrowy Dorosły?", lo: "prawie go nie było", hi: "bardzo silny" },
+    { id: "jutro", t: "text", l: "Co zrobię jutro? (opcjonalnie)", c: "zd" }
+  ],
+  podsumowanie: es => [`Średnia siła Zdrowego Dorosłego: ${avg(es.map(e => e.data.sila)) ?? "–"}/10`, `Najczęściej: ${topN(es, "co", 4) || "–"}`] },
+
+{ id: "zd-3zdania", etap: 3, tytul: "Zdrowy Dorosły w trzech zdaniach", krotko: "Szybka odpowiedź w trudnej chwili: współczucie, realistyczny wniosek, działanie.", czas: "3 min", kiedy: "w trudnej chwili albo przed sytuacją, która Cię niepokoi",
+  opis: {
+    cel: "Zdrowy Dorosły odpowiada na trudną sytuację w trzech krokach. Najpierw okazuje współczucie: rozumie, skąd bierze się emocja. Potem wyciąga realistyczny wniosek, który nie jest ani surowy jak Krytyk, ani przerażony jak Dziecko. Na końcu wskazuje, co zrobić. Kolejność jest ważna: bez współczucia wniosek brzmi jak kolejna ocena.",
+    kiedy: "Kiedy tylko poczujesz, że odzywa się Krytyk, Dziecko albo tryb ochronny. Z czasem będziesz układać te trzy zdania w głowie, bez zapisywania.",
+    kroki: ["Opisz krótko sytuację.", "Współczucie: „To zrozumiałe, że czuję…, bo…”. Uwzględnij swoją historię.", "Realistyczny wniosek: „Ale to nie znaczy, że… W rzeczywistości…”.", "Działanie: „Dlatego teraz…”. Jeden konkretny krok."],
+    przyklad: "Sytuacja: mam powiedzieć koleżance, że jej żarty mnie ranią. Współczucie: „To zrozumiałe, że się boję. W domu sprzeciw zawsze kończył się awanturą”. Wniosek: „Ale to nie znaczy, że teraz też tak będzie. Mam prawo powiedzieć, co mi przeszkadza, a ona zwykle reaguje spokojnie”. Działanie: „Dlatego jutro przy kawie powiem jej to jednym zdaniem”.",
+    wskazowki: ["Pisz do siebie tak, jak mówiłbyś(-abyś) do bliskiej osoby w tej samej sytuacji.", "Jeśli zdanie o współczuciu brzmi sztucznie, zacznij od: „Każdy na moim miejscu…”."]
+  },
+  pola: [
+    { id: "sytuacja", t: "text", l: "Sytuacja" },
+    { id: "wspolczucie", t: "area", l: "1. Współczucie", h: "„To zrozumiałe, że czuję…, bo…”", c: "dz" },
+    { id: "wniosek", t: "area", l: "2. Realistyczny wniosek", h: "„Ale to nie znaczy, że… W rzeczywistości…”", c: "zd" },
+    { id: "dzialanie", t: "area", l: "3. Działanie", h: "„Dlatego teraz…”", c: "zd" }
   ] },
 
 { id: "krytyk", etap: 3, tytul: "Karta: granica dla Krytyka", krotko: "Osiem kroków, by postawić Krytykowi granicę i zadbać o Dziecko.", czas: "10 min", kiedy: "gdy Krytyk jest głośny",
@@ -496,19 +520,19 @@ const CWICZENIA = [
   ],
   podsumowanie: es => [`Praktyka: ${es.length} razy`, `Napięcie: ${przedPo(es, "przed", "po")}`] },
 
-{ id: "interpretacja", etap: 3, tytul: "STOP: zmień interpretację", krotko: "Gdy pierwsza interpretacja budzi silny lęk, przygnębienie lub złość.", czas: "10 min", kiedy: "gdy emocja jest silna (od 5/10)",
+{ id: "interpretacja", etap: 3, tytul: "STOP: zmień interpretację", krotko: "Gdy pierwsza interpretacja budzi silną emocję: lęk, smutek, złość, wstyd, poczucie winy albo zazdrość.", czas: "10 min", kiedy: "gdy emocja jest silna (od 5/10)",
   opis: {
-    cel: "Najczęściej wpadamy w trzy interpretacje: katastroficzną (lęk), czarnowidzką (przygnębienie) i wrogą (złość). Ćwiczenie pomaga zatrzymać się przy pierwszej interpretacji, oddzielić ją od faktów i znaleźć inne: realistyczne, życzliwsze, a czasem zabawne.",
+    cel: "Pierwsza interpretacja często przybiera jedną z powtarzalnych form: katastroficzną (lęk), czarnowidzką (smutek), wrogą (złość), obwiniającą siebie (poczucie winy), zawstydzającą (wstyd), odrzucającą lub porzucającą (smutek, lęk), nieufną, porównującą (zazdrość), bezradną, wymagającą albo skupioną na niesprawiedliwości. Rozpoznanie, w którą z nich wpadasz, to już połowa drogi. Ćwiczenie pomaga zatrzymać się przy pierwszej interpretacji, oddzielić ją od faktów i znaleźć inne: realistyczne, życzliwsze, a czasem zabawne.",
     kiedy: "Gdy emocja przekracza 5/10. Przy złości: nie odpisuj i nie podejmuj decyzji, dopóki emocja nie opadnie.",
-    kroki: ["S – Stop: nazwij emocję, jej siłę i pierwszą interpretację. Oceń wiarę w nią.", "T – Krok w tył: kilka oddechów, dystans.", "O – Oddziel fakty od interpretacji (test kamery) i sprawdź pułapki myślenia.", "P – Przeformułuj: znajdź co najmniej trzy inne wersje, jedną zabawną i jedną najbardziej realistyczną.", "Oceń ponownie emocję i wiarę. Zdecyduj, co robisz dalej."],
+    kroki: ["S – Stop: nazwij emocję, jej siłę i pierwszą interpretację. Zaznacz, jakiego jest rodzaju (może być kilka). Oceń wiarę w nią.", "T – Krok w tył: kilka oddechów, dystans.", "O – Oddziel fakty od interpretacji (test kamery) i sprawdź pułapki myślenia.", "P – Przeformułuj: znajdź co najmniej trzy inne wersje, jedną zabawną i jedną najbardziej realistyczną.", "Oceń ponownie emocję i wiarę. Zdecyduj, co robisz dalej."],
     przyklad: "Szef napisał: „Porozmawiamy jutro”. Katastroficzna: „Zwolni mnie” (80%, lęk 8). Fakty: jedno zdanie, bez tonu. Inne wersje: chce omówić projekt, ma nowe zadanie, chce coś zaplanować. Zabawna: zwiastun filmowy „Jeden mail. Jedna noc. Jutro o dziesiątej…”. Realistyczna: „Nie wiem, o co chodzi, dowiem się jutro”. Po: 40%, lęk 4.",
     wskazowki: ["Przy złości humor ma obniżać napięcie, a nie służyć jako broń.", "Pułapki myślenia: przepowiadanie przyszłości, czytanie w myślach, przypisywanie złych intencji, uogólnianie, etykietowanie, filtr, „powinności”."]
   },
   pola: [
     { id: "s1", t: "sec", l: "S – Stop: zauważ" },
     { id: "sytuacja", t: "area", l: "Sytuacja" },
-    { id: "rodzaj", t: "chips", l: "Rodzaj interpretacji", o: ["katastroficzna (lęk)", "czarnowidzka (przygnębienie)", "wroga (złość)"] },
-    { id: "emocje", t: "chips", l: "Emocja", o: L.emocje, inne: true },
+    { id: "rodzaj", t: "chips", l: "Rodzaj interpretacji", o: ["katastroficzna: „stanie się coś strasznego” (lęk)", "czarnowidzka: „nic się nie uda, zawsze tak będzie” (smutek)", "wroga: „robi mi to celowo” (złość)", "obwiniająca siebie: „to moja wina” (poczucie winy)", "zawstydzająca: „wyszedłem(-am) na idiotę” (wstyd)", "odrzucająca: „nie jestem dla nikogo ważny(-a)” (smutek, żal)", "porzucająca: „zostawi mnie” (lęk)", "nieufna: „chce mnie wykorzystać” (lęk, złość)", "porównująca: „inni mają lepiej” (zazdrość)", "bezradna: „nic nie mogę zrobić” (lęk, smutek)", "wymagająca: „musi być idealnie” (niepokój)", "niesprawiedliwość: „to nie fair” (złość, żal)"] },
+    { id: "emocje", t: "chips", l: "Emocja", o: L.emocje },
     { id: "sila_przed", t: "scale", l: "Siła emocji", lo: "słaba", hi: "najsilniejsza" },
     { id: "interpretacja", t: "area", l: "Moja pierwsza interpretacja", c: "kr" },
     { id: "wiara_przed", t: "pct", l: "Na ile w nią wierzę?" },
@@ -560,22 +584,27 @@ const CWICZENIA = [
   ],
   podsumowanie: es => { const sum = es.reduce((s, e) => s + (Number(e.data.minuty) || 0), 0); return [`Praktyka: ${es.length} razy, łącznie ${sum} min`, `Średnia łatwość: ${avg(es.map(e => e.data.latwosc)) ?? "–"}/10`]; } },
 
-{ id: "stop-act", etap: 3, tytul: "STOP: chwila wolności", krotko: "Zatrzymaj się, zrób krok w tył, obserwuj, wybierz działanie.", czas: "2 min", kiedy: "kilka razy dziennie, także w spokojnych chwilach",
+{ id: "stop-act", etap: 3, tytul: "STOP: chwila wolności", krotko: "Technika z terapii DBT: zatrzymaj się, cofnij się, obserwuj, a dopiero potem działaj.", czas: "2 min", kiedy: "w chwili silnej emocji albo gdy czujesz, że zaraz zareagujesz „po staremu”; ćwicz też w spokojnych chwilach",
   opis: {
-    cel: "Między bodźcem a reakcją jest przestrzeń, a w niej wolność wyboru. STOP pomaga tę przestrzeń odzyskać i przerwać automatyczne reakcje.",
-    kiedy: "Kilka razy dziennie. Ćwicz też w spokojnych chwilach, wtedy łatwiej sięgnąć po STOP w trudnej sytuacji.",
-    kroki: ["S – Stop: zatrzymaj się na kilka sekund.", "T – Krok w tył: spokojny oddech, wydech dłuższy niż wdech.", "O – Obserwuj: ciało, emocje, myśli, tryb. Zapytaj: czego teraz chcę? Często to coś prostego: woda, jedzenie, ruch, odpoczynek.", "P – Działaj: wybierz działanie albo zaplanuj, kiedy to zrobisz."],
-    przyklad: "Kłótnia na czacie. Zauważam gorąco i złość, Rozzłoszczone Dziecko. Chcę: odpocząć, coś zjeść. Wybieram: odkładam telefon na 30 minut i robię obiad.",
-    wskazowki: ["Zmęczenie i głód, których nie zauważamy, dolewają oliwy do automatycznych reakcji."]
+    cel: "Między bodźcem a reakcją jest przestrzeń, a w niej wolność wyboru. STOP to technika z terapii dialektyczno-behawioralnej (DBT). Pomaga tę przestrzeń odzyskać: zatrzymać automatyczną reakcję, wrócić do teraźniejszości i dopiero wtedy wybrać, co zrobić.",
+    kiedy: "Gdy emocja rośnie i czujesz, że zaraz coś powiesz albo zrobisz pod jej wpływem. Ćwicz też w spokojnych chwilach, wtedy łatwiej sięgnąć po STOP w trudnej sytuacji.",
+    kroki: ["S – Stop, zatrzymaj się: zamrzyj na chwilę. Nic nie mów, nic nie rób, nie odpisuj.", "T – Take a step back, zrób krok w tył: wycofaj się mentalnie z sytuacji (a jeśli trzeba, także fizycznie). Weź kilka spokojnych oddechów, z wydechem dłuższym niż wdech.", "O – Observe, obserwuj: zauważ, co się dzieje dookoła i w Tobie. Złap kontakt z teraźniejszością: dotknij czegoś (stołu, oparcia krzesła, własnych dłoni), ponazywaj to, co widzisz i słyszysz, poczuj stopy na podłodze.", "P – Proceed, działaj uważnie: dopiero teraz zdecyduj, co zrobić. Zapytaj: co pomoże mi w tej sytuacji, a co ją pogorszy?"],
+    przyklad: "Kłótnia na czacie, chcę natychmiast odpisać coś ostrego. S: odkładam telefon. T: wstaję od biurka, trzy wolne oddechy. O: dotykam chłodnego parapetu, nazywam: „szare niebo, szum lodówki, kubek na stole”. Złość spada z 8 do 5. P: odpiszę za pół godziny, spokojnie, jednym zdaniem.",
+    wskazowki: ["Najważniejsze jest S: samo zatrzymanie daje czas, którego emocja nie lubi.", "Krok O nie polega na analizowaniu. Chodzi o kontakt ze zmysłami i z tym, co jest tu i teraz."]
   },
   pola: [
     { id: "co", t: "text", l: "Co się działo?" },
-    { id: "zauwazam", t: "area", l: "O – Co zauważyłem(-am)?", h: "ciało, emocje, myśli, tryb" },
-    { id: "chce", t: "text", l: "Czego wtedy chciałem(-am)?" },
-    { id: "wybor", t: "area", l: "P – Co wybrałem(-am)?", c: "zd" },
-    { id: "pomoglo", t: "scale", l: "Na ile pomogło?", lo: "wcale", hi: "bardzo" }
+    { id: "emocje", t: "chips", l: "Co czułem(-am)?", o: L.emocje },
+    { id: "sila", t: "scale", l: "Siła emocji przed STOP", lo: "słaba", hi: "najsilniejsza" },
+    { id: "s_s", t: "sec", l: "S i T – Zatrzymaj się, zrób krok w tył" },
+    { id: "krok", t: "area", l: "Jak się zatrzymałem(-am) i wycofałem(-am)?", h: "np. odłożyłem telefon, wyszedłem do innego pokoju, trzy oddechy" },
+    { id: "s_o", t: "sec", l: "O – Obserwuj" },
+    { id: "zauwazam", t: "area", l: "Co zauważyłem(-am) wokół siebie i w sobie?", h: "Czego dotknąłem(-am), co nazwałem(-am), co słyszałem(-am)?" },
+    { id: "s_p", t: "sec", l: "P – Działaj uważnie", c: "zd" },
+    { id: "wybor", t: "area", l: "Co wybrałem(-am)?", c: "zd" },
+    { id: "sila_po", t: "scale", l: "Siła emocji po STOP", lo: "słaba", hi: "najsilniejsza" }
   ],
-  podsumowanie: es => [`Średnio pomogło: ${avg(es.map(e => e.data.pomoglo)) ?? "–"}/10`] },
+  podsumowanie: es => [`Siła emocji: ${przedPo(es, "sila", "sila_po")}`, `Najczęstsze emocje: ${topN(es, "emocje") || "–"}`] },
 
 { id: "ugruntowanie", etap: 3, tytul: "Powrót do tu i teraz", krotko: "Które techniki ugruntowania działają u mnie najlepiej.", czas: "2 min", kiedy: "po użyciu techniki ugruntowania",
   opis: {
@@ -628,7 +657,7 @@ const CWICZENIA = [
   pola: [
     { id: "rodzaj", t: "choice", l: "Co zrobiłem(-am)?", o: ["odmówiłem(-am)", "poprosiłem(-am) o coś", "powiedziałem(-am) swoje zdanie", "postawiłem(-am) granicę"] },
     { id: "sytuacja", t: "area", l: "Sytuacja i z kim" },
-    { id: "potrzeba", t: "chips", l: "O jaką potrzebę zadbałem(-am)?", o: L.potrzeby, inne: true },
+    { id: "potrzeba", t: "chips", l: "O jaką potrzebę zadbałem(-am)?", o: L.potrzeby },
     { id: "zdanie", t: "area", l: "Co dokładnie powiedziałem(-am)?", c: "zd" },
     { id: "krytyk", t: "area", l: "Co przewidywał Krytyk / tryb Uległy?", c: "kr" },
     { id: "wynik", t: "area", l: "Co się naprawdę wydarzyło?" },
@@ -681,7 +710,7 @@ const CWICZENIA = [
   pola: [
     { id: "zrobione", t: "area", l: "Trzy rzeczy, które dziś zrobiłem(-am)" },
     { id: "chwila", t: "area", l: "Jedna dobra chwila", c: "em" },
-    { id: "potrzeba", t: "chips", l: "Która potrzeba była wtedy zaspokojona?", o: L.potrzeby, inne: true },
+    { id: "potrzeba", t: "chips", l: "Która potrzeba była wtedy zaspokojona?", o: L.potrzeby },
     { id: "nastroj", t: "scale", l: "Nastrój dnia", lo: "bardzo zły", hi: "bardzo dobry" }
   ],
   podsumowanie: es => [`Średni nastrój: ${avg(es.map(e => e.data.nastroj)) ?? "–"}/10`, `Zaspokajane potrzeby: ${topN(es, "potrzeba") || "–"}`] },
@@ -734,10 +763,10 @@ const CWICZENIA = [
   pola: [
     { id: "sytuacja", t: "area", l: "Sytuacja" },
     { id: "widac", t: "area", l: "Co było widać na zewnątrz?" },
-    { id: "wierzch", t: "chips", l: "Emocja na wierzchu", o: ["złość", "irytacja", "smutek", "chłód / obojętność", "pogarda", "lęk"], inne: true, c: "kr" },
-    { id: "pod", t: "chips", l: "Emocje pod spodem", o: ["smutek", "lęk", "wstyd", "samotność", "poczucie odrzucenia", "bezradność", "złość"], inne: true, c: "dz" },
+    { id: "wierzch", t: "chips", l: "Emocja na wierzchu", o: L.emocje, c: "kr" },
+    { id: "pod", t: "chips", l: "Emocje pod spodem", o: L.emocje, c: "dz" },
     { id: "tryb", t: "chips", l: "Mój tryb", o: L.tryby, inne: true },
-    { id: "potrzeba", t: "chips", l: "Moja potrzeba", o: L.potrzeby, inne: true },
+    { id: "potrzeba", t: "chips", l: "Moja potrzeba", o: L.potrzeby },
     { id: "komunikat", t: "area", l: "Jak to powiem partnerowi?", h: "„Kiedy…, na wierzchu czuję…, ale pod spodem jest…. Potrzebuję…”", c: "zd" }
   ],
   podsumowanie: es => [`Na wierzchu: ${topN(es, "wierzch") || "–"}; pod spodem: ${topN(es, "pod") || "–"}`] },

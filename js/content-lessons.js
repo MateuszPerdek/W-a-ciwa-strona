@@ -76,11 +76,11 @@ const SVG = {
     <rect x="260" y="70" width="78" height="56" rx="10" class="f-soft"/><text x="299" y="96" text-anchor="middle" class="b">Reakcja</text><text x="299" y="113" text-anchor="middle" class="s">wybrana</text>
     <rect x="92" y="14" width="156" height="160" rx="14" class="f-zd"/>
     <text x="170" y="38" text-anchor="middle" class="t-w b">Przestrzeń wolności</text>
-    <text x="104" y="68" class="t-w s">S – zatrzymaj się</text>
-    <text x="104" y="92" class="t-w s">T – oddech, dystans</text>
-    <text x="104" y="116" class="t-w s">O – obserwuj i zapytaj:</text>
-    <text x="118" y="132" class="t-w s b">czego teraz chcę?</text>
-    <text x="104" y="156" class="t-w s">P – wybierz działanie</text>
+    <text x="104" y="66" class="t-w s">S – zatrzymaj się</text>
+    <text x="104" y="90" class="t-w s">T – krok w tył</text>
+    <text x="104" y="114" class="t-w s">O – obserwuj, tu i teraz:</text>
+    <text x="118" y="130" class="t-w s">dotknij, nazwij</text>
+    <text x="104" y="156" class="t-w s">P – działaj uważnie</text>
     <path d="M80 98h10M248 98h10" class="ln"/>
     <path d="M41 126 V184 H299 V128" class="ln dash"/>
     <text x="170" y="200" text-anchor="middle" class="s mute">automatyzm: reakcja bez przerwy</text>
@@ -373,7 +373,7 @@ const LEKCJE = [
 
 { id: "l3-2", etap: 3, min: 6, tytul: "Tryby dziecięce",
   opis: "Wrażliwe, Rozzłoszczone, Impulsywne i Szczęśliwe Dziecko.",
-  cwiczenia: ["tryby-dziecko", "stop-dziecko", "niechce"],
+  cwiczenia: ["tryby-dziecko", "niechce"],
   html: `
 <p>Tryby dziecięce to części nas, które czują jak dziecko: mocno, całym ciałem i tu i teraz. Są w nich dawne emocje i potrzeby, które kiedyś zostały bez odpowiedzi.</p>
 <div class="mode c-dz"><h4>Wrażliwe Dziecko</h4><p>Czuje smutek, lęk, samotność, wstyd, bezradność. Myśli: „Nikt mnie nie chce”, „Nie dam rady”. <b>Potrzebuje:</b> pocieszenia, bezpieczeństwa, ciepła, zapewnienia, że nie jest samo.</p></div>
@@ -429,7 +429,7 @@ const LEKCJE = [
 
 { id: "l3-5", etap: 3, min: 5, tytul: "Zdrowy Dorosły",
   opis: "Część, którą wzmacniamy przez całą terapię.",
-  cwiczenia: ["tryby-zd", "zasoby", "karta"],
+  cwiczenia: ["tryby-zd", "zasoby", "zd-obraz", "zd-codziennie", "zd-3zdania", "karta"],
   html: `
 <p>Zdrowy Dorosły jest w każdym z nas, choć u niektórych ma mało miejsca. To część, która potrafi zatrzymać się, zobaczyć sytuację z dystansu i zadbać o siebie oraz o relacje.</p>
 <div class="mode c-zd"><h4>Co robi Zdrowy Dorosły?</h4>
@@ -564,18 +564,19 @@ const LEKCJE = [
 <div class="note"><b>Na początku to się nie udaje i tak ma być.</b> Myśli będą porywać. Celem nie jest pozbycie się myśli ani relaks, tylko <b>zauważanie</b> momentu, w którym nas porwały, i powrót na brzeg. To umiejętność, która rośnie z praktyką: najlepiej codziennie, kilka minut, przez co najmniej dwa tygodnie.</div>`},
 
 { id: "l4-4", etap: 4, min: 5, tytul: "STOP: przestrzeń między bodźcem a reakcją",
-  opis: "Cztery kroki, które przerywają automatyczne reakcje.",
+  opis: "Technika z DBT: cztery kroki, które przerywają automatyczne reakcje.",
   cwiczenia: ["stop-act", "interpretacja"],
   html: `
 <p>Między tym, co się wydarza, a naszą reakcją jest przestrzeń. Ta myśl, często przypisywana Viktorowi Franklowi, mówi coś bardzo praktycznego: w tej przestrzeni leży nasza wolność wyboru. Kiedy reagujemy automatycznie, tej przestrzeni nie widać. Ćwiczenie STOP pomaga ją odzyskać.</p>
 <figure>${SVG.stop}<figcaption>STOP otwiera przestrzeń, w której możesz wybrać reakcję.</figcaption></figure>
+<p>STOP to technika z terapii dialektyczno-behawioralnej (DBT), stworzonej przez Marshę Linehan. Ma cztery kroki:</p>
 <div class="steps">
-<div><b>S – Stop.</b> Zatrzymaj się. Przerwij to, co robisz, choćby na kilka sekund.</div>
-<div><b>T – Take a step back (krok w tył).</b> Weź spokojny oddech, z wydechem dłuższym niż wdech. Zrób dystans.</div>
-<div><b>O – Observe (obserwuj).</b> Co czuję w ciele? Jaka to emocja? Jakie myśli? Który tryb się odzywa? I najważniejsze: <b>czego teraz chcę?</b> Często to coś prostego: napić się wody, coś zjeść, przeciągnąć się, wyjść na powietrze, odłożyć telefon, zadzwonić do kogoś bliskiego.</div>
-<div><b>P – Proceed (działaj).</b> Wybierz działanie. Zrób to, czego chcesz, albo zaplanuj, kiedy to zrobisz, jeśli teraz się nie da.</div>
+<div><b>S – Stop (zatrzymaj się).</b> Zamrzyj na chwilę. Nic nie mów, nic nie rób, nie odpisuj. Nawet kilka sekund przerywa automatyczną reakcję.</div>
+<div><b>T – Take a step back (zrób krok w tył).</b> Wycofaj się mentalnie z sytuacji, a jeśli trzeba, także fizycznie: wyjdź do innego pokoju, odsuń się od biurka. Weź kilka spokojnych oddechów, z wydechem dłuższym niż wdech.</div>
+<div><b>O – Observe (obserwuj).</b> Zauważ, co się dzieje dookoła i w Tobie. Złap kontakt z teraźniejszością: dotknij czegoś (stołu, oparcia krzesła, własnych dłoni), ponazywaj to, co widzisz i słyszysz, poczuj stopy na podłodze. Nie analizuj, tylko zauważaj.</div>
+<div><b>P – Proceed (działaj uważnie).</b> Dopiero teraz zdecyduj, co zrobić. Zapytaj: co pomoże mi w tej sytuacji, a co ją pogorszy? Wybierz działanie zgodne z tym, na czym Ci zależy.</div>
 </div>
-<div class="note">Zmęczenie, głód czy pragnienie, których nie zauważamy, dolewają oliwy do automatycznych reakcji. Dlatego pytanie „czego teraz chcę?” jest tak ważne.</div>
+<div class="note">Najważniejsze jest pierwsze S. Silna emocja popycha do natychmiastowego działania, a samo zatrzymanie daje czas, w którym emocja może trochę opaść.</div>
 <div class="tip">Ćwicz STOP także w spokojnych chwilach, np. przed posiłkiem albo po odłożeniu telefonu. Wtedy łatwiej sięgnąć po niego w trudnej sytuacji.</div>`},
 
 { id: "l4-5", etap: 4, min: 5, tytul: "Okno tolerancji i powrót do tu i teraz",
