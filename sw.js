@@ -1,5 +1,5 @@
 /* Service worker: działanie offline. Po każdej zmianie treści podnieś numer wersji. */
-const VERSION = "moja-mapa-v2.2.0";
+const VERSION = "moja-mapa-v2.3.0";
 const FILES = ["./", "./index.html", "./styles.css", "./manifest.webmanifest",
   "./js/content-lessons.js", "./js/content-exercises.js", "./js/app.js",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png", "./polityka-prywatnosci.html", "./fonts.css",
