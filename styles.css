@@ -248,3 +248,13 @@ details.opt .opt-body{padding-bottom:12px}
 .cel-wykres .ln{fill:none;stroke:var(--zd);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
 .cel-wykres .pt{fill:var(--zd);stroke:var(--paper);stroke-width:2}
 .cel-postep .btn{width:100%;margin-top:10px}
+
+.cele-start ul{list-style:none;margin:0;padding:0}
+.cele-start li{padding:8px 0;border-bottom:1px solid var(--line)}
+.cele-start li:last-child{border-bottom:0}
+.cele-start .cel-t{display:block;font-weight:550;margin-bottom:6px}
+.cel-pasek{display:inline-block;vertical-align:middle;width:calc(100% - 92px);height:8px;border-radius:4px;background:var(--zdbg);overflow:hidden;margin-right:8px}
+.cel-pasek i{display:block;height:100%;background:var(--zd);border-radius:4px}
+.cele-start small{color:var(--mute)}
+.cele-btn{display:flex;gap:8px;margin:12px 0 6px}
+.cele-btn .btn{flex:1;text-align:center;justify-content:center}

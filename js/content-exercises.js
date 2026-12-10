@@ -35,41 +35,6 @@ const przedPo = (es, a, b, jedn = "") => `${avg(es.map(e => e.data[a])) ?? "–"
 
 const CWICZENIA = [
 /* ═════════════ ETAP 1 · POZNAJĘ SIEBIE ═════════════ */
-{ id: "mysli", etap: 1, tytul: "Dziennik myśli automatycznych", krotko: "Klasyczny zapis ABC: zdarzenie, myśli, konsekwencje, a na końcu odpowiedź Zdrowego Dorosłego.", czas: "10 min", kiedy: "po sytuacji, która wywołała silną emocję, najlepiej tego samego dnia",
-  opis: {
-    cel: "Myśli pojawiają się automatycznie i brzmią jak prawda. Dziennik pozwala je złapać, zobaczyć, jak wpływają na emocje i zachowanie, i sprawdzić, czy da się spojrzeć na sytuację inaczej. A to zdarzenie aktywujące, B to myśli i przekonania, C to konsekwencje: emocje, ciało, zachowanie.",
-    kiedy: "Gdy nastrój nagle się zmieni albo emocja przekroczy 5/10. Najlepiej tego samego dnia, wieczorem, gdy emocje już opadną. Wystarczą 3–4 wpisy w tygodniu.",
-    kroki: [
-      "A: opisz sytuację jak kamera, same fakty, bez ocen: gdzie, kiedy, kto, co się stało.",
-      "B: zapisz myśli dosłownie, tak jak brzmiały w głowie („Znowu zawaliłem”, a nie „pomyślałem, że coś poszło źle”). Oceń, na ile w nie wierzysz (0–100%).",
-      "C: zaznacz emocje i ich siłę (0–10), odczucia w ciele i to, co zrobiłeś(-aś) albo miałeś(-aś) ochotę zrobić.",
-      "Zdrowy Dorosły (opcjonalnie, rozwiń tę część): zbierz fakty za myślą i przeciw niej. Zapytaj: co powiedziałby mądry, życzliwy przyjaciel? Jakiej potrzeby to dotyczyło? Co zrobię teraz?", "Po ćwiczeniu oceń jeszcze raz wiarę w pierwszą myśl i siłę emocji."
-    ],
-    przyklad: "A: koleżanka nie odpowiedziała na powitanie. B: „Jest na mnie zła, coś zrobiłem nie tak” (80%). C: lęk 6/10, ścisk w żołądku, unikam jej cały dzień. Zdrowy Dorosły: „Mogła mnie nie zauważyć. Nie mam dowodów, że chodzi o mnie. Zapytam, jak się czuje”. Po: wiara 30%, lęk 3/10.",
-    wskazowki: ["Część Zdrowego Dorosłego jest opcjonalna i domyślnie zwinięta. Jeśli nie umiesz znaleźć innej myśli, zostaw ją pustą. Dokończymy ją razem na sesji.", "Nie chodzi o „pozytywne myślenie”, tylko o realistyczne: takie, które bierze pod uwagę wszystkie fakty."]
-  },
-  pola: [
-    { id: "sA", t: "sec", l: "A – Zdarzenie aktywujące" },
-    { id: "a", t: "area", l: "Co się wydarzyło?", h: "Gdzie, kiedy, z kim? Same fakty, jak z kamery." },
-    { id: "sB", t: "sec", l: "B – Myśli i przekonania" },
-    { id: "b", t: "area", l: "Co sobie pomyślałem(-am)?", h: "Zapisz dosłownie, tak jak brzmiało w głowie." },
-    { id: "b_wiara", t: "pct", l: "Na ile w to wierzę?" },
-    { id: "sC", t: "sec", l: "C – Konsekwencje" },
-    { id: "c_emocje", t: "chips", l: "Emocje", o: L.emocje },
-    { id: "c_sila", t: "scale", l: "Siła emocji", lo: "słaba", hi: "najsilniejsza" },
-    { id: "c_cialo", t: "chips", l: "Ciało", o: L.cialo, inne: true },
-    { id: "c_zach", t: "area", l: "Co zrobiłem(-am) albo miałem(-am) ochotę zrobić?" },
-    { id: "sZD", t: "sec", l: "Odpowiedź Zdrowego Dorosłego", c: "zd", zwin: true, h: "Tę część możesz pominąć albo uzupełnić później, np. razem z terapeutą na sesji." },
-    { id: "zd_fakty", t: "area", l: "Co mówią fakty?", h: "Co przemawia za moją myślą, a co przeciw niej?", c: "zd" },
-    { id: "zd_mysl", t: "area", l: "Co powiedziałby Zdrowy Dorosły?", h: "Życzliwie i realistycznie, jak mądry przyjaciel", c: "zd" },
-    { id: "zd_potrzeba", t: "chips", l: "Czego potrzebowałem(-am)?", o: L.potrzeby, c: "zd" },
-    { id: "zd_dzialanie", t: "area", l: "Co zrobię teraz lub następnym razem?", c: "zd" },
-    { id: "sPo", t: "sec", l: "Po ćwiczeniu" },
-    { id: "b_wiara_po", t: "pct", l: "Na ile teraz wierzę w pierwszą myśl?" },
-    { id: "c_sila_po", t: "scale", l: "Siła emocji teraz", lo: "słaba", hi: "najsilniejsza" }
-  ],
-  podsumowanie: es => [`Wiara w pierwszą myśl: ${przedPo(es, "b_wiara", "b_wiara_po", "%")}`, `Siła emocji: ${przedPo(es, "c_sila", "c_sila_po")}`, `Najczęstsze emocje: ${topN(es, "c_emocje") || "–"}`, `Najczęstsze potrzeby: ${topN(es, "zd_potrzeba") || "–"}`] },
-
 { id: "cele", etap: 1, tytul: "Moje cele terapii", krotko: "Arkusz celów: czego chcę, po czym poznam postęp, pierwszy krok i plan „jeśli–to”.", czas: "20–30 min", kiedy: "na początku terapii, najlepiej razem z terapeutą; wracaj do niego co 4–6 tygodni", karta: true,
   opis: {
     cel: "Dobrze nazwane cele nadają terapii kierunek. Badania nad psychoterapią pokazują, że im bardziej pacjent i terapeuta zgadzają się co do celów, tym lepsze są efekty terapii. Pomaga też to, jak cel jest sformułowany: cele „dążeniowe” („chcę…”) wiążą się z większą poprawą niż cele „unikowe” („nie chcę…”). A konkretny plan „jeśli–to” wyraźnie zwiększa szansę, że zamiar zamieni się w działanie. Ten arkusz prowadzi Cię przez wszystkie te kroki: od obszaru trudności, przez cel i potrzebę, która za nim stoi, do pierwszego małego kroku.",
@@ -129,6 +94,41 @@ const CWICZENIA = [
     ]);
   },
   podsumowanie: es => [1, 2, 3].map(i => { const v = es.map(e => e.data["p" + i]).filter(x => x != null); return v.length ? `Cel ${i}: ${v[0]}/10 → ${v[v.length - 1]}/10 (ocen: ${v.length})` : null; }).filter(Boolean) },
+
+{ id: "mysli", etap: 1, tytul: "Dziennik myśli automatycznych", krotko: "Klasyczny zapis ABC: zdarzenie, myśli, konsekwencje, a na końcu odpowiedź Zdrowego Dorosłego.", czas: "10 min", kiedy: "po sytuacji, która wywołała silną emocję, najlepiej tego samego dnia",
+  opis: {
+    cel: "Myśli pojawiają się automatycznie i brzmią jak prawda. Dziennik pozwala je złapać, zobaczyć, jak wpływają na emocje i zachowanie, i sprawdzić, czy da się spojrzeć na sytuację inaczej. A to zdarzenie aktywujące, B to myśli i przekonania, C to konsekwencje: emocje, ciało, zachowanie.",
+    kiedy: "Gdy nastrój nagle się zmieni albo emocja przekroczy 5/10. Najlepiej tego samego dnia, wieczorem, gdy emocje już opadną. Wystarczą 3–4 wpisy w tygodniu.",
+    kroki: [
+      "A: opisz sytuację jak kamera, same fakty, bez ocen: gdzie, kiedy, kto, co się stało.",
+      "B: zapisz myśli dosłownie, tak jak brzmiały w głowie („Znowu zawaliłem”, a nie „pomyślałem, że coś poszło źle”). Oceń, na ile w nie wierzysz (0–100%).",
+      "C: zaznacz emocje i ich siłę (0–10), odczucia w ciele i to, co zrobiłeś(-aś) albo miałeś(-aś) ochotę zrobić.",
+      "Zdrowy Dorosły (opcjonalnie, rozwiń tę część): zbierz fakty za myślą i przeciw niej. Zapytaj: co powiedziałby mądry, życzliwy przyjaciel? Jakiej potrzeby to dotyczyło? Co zrobię teraz?", "Po ćwiczeniu oceń jeszcze raz wiarę w pierwszą myśl i siłę emocji."
+    ],
+    przyklad: "A: koleżanka nie odpowiedziała na powitanie. B: „Jest na mnie zła, coś zrobiłem nie tak” (80%). C: lęk 6/10, ścisk w żołądku, unikam jej cały dzień. Zdrowy Dorosły: „Mogła mnie nie zauważyć. Nie mam dowodów, że chodzi o mnie. Zapytam, jak się czuje”. Po: wiara 30%, lęk 3/10.",
+    wskazowki: ["Część Zdrowego Dorosłego jest opcjonalna i domyślnie zwinięta. Jeśli nie umiesz znaleźć innej myśli, zostaw ją pustą. Dokończymy ją razem na sesji.", "Nie chodzi o „pozytywne myślenie”, tylko o realistyczne: takie, które bierze pod uwagę wszystkie fakty."]
+  },
+  pola: [
+    { id: "sA", t: "sec", l: "A – Zdarzenie aktywujące" },
+    { id: "a", t: "area", l: "Co się wydarzyło?", h: "Gdzie, kiedy, z kim? Same fakty, jak z kamery." },
+    { id: "sB", t: "sec", l: "B – Myśli i przekonania" },
+    { id: "b", t: "area", l: "Co sobie pomyślałem(-am)?", h: "Zapisz dosłownie, tak jak brzmiało w głowie." },
+    { id: "b_wiara", t: "pct", l: "Na ile w to wierzę?" },
+    { id: "sC", t: "sec", l: "C – Konsekwencje" },
+    { id: "c_emocje", t: "chips", l: "Emocje", o: L.emocje },
+    { id: "c_sila", t: "scale", l: "Siła emocji", lo: "słaba", hi: "najsilniejsza" },
+    { id: "c_cialo", t: "chips", l: "Ciało", o: L.cialo, inne: true },
+    { id: "c_zach", t: "area", l: "Co zrobiłem(-am) albo miałem(-am) ochotę zrobić?" },
+    { id: "sZD", t: "sec", l: "Odpowiedź Zdrowego Dorosłego", c: "zd", zwin: true, h: "Tę część możesz pominąć albo uzupełnić później, np. razem z terapeutą na sesji." },
+    { id: "zd_fakty", t: "area", l: "Co mówią fakty?", h: "Co przemawia za moją myślą, a co przeciw niej?", c: "zd" },
+    { id: "zd_mysl", t: "area", l: "Co powiedziałby Zdrowy Dorosły?", h: "Życzliwie i realistycznie, jak mądry przyjaciel", c: "zd" },
+    { id: "zd_potrzeba", t: "chips", l: "Czego potrzebowałem(-am)?", o: L.potrzeby, c: "zd" },
+    { id: "zd_dzialanie", t: "area", l: "Co zrobię teraz lub następnym razem?", c: "zd" },
+    { id: "sPo", t: "sec", l: "Po ćwiczeniu" },
+    { id: "b_wiara_po", t: "pct", l: "Na ile teraz wierzę w pierwszą myśl?" },
+    { id: "c_sila_po", t: "scale", l: "Siła emocji teraz", lo: "słaba", hi: "najsilniejsza" }
+  ],
+  podsumowanie: es => [`Wiara w pierwszą myśl: ${przedPo(es, "b_wiara", "b_wiara_po", "%")}`, `Siła emocji: ${przedPo(es, "c_sila", "c_sila_po")}`, `Najczęstsze emocje: ${topN(es, "c_emocje") || "–"}`, `Najczęstsze potrzeby: ${topN(es, "zd_potrzeba") || "–"}`] },
 
 { id: "pauza", etap: 1, tytul: "Pauza: emocja i potrzeba", krotko: "Minuta, żeby sprawdzić, co czuję, gdzie to czuję i czego potrzebuję.", czas: "1 min", kiedy: "3 razy dziennie: rano, po południu, wieczorem",
   opis: {

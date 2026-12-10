@@ -182,6 +182,19 @@ function vStart(m) {
       <div class="row">${installEvt ? `<button class="btn" id="do-install">Zainstaluj</button>` : `<a class="btn" href="#/instalacja">Jak to zrobić?</a>`}<button class="btn ghost" id="hide-install">Nie teraz</button></div></div>`;
   }
 
+  const celeK = S.entries.filter(e => e.ex === "cele").sort((a, b) => b.when.localeCompare(a.when))[0];
+  if (celeK) {
+    const oc = S.entries.filter(e => e.ex === "cele-postep" && e.when >= celeK.when).sort((a, b) => a.when.localeCompare(b.when));
+    const ost = oc[oc.length - 1];
+    const wiersze = [1, 2, 3].filter(i => celeK.data["c" + i + "_cel"]).map(i => {
+      const start = celeK.data["c" + i + "_teraz"], teraz = ost && ost.data["p" + i] != null ? ost.data["p" + i] : start;
+      return `<li><span class="cel-t">${esc(celeK.data["c" + i + "_cel"])}</span>${teraz != null ? `<span class="cel-pasek"><i style="width:${teraz * 10}%"></i></span><small>${teraz}/10${start != null && teraz !== start ? ` (start ${start})` : ""}</small>` : ""}</li>`;
+    }).join("");
+    html += `<h2 class="h2">Moje cele</h2><div class="card cele-start"><ul>${wiersze}</ul>
+      <div class="cele-btn"><a class="btn ghost" href="#/karta/${celeK.id}">Moje cele i wykres</a><a class="btn" href="#/wpis/cele-postep/nowy">Oceń postęp</a></div>
+      ${ost ? `<small class="meta">Ostatnia ocena: ${esc(fmtDT(ost.when))}</small>` : `<small class="meta">Nie oceniałeś(-aś) jeszcze postępu.</small>`}</div>`;
+  }
+
   const karty = S.entries.filter(e => e.ex === "karta").sort((a, b) => (a.data.nazwa || "").localeCompare(b.data.nazwa || "", "pl"));
   if (karty.length) {
     html += `<h2 class="h2">Moje karty przypominające</h2><div class="list">${karty.map(e => `<a class="item" href="#/karta/${e.id}"><span class="tag t-karta">karta</span><span class="it">${esc(e.data.nazwa || "Karta bez nazwy")}</span>${ICON.chev}</a>`).join("")}</div>`;
