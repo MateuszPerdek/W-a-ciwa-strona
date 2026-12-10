@@ -234,3 +234,17 @@ details.opt summary .sec{margin:0}
 details.opt.c-zd{border-left:5px solid var(--zd)}
 details.opt .opt-body{padding-bottom:12px}
 .tag.t-karta{background:var(--zd)}
+
+/* Cele terapii */
+.karta h2.karta-sec{font-family:var(--serif);font-weight:500;font-size:21px;color:var(--plum);margin:22px 0 4px;padding-top:12px;border-top:1px solid var(--line)}
+.cel-postep{margin:16px 0}
+.cel-blok{padding:10px 0 6px;border-top:1px solid var(--line)}
+.cel-blok:first-of-type{border-top:0}
+.cel-blok h3{font-family:var(--serif);font-weight:500;font-size:18px;margin:0 0 2px;color:var(--plum)}
+.cel-blok > p{margin:0 0 6px}
+.cel-wykres{width:100%;height:auto;display:block}
+.cel-wykres .g{stroke:var(--line);stroke-width:1}
+.cel-wykres .lb{font-size:10px;fill:var(--mute);font-family:var(--sans,inherit)}
+.cel-wykres .ln{fill:none;stroke:var(--zd);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.cel-wykres .pt{fill:var(--zd);stroke:var(--paper);stroke-width:2}
+.cel-postep .btn{width:100%;margin-top:10px}

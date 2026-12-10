@@ -116,7 +116,7 @@ const LEKCJE = [
 /* ───────────── ETAP 1 ───────────── */
 { id: "l1-1", etap: 1, min: 5, tytul: "Czym jest terapia schematów?",
   opis: "Główna idea terapii, jak przebiega i jak korzystać z tej aplikacji.",
-  cwiczenia: ["pauza"],
+  cwiczenia: ["cele", "pauza"],
   html: `
 <p>Terapia schematów powstała z myślą o trudnościach, które powtarzają się latami: tych samych bolesnych reakcjach, podobnych konfliktach, poczuciu, że „znowu to samo”. Jej twórcą jest amerykański psycholog Jeffrey Young. Łączy ona pracę z myślami i zachowaniami (jak w terapii poznawczo-behawioralnej) z pracą z emocjami, wspomnieniami z dzieciństwa i z samą relacją terapeutyczną.</p>
 <h3>Główna idea w trzech zdaniach</h3>
