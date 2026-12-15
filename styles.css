@@ -258,3 +258,12 @@ details.opt .opt-body{padding-bottom:12px}
 .cele-start small{color:var(--mute)}
 .cele-btn{display:flex;gap:8px;margin:12px 0 6px}
 .cele-btn .btn{flex:1;text-align:center;justify-content:center}
+
+/* wykres BDI-II */
+.bdi-wykres .p-zd,.bdi-leg .p-zd{fill:#E1EBE0;background:#E1EBE0}
+.bdi-wykres .p-em,.bdi-leg .p-em{fill:#F4EAD0;background:#F4EAD0}
+.bdi-wykres .p-rs,.bdi-leg .p-rs{fill:#F3DFD0;background:#F3DFD0}
+.bdi-wykres .p-kr,.bdi-leg .p-kr{fill:#F1D6DC;background:#F1D6DC}
+.bdi-wykres .wl{font-size:10.5px;font-weight:600;fill:var(--ink)}
+.bdi-leg span{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin:0 3px 0 6px;border:1px solid var(--line)}
+.bdi-leg span:first-child{margin-left:0}

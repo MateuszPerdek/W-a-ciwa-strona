@@ -4,7 +4,7 @@
 const CONFIG = {
   nazwa: "Moja Mapa",
   gabinet: "Gabinety CBT Młyńska",
-  wersja: "2.4.0",
+  wersja: "2.5.0",
   /* Adres wersji internetowej (GitHub Pages) – potrzebny w aplikacji natywnej do tworzenia linków z zadaniami */
   adresWWW: "https://mateuszperdek.github.io/W-a-ciwa-strona/",
   autor: "Mateusz Perdek, Gabinety CBT Młyńska",
@@ -107,10 +107,10 @@ addEventListener("hashchange", render);
 
 /* ───────── NOWOŚCI (karta na ekranie Start, znika po „Rozumiem”) ───────── */
 const NOWOSCI = {
-  id: "2026-12-cele",
-  tytul: "Nowość: Moje cele terapii",
-  tekst: "W ćwiczeniach (etap 1) jest nowy arkusz „Moje cele terapii”: pomoże Ci nazwać, czego chcesz, i zaplanować pierwszy krok. Raz w tygodniu możesz ocenić postęp w ćwiczeniu „Postęp w celach”, a na karcie celów zobaczysz wykres.",
-  przycisk: "Otwórz arkusz celów", link: "#/cwiczenie/cele"
+  id: "2026-12-bdi",
+  tytul: "Nowość: Mój wynik BDI-II",
+  tekst: "Możesz zapisywać swoje wyniki kwestionariusza BDI-II. Od drugiego wyniku zobaczysz wykres, który pokazuje, jak zmieniały się w czasie. Wyniki zostają tylko w tym telefonie.",
+  przycisk: "Zapisz wynik", link: "#/wpis/bdi/nowy"
 };
 
 /* ───────── WYSZUKIWANIE ───────── */
@@ -193,6 +193,12 @@ function vStart(m) {
     html += `<h2 class="h2">Moje cele</h2><div class="card cele-start"><ul>${wiersze}</ul>
       <div class="cele-btn"><a class="btn ghost" href="#/karta/${celeK.id}">Moje cele i wykres</a><a class="btn" href="#/wpis/cele-postep/nowy">Oceń postęp</a></div>
       ${ost ? `<small class="meta">Ostatnia ocena: ${esc(fmtDT(ost.when))}</small>` : `<small class="meta">Nie oceniałeś(-aś) jeszcze postępu.</small>`}</div>`;
+  }
+
+  const bdi = bdiWyniki();
+  if (bdi.length) {
+    html += `<h2 class="h2">Mój wynik BDI-II</h2><div class="card cel-postep">${bdiWykres(bdi)}
+      <div class="cele-btn"><a class="btn ghost" href="#/cwiczenie/bdi">Wszystkie wyniki</a><a class="btn" href="#/wpis/bdi/nowy">Dodaj wynik</a></div></div>`;
   }
 
   const karty = S.entries.filter(e => e.ex === "karta").sort((a, b) => (a.data.nazwa || "").localeCompare(b.data.nazwa || "", "pl"));
@@ -314,6 +320,7 @@ function vCwiczenie(m, p) {
   const lessons = LEKCJE.filter(l => (l.cwiczenia || []).includes(ex.id));
   m.innerHTML = `<div class="ex-head"><span class="pill">${et.dodatkowy ? et.tytul : "Etap " + et.id + " · " + esc(et.tytul)}</span><h1>${esc(ex.tytul)}</h1><p>${esc(ex.krotko)}</p><p class="meta">${esc(ex.czas)} · ${esc(ex.kiedy)}</p></div>
     <a class="btn big" href="#/wpis/${ex.id}/nowy">+ ${ex.karta ? "Nowa karta" : "Nowy wpis"}</a>
+    ${ex.id === "bdi" && es.length ? `<section class="card cel-postep"><h2 class="h2">Moje wyniki w czasie</h2>${bdiWykres(bdiWyniki())}</section>` : ""}
     <details class="howto" ${es.length ? "" : "open"}><summary>Jak to zrobić? Dokładna instrukcja</summary>${opisHTML(ex)}${lessons.length ? `<p class="meta">Więcej w lekcji: ${lessons.map(l => `<a href="#/lekcja/${l.id}">${esc(l.tytul)}</a>`).join(", ")}</p>` : ""}</details>
     ${es.length ? `<h2 class="h2">${ex.karta ? "Moje karty" : "Moje wpisy"} (${es.length})</h2><div class="list">${es.map(e => ex.karta
       ? `<a class="item" href="#/karta/${e.id}"><span class="it">${esc(e.data.nazwa || ex.tytul)}${ex.bezDaty ? "" : `<small class="date">${fmtDT(e.when)}</small>`}</span>${ICON.chev}</a>`
@@ -330,7 +337,7 @@ function fieldHTML(f, v, d) {
     case "info": return `<p class="info">${f.l}</p>`;
     case "text": return `<label class="fld${c}"><span class="lbl">${esc(f.l)}</span>${hint}<input type="text" data-f="${f.id}" value="${esc(v || "")}"></label>`;
     case "area": return `<label class="fld${c}"><span class="lbl">${esc(f.l)}</span>${hint}<textarea rows="3" data-f="${f.id}">${esc(v || "")}</textarea></label>`;
-    case "num": return `<label class="fld${c}"><span class="lbl">${esc(f.l)}</span>${hint}<span class="numw"><input type="number" inputmode="numeric" min="0" data-f="${f.id}" value="${esc(v ?? "")}"><span>${esc(f.jedn || "")}</span></span></label>`;
+    case "num": return `<label class="fld${c}"><span class="lbl">${esc(f.l)}</span>${hint}<span class="numw"><input type="number" inputmode="numeric" min="0"${f.max != null ? ` max="${f.max}" data-max="${f.max}"` : ""} data-f="${f.id}" value="${esc(v ?? "")}"><span>${esc(f.jedn || "")}</span></span></label>`;
     case "scale": case "pct": {
       const vals = f.t === "pct" ? SCALE10.map(x => x * 10) : SCALE10;
       return `<div class="fld${c}"><span class="lbl">${esc(f.l)} <output>${v == null ? "" : v + (f.t === "pct" ? "%" : "/10")}</output></span>${hint}<div class="scale" data-f="${f.id}" data-t="${f.t}">${vals.map(x => `<button type="button" data-v="${x}" class="${v === x ? "on" : ""}">${f.t === "pct" ? x : x}</button>`).join("")}</div>${f.lo || f.t === "pct" ? `<div class="ends"><span>${esc(f.lo || "wcale")}</span><span>${esc(f.hi || "całkowicie")}</span></div>` : ""}</div>`;
@@ -388,6 +395,10 @@ function vWpis(m, p) {
     if (t.id === "when") { if (t.value) { e.when = new Date(t.value).toISOString(); commit(); } return; }
     const k = t.dataset.f; if (!k) return;
     if (t.tagName === "TEXTAREA") grow(t);
+    if (t.type === "number" && t.dataset.max && t.value !== "") {
+      const mx = Number(t.dataset.max), n = Number(t.value);
+      if (n > mx || n < 0) { t.value = Math.min(mx, Math.max(0, n)); toast(`Wpisz liczbę od 0 do ${mx}`); }
+    }
     e.data[k] = t.type === "number" ? (t.value === "" ? null : Number(t.value)) : t.value;
     commit();
   });
@@ -465,6 +476,24 @@ function celeWykres(karta) {
     ${cele.map(i => `<div class="cel-blok"><h3>Cel ${i}</h3><p>${esc(karta.data["c" + i + "_cel"])}</p>${wykres(i)}</div>`).join("")}
     <a class="btn" href="#/wpis/cele-postep/nowy">Oceń postęp</a></section>`;
 }
+/* Wykres wyników BDI-II (od drugiego wyniku) */
+const bdiWyniki = () => S.entries.filter(e => e.ex === "bdi" && e.data.wynik != null && e.data.wynik !== "").sort((a, b) => a.when.localeCompare(b.when)).map(e => ({ d: e.when, v: Math.min(63, Math.max(0, Number(e.data.wynik))) }));
+function bdiWykres(pts) {
+  if (pts.length < 2) return `<p class="meta">${pts.length ? `Twój wynik: <b>${pts[0].v} pkt</b> (${esc(dzien(pts[0].d))}). ` : ""}Wykres pojawi się po zapisaniu drugiego wyniku.</p>`;
+  const P = pts.slice(-20), n = P.length, W = 320, H = 180, pl = 24, pr = 10, pt = 14, pb = 20, wc = 14;
+  const x = j => pl + wc + j * (W - pl - pr - 2 * wc) / (n - 1), y = v => pt + (63 - v) * (H - pt - pb) / 63;
+  const pasy = [[0, 13, "zd"], [14, 19, "em"], [20, 28, "rs"], [29, 63, "kr"]].map(([a, b, c]) => `<rect x="${pl}" y="${y(b === 63 ? 63 : b + 1)}" width="${W - pl - pr}" height="${y(a) - y(b === 63 ? 63 : b + 1)}" class="pas p-${c}"/>`).join("");
+  const osie = [0, 14, 20, 29, 63].map(v => `<text x="${pl - 5}" y="${y(v) + 3.5}" class="lb" text-anchor="end">${v}</text>`).join("");
+  const co = Math.max(1, Math.ceil(n / 5));
+  const daty = P.map((p, j) => (j % co === 0 || j === n - 1) && !(j !== n - 1 && n - 1 - j < co) ? `<text x="${x(j)}" y="${H - 5}" class="lb" text-anchor="${j === 0 ? "start" : j === n - 1 ? "end" : "middle"}">${esc(dzien(p.d))}</text>` : "").join("");
+  const linia = `<polyline points="${P.map((p, j) => x(j) + "," + y(p.v)).join(" ")}" class="ln"/>`;
+  const kropki = P.map((p, j) => `<circle cx="${x(j)}" cy="${y(p.v)}" r="4" class="pt"/><text x="${x(j)}" y="${y(p.v) - 8}" class="wl" text-anchor="middle">${p.v}</text>`).join("");
+  const zm = P[n - 1].v - P[0].v;
+  return `<svg viewBox="0 0 ${W} ${H}" class="cel-wykres bdi-wykres" role="img" aria-label="Wykres wyników BDI-II">${pasy}${osie}${linia}${kropki}${daty}</svg>
+    <p class="meta">Pierwszy wynik: ${P[0].v} pkt · ostatni: ${P[n - 1].v} pkt · zmiana: ${zm > 0 ? "+" : ""}${zm} pkt · wyników: ${pts.length}</p>
+    <p class="meta bdi-leg"><span class="p-zd"></span>0–13 <span class="p-em"></span>14–19 <span class="p-rs"></span>20–28 <span class="p-kr"></span>29–63 · niżej = mniej objawów</p>`;
+}
+
 function vKarta(m, p) {
   const e = S.entries.find(x => x.id === p[1]); if (!e) return (location.hash = "#/cwiczenia");
   const ex = exById(e.ex);

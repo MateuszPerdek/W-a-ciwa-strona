@@ -95,6 +95,20 @@ const CWICZENIA = [
   },
   podsumowanie: es => [1, 2, 3].map(i => { const v = es.map(e => e.data["p" + i]).filter(x => x != null); return v.length ? `Cel ${i}: ${v[0]}/10 → ${v[v.length - 1]}/10 (ocen: ${v.length})` : null; }).filter(Boolean) },
 
+{ id: "bdi", etap: 1, tytul: "Mój wynik BDI-II", krotko: "Zapisuj łączny wynik kwestionariusza BDI-II. Od drugiego wyniku zobaczysz wykres zmian.", czas: "1 min", kiedy: "po każdym wypełnieniu BDI-II, gdy znasz swój wynik",
+  opis: {
+    cel: "BDI-II to kwestionariusz, który pomaga śledzić nasilenie objawów obniżonego nastroju. Jeden wynik niewiele mówi, ale kilka wyników w czasie pokazuje kierunek zmian. Twoje wyniki układają się w wykres, który możecie razem z terapeutą oglądać na sesji.",
+    kiedy: "Za każdym razem, gdy wypełnisz BDI-II i poznasz swój wynik, na przykład po omówieniu go na sesji.",
+    kroki: ["Dotknij „+ Nowy wpis”.", "Ustaw datę wypełnienia kwestionariusza.", "Wpisz łączny wynik (liczba od 0 do 63).", "Jeśli chcesz, dopisz krótką uwagę, np. co działo się w tym tygodniu.", "Od drugiego wyniku na stronie tego ćwiczenia i na ekranie Start pojawi się wykres."],
+    przyklad: "12 grudnia: 24 pkt. Uwaga: trudny tydzień w pracy, mało snu.",
+    wskazowki: ["Im niższy wynik, tym mniej objawów. Zmiany w górę i w dół są normalne, liczy się ogólny kierunek.", "Wynik nie jest diagnozą. To punkt wyjścia do rozmowy na sesji.", "Jeśli czujesz się bardzo źle albo myślisz o zrobieniu sobie krzywdy, nie czekaj na sesję: zadzwoń pod 800 70 2222 (Centrum Wsparcia, całodobowo i bezpłatnie), a w nagłej sytuacji pod 112."]
+  },
+  pola: [
+    { id: "wynik", t: "num", l: "Łączny wynik BDI-II", h: "Liczba od 0 do 63.", jedn: "pkt", max: 63, c: "zd" },
+    { id: "uwagi", t: "area", l: "Uwagi (opcjonalnie)", h: "Np. co działo się w ostatnim czasie." }
+  ],
+  podsumowanie: es => { const v = es.map(e => e.data.wynik).filter(x => x != null); return v.length ? [`Wyniki BDI-II: ${v.join(" → ")} pkt`] : []; } },
+
 { id: "mysli", etap: 1, tytul: "Dziennik myśli automatycznych", krotko: "Klasyczny zapis ABC: zdarzenie, myśli, konsekwencje, a na końcu odpowiedź Zdrowego Dorosłego.", czas: "10 min", kiedy: "po sytuacji, która wywołała silną emocję, najlepiej tego samego dnia",
   opis: {
     cel: "Myśli pojawiają się automatycznie i brzmią jak prawda. Dziennik pozwala je złapać, zobaczyć, jak wpływają na emocje i zachowanie, i sprawdzić, czy da się spojrzeć na sytuację inaczej. A to zdarzenie aktywujące, B to myśli i przekonania, C to konsekwencje: emocje, ciało, zachowanie.",
