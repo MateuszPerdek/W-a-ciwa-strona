@@ -4,7 +4,7 @@
 const CONFIG = {
   nazwa: "Moja Mapa",
   gabinet: "Gabinety CBT Młyńska",
-  wersja: "2.5.0",
+  wersja: "2.6.0",
   /* Adres wersji internetowej (GitHub Pages) – potrzebny w aplikacji natywnej do tworzenia linków z zadaniami */
   adresWWW: "https://mateuszperdek.github.io/W-a-ciwa-strona/",
   autor: "Mateusz Perdek, Gabinety CBT Młyńska",

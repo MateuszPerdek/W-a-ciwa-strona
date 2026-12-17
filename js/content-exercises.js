@@ -35,65 +35,54 @@ const przedPo = (es, a, b, jedn = "") => `${avg(es.map(e => e.data[a])) ?? "–"
 
 const CWICZENIA = [
 /* ═════════════ ETAP 1 · POZNAJĘ SIEBIE ═════════════ */
-{ id: "cele", etap: 1, tytul: "Moje cele terapii", krotko: "Arkusz celów: czego chcę, po czym poznam postęp, pierwszy krok i plan „jeśli–to”.", czas: "20–30 min", kiedy: "na początku terapii, najlepiej razem z terapeutą; wracaj do niego co 4–6 tygodni", karta: true,
+{ id: "cele", etap: 1, tytul: "Moje cele w terapii", krotko: "Do trzech celów, krótkie zdania: do czego dążę, po czym poznam, że jestem u celu, i jak to zmierzę.", czas: "15–20 min na cel", kiedy: "na początku terapii, razem z terapeutą; sprawdzamy w umówionym terminie", karta: true,
   opis: {
-    cel: "Dobrze nazwane cele nadają terapii kierunek. Badania nad psychoterapią pokazują, że im bardziej pacjent i terapeuta zgadzają się co do celów, tym lepsze są efekty terapii. Pomaga też to, jak cel jest sformułowany: cele „dążeniowe” („chcę…”) wiążą się z większą poprawą niż cele „unikowe” („nie chcę…”). A konkretny plan „jeśli–to” wyraźnie zwiększa szansę, że zamiar zamieni się w działanie. Ten arkusz prowadzi Cię przez wszystkie te kroki: od obszaru trudności, przez cel i potrzebę, która za nim stoi, do pierwszego małego kroku.",
-    kiedy: "Na początku terapii. Wypełnij pierwszy cel, a resztę uzupełnimy razem na sesji. Co 4–6 tygodni wróć do arkusza i sprawdź, czy cele są nadal aktualne. Postęp śledzisz w ćwiczeniu „Postęp w celach”.",
-    kroki: ["Nazwij obszar trudności: co w Twoim życiu teraz nie działa tak, jak byś chciał(a)?", "Zamień to na cel w formie „chcę…”. Zamiast „nie chcę się tyle bać” napisz, co chcesz robić albo czuć, np. „chcę umawiać się ze znajomymi, mimo że się denerwuję”.", "Zapisz, po czym poznasz, że jesteś bliżej celu: co będziesz robić inaczej i co zauważą inni. To zamienia ogólny cel w coś, co da się sprawdzić.", "Zaznacz, jaką podstawową potrzebę zaspokoi ten cel. Cel, który wyrasta z ważnej potrzeby, łatwiej utrzymać, kiedy robi się trudno.", "Wybierz pierwszy mały krok na najbliższy tydzień. Taki, który na pewno dasz radę zrobić, nawet jeśli będzie trochę niewygodnie.", "Ułóż plan „jeśli–to”: w jakiej sytuacji najpewniej się zawahasz i co wtedy zrobisz.", "Oceń, gdzie jesteś teraz (0–10). To Twój punkt startu, od którego będziesz mierzyć postęp."],
-    przyklad: "Obszar: unikam ludzi, wieczory spędzam sam(a) z telefonem. Cel: chcę mieć dwie osoby, z którymi regularnie się widuję. Po czym poznam: raz w tygodniu wychodzę z kimś, sam(a) proponuję spotkanie. Potrzeba: bezpieczne przywiązanie. Pierwszy krok: w tym tygodniu napiszę do Ani z pracy. Jeśli–to: „Jeśli w czwartek po pracy pomyślę, że nikt nie ma dla mnie czasu, to i tak wyślę wiadomość, zanim usiądę na kanapie”. Teraz: 2/10.",
-    wskazowki: ["Wystarczą 1–3 cele. Lepiej jeden dobrze opisany niż pięć ogólnych.", "Cel to nie „przestać czuć lęk”. Emocje będą się pojawiać. Cel to raczej robić to, co ważne, także wtedy, gdy się pojawiają.", "Cele mogą się zmieniać w trakcie terapii. To normalne i dobrze o tym rozmawiać na sesji.", "Raz w tygodniu, np. dzień przed sesją, oceń postęp w ćwiczeniu „Postęp w celach”. Wykres zobaczysz na tej karcie."]
+    cel: "Dobrze opisany cel nadaje terapii kierunek. Formułujemy go jako dążenie („chcę…”), a nie unikanie („nie chcę…”), bo cele dążeniowe łączą się z lepszymi efektami. Cel nie musi usuwać problemu: może też wprowadzać do życia coś nowego. Żeby było jasne, kiedy jest osiągnięty, opisujemy, co będzie inaczej w zwykłym dniu, i ustalamy, jak będziemy mierzyć postęp.",
+    kiedy: "Na początku terapii. Wypełniamy razem na sesji. Zacznij od jednego celu; możesz dodać drugi i trzeci (najwyżej trzy). Krótkie zdania wystarczą. Postęp oceniasz w ćwiczeniu „Postęp w celach”, a w umówionym terminie sprawdzamy go razem.",
+    kroki: ["Mój cel: do czego dążysz? Może to być zmiana czegoś, co już jest, albo coś nowego, co chcesz osiągnąć lub wprowadzić do życia. Zacznij od „Chcę…”.", "Po czym poznam, że jestem u celu? Wyobraź sobie zwykły dzień, kiedy cel jest już osiągnięty. Co jest inaczej? Zapisz, co wtedy robisz, co czujesz, co myślisz o sobie i co zauważą inni.", "Jak to zmierzę? Zapisz, co możesz policzyć, np. ile razy w tygodniu albo ile dni.", "Oceń, jak blisko celu jesteś dziś (0–10), i ustal, jaki poziom będzie „wystarczająco dobry”. Nie musi to być 10.", "Ustalcie datę, kiedy razem sprawdzicie postęp.", "Jeśli chcesz, w ten sam sposób opisz drugi i trzeci cel."],
+    przyklad: "Mój cel: Chcę mówić wprost, czego potrzebuję — w pracy i w domu. Robię: zanim się na coś zgodzę, mówię „dam znać za godzinę”; raz w tygodniu odmawiam albo proponuję inny termin. Czuję: mniej lęku przed taką rozmową, więcej radości z wolnego wieczoru. Myślę o sobie: „Moje potrzeby też się liczą”. Inni zauważą: bliscy mówią, że częściej słyszą, czego chcę. Jak zmierzę: liczę, ile razy w tygodniu powiedziałem „nie” lub zaproponowałem inny termin (dziś 0, cel 2). Dziś 3/10, wystarczająco dobrze 7/10. Sprawdzimy za 8 tygodni.",
+    wskazowki: ["Przykłady celów: „Chcę odmawiać, kiedy nie mam siły” albo „Chcę mieć przyjaciela, z którym regularnie się widuję”.", "Najwyżej trzy cele. Lepiej jeden dobrze opisany cel niż kilka ogólnych.", "Raz w tygodniu, np. dzień przed sesją, oceń postęp w ćwiczeniu „Postęp w celach”. Na tej karcie zobaczysz wykres."]
   },
-  pola: [
-    { id: "s_c1", t: "sec", l: "Cel 1", c: "zd" },
-    { id: "c1_obszar", t: "area", l: "Obszar trudności: co teraz nie działa tak, jak bym chciał(a)?" },
-    { id: "c1_cel", t: "area", l: "Mój cel: czego chcę zamiast tego?", h: "Zacznij od „chcę…”. Pisz o tym, co chcesz robić albo czuć, a nie o tym, czego chcesz uniknąć.", c: "zd" },
-    { id: "c1_znak", t: "area", l: "Po czym poznam, że jestem bliżej celu?", h: "Co będę robić inaczej? Co zauważą inni?" },
-    { id: "c1_potrzeba", t: "chips", l: "Jaką potrzebę zaspokoi ten cel?", o: L.potrzeby, c: "dz" },
-    { id: "c1_wazne", t: "scale", l: "Jak ważny jest dla mnie ten cel?", lo: "mało ważny", hi: "bardzo ważny" },
-    { id: "c1_krok", t: "text", l: "Pierwszy mały krok (w najbliższym tygodniu)", c: "zd" },
-    { id: "c1_jesli", t: "area", l: "Mój plan „jeśli–to”", h: "„Jeśli [sytuacja, w której się zawaham], to [co zrobię]”.", c: "zd" },
-    { id: "c1_teraz", t: "scale", l: "Gdzie jestem teraz? (punkt startu)", lo: "daleko od celu", hi: "cel osiągnięty" },
-    { id: "s_c2", t: "sec", l: "Cel 2", c: "zd", zwin: true, h: "Drugi i trzeci cel są opcjonalne. Możesz je dopisać później albo razem z terapeutą." },
-    { id: "c2_obszar", t: "area", l: "Obszar trudności: co teraz nie działa tak, jak bym chciał(a)?" },
-    { id: "c2_cel", t: "area", l: "Mój cel: czego chcę zamiast tego?", h: "Zacznij od „chcę…”. Pisz o tym, co chcesz robić albo czuć, a nie o tym, czego chcesz uniknąć.", c: "zd" },
-    { id: "c2_znak", t: "area", l: "Po czym poznam, że jestem bliżej celu?", h: "Co będę robić inaczej? Co zauważą inni?" },
-    { id: "c2_potrzeba", t: "chips", l: "Jaką potrzebę zaspokoi ten cel?", o: L.potrzeby, c: "dz" },
-    { id: "c2_wazne", t: "scale", l: "Jak ważny jest dla mnie ten cel?", lo: "mało ważny", hi: "bardzo ważny" },
-    { id: "c2_krok", t: "text", l: "Pierwszy mały krok (w najbliższym tygodniu)", c: "zd" },
-    { id: "c2_jesli", t: "area", l: "Mój plan „jeśli–to”", h: "„Jeśli [sytuacja, w której się zawaham], to [co zrobię]”.", c: "zd" },
-    { id: "c2_teraz", t: "scale", l: "Gdzie jestem teraz? (punkt startu)", lo: "daleko od celu", hi: "cel osiągnięty" },
-    { id: "s_c3", t: "sec", l: "Cel 3", c: "zd", zwin: true, h: "Drugi i trzeci cel są opcjonalne. Możesz je dopisać później albo razem z terapeutą." },
-    { id: "c3_obszar", t: "area", l: "Obszar trudności: co teraz nie działa tak, jak bym chciał(a)?" },
-    { id: "c3_cel", t: "area", l: "Mój cel: czego chcę zamiast tego?", h: "Zacznij od „chcę…”. Pisz o tym, co chcesz robić albo czuć, a nie o tym, czego chcesz uniknąć.", c: "zd" },
-    { id: "c3_znak", t: "area", l: "Po czym poznam, że jestem bliżej celu?", h: "Co będę robić inaczej? Co zauważą inni?" },
-    { id: "c3_potrzeba", t: "chips", l: "Jaką potrzebę zaspokoi ten cel?", o: L.potrzeby, c: "dz" },
-    { id: "c3_wazne", t: "scale", l: "Jak ważny jest dla mnie ten cel?", lo: "mało ważny", hi: "bardzo ważny" },
-    { id: "c3_krok", t: "text", l: "Pierwszy mały krok (w najbliższym tygodniu)", c: "zd" },
-    { id: "c3_jesli", t: "area", l: "Mój plan „jeśli–to”", h: "„Jeśli [sytuacja, w której się zawaham], to [co zrobię]”.", c: "zd" },
-    { id: "c3_teraz", t: "scale", l: "Gdzie jestem teraz? (punkt startu)", lo: "daleko od celu", hi: "cel osiągnięty" }
-  ],
-  podsumowanie: es => { const e = es[es.length - 1]; return [1, 2, 3].filter(i => e && e.data["c" + i + "_cel"]).map(i => `Cel ${i}: ${e.data["c" + i + "_cel"]} (start: ${e.data["c" + i + "_teraz"] ?? "–"}/10)`); } },
+  pola: [1, 2, 3].flatMap(i => [
+    { id: "s_c" + i, t: "sec", l: `Cel ${i}`, c: "zd", ...(i > 1 ? { zwin: true, h: "Drugi i trzeci cel są opcjonalne. Możesz je dodać teraz albo później, razem z terapeutą." } : {}) },
+    { id: "c" + i + "_cel", t: "area", l: "1. Mój cel: do czego dążę?", h: "Może to być zmiana czegoś, co już jest, albo coś nowego, co chcę osiągnąć lub wprowadzić do życia. Zacznij od „Chcę…”, np. „Chcę odmawiać, kiedy nie mam siły”.", c: "zd" },
+    { id: "c" + i + "_i2", t: "info", l: "<b>2. Po czym poznam, że jestem u celu?</b> Wyobraź sobie zwykły dzień, kiedy cel jest już osiągnięty. Co jest inaczej?" },
+    { id: "c" + i + "_robie", t: "area", l: "Robię:" },
+    { id: "c" + i + "_czuje", t: "area", l: "Czuję:" },
+    { id: "c" + i + "_mysle", t: "area", l: "Myślę o sobie:" },
+    { id: "c" + i + "_inni", t: "area", l: "Inni zauważą:" },
+    { id: "c" + i + "_i3", t: "info", l: "<b>3. Jak to zmierzę?</b>" },
+    { id: "c" + i + "_licze", t: "area", l: "Co mogę policzyć?", h: "np. ile razy w tygodniu, ile dni" },
+    { id: "c" + i + "_teraz", t: "scale", l: "Jak blisko celu jestem dziś?", lo: "daleko od celu", hi: "cel osiągnięty" },
+    { id: "c" + i + "_wystarczy", t: "scale", l: "Wystarczająco dobrze będzie, gdy…", h: "Jaki poziom uznam za wystarczający? Nie musi to być 10.", lo: "daleko od celu", hi: "cel osiągnięty", c: "zd" },
+    { id: "c" + i + "_data", t: "text", l: "Sprawdzimy (data)", h: "np. 10 lutego albo „za 8 tygodni”" }
+  ]),
+  podsumowanie: es => { const e = es[es.length - 1]; return e ? [1, 2, 3].filter(i => e.data["c" + i + "_cel"]).map(i => `Cel ${i}: ${e.data["c" + i + "_cel"]} (dziś: ${e.data["c" + i + "_teraz"] ?? "–"}/10, wystarczająco dobrze: ${e.data["c" + i + "_wystarczy"] ?? "–"}/10, sprawdzimy: ${e.data["c" + i + "_data"] || "–"})`) : []; } },
 
-{ id: "cele-postep", etap: 1, tytul: "Postęp w celach", krotko: "Raz w tygodniu: gdzie jestem w każdym z moich celów, co pomogło, co przeszkodziło.", czas: "3 min", kiedy: "raz w tygodniu, najlepiej dzień przed sesją",
+{ id: "cele-postep", etap: 1, tytul: "Postęp w celach", krotko: "Raz w tygodniu: jak blisko każdego celu jestem, co pomogło, co przeszkodziło.", czas: "3 min", kiedy: "raz w tygodniu, najlepiej dzień przed sesją",
   opis: {
-    cel: "Regularne sprawdzanie postępu pozwala zobaczyć zmianę, której z dnia na dzień nie widać, i szybko zauważyć, kiedy coś utknęło. Twoje oceny układają się w wykres na karcie „Moje cele terapii”, więc razem z terapeutą możecie zobaczyć, jak zmienia się każdy cel.",
-    kiedy: "Raz w tygodniu, najlepiej o stałej porze, np. dzień przed sesją. Wcześniej wypełnij arkusz „Moje cele terapii”: stąd biorą się nazwy celów.",
-    kroki: ["Przy każdym celu oceń, gdzie jesteś teraz (0–10). Porównuj się z tym, jak było na początku, a nie z ideałem.", "Zapisz, co w tym tygodniu pomogło: Twoje działania, ludzie, umiejętności.", "Zapisz, co przeszkodziło. Jeśli umiesz, nazwij tryb, który się włączył.", "Wybierz jeden mały krok na następny tydzień."],
-    przyklad: "Cel 1 (spotkania ze znajomymi): 4/10, tydzień temu 3/10. Pomogło: plan „jeśli–to”, wysłałem wiadomość, zanim zdążyłem się rozmyślić. Przeszkodziło: w sobotę Krytyk („będziesz się narzucać”), odwołałem spotkanie. Następny krok: zaproponuję Ani spacer w niedzielę.",
+    cel: "Regularne sprawdzanie postępu pozwala zobaczyć zmianę, której z dnia na dzień nie widać, i szybko zauważyć, kiedy coś utknęło. Twoje oceny układają się w wykres na karcie „Moje cele w terapii”, więc razem z terapeutą możecie zobaczyć, jak zmienia się każdy cel.",
+    kiedy: "Raz w tygodniu, najlepiej o stałej porze, np. dzień przed sesją. Wcześniej wypełnij arkusz „Moje cele w terapii”: stąd biorą się Twoje cele i to, co liczysz.",
+    kroki: ["Przy każdym celu oceń, jak blisko jesteś teraz (0–10). Porównuj się z tym, jak było na początku i z poziomem „wystarczająco dobrze”, a nie z ideałem.", "Wpisz, ile razy w tym tygodniu udało się to, co liczysz.", "Zapisz, co w tym tygodniu pomogło: Twoje działania, ludzie, umiejętności.", "Zapisz, co przeszkodziło. Jeśli umiesz, nazwij tryb, który się włączył.", "Wybierz jeden mały krok na następny tydzień."],
+    przyklad: "Cel 1 (mówić wprost, czego potrzebuję): 4/10, tydzień temu 3/10. W tym tygodniu: 1 raz zaproponowałem inny termin. Pomogło: powiedziałem „dam znać za godzinę”. Przeszkodziło: w sobotę Krytyk („będą na ciebie źli”), zgodziłem się na dodatkową pracę. Następny krok: w środę powiem szefowi, że ten projekt wezmę od przyszłego tygodnia.",
     wskazowki: ["Spadki są normalne. Postęp w terapii rzadko idzie w linii prostej.", "Jeśli cel od kilku tygodni stoi w miejscu, to cenna informacja na sesję, a nie porażka."]
   },
   get pola() {
     const cele = (typeof S !== "undefined" ? S.entries : []).filter(e => e.ex === "cele").sort((a, b) => b.when.localeCompare(a.when))[0];
     const out = [];
-    [1, 2, 3].forEach(i => { const t = cele && cele.data["c" + i + "_cel"]; if (t) out.push({ id: "p" + i, t: "scale", l: `Cel ${i}: ${t.length > 80 ? t.slice(0, 80) + "…" : t}`, lo: "daleko od celu", hi: "cel osiągnięty", c: "zd" }); });
-    if (!out.length) out.push({ id: "brak", t: "info", l: "Najpierw wypełnij arkusz <a href=\"#/cwiczenie/cele\">Moje cele terapii</a>. Tutaj pojawią się wtedy Twoje cele do oceny." });
+    [1, 2, 3].forEach(i => { const d = cele ? cele.data : {}, t = d["c" + i + "_cel"]; if (!t) return;
+      const h = [d["c" + i + "_teraz"] != null ? `na starcie: ${d["c" + i + "_teraz"]}/10` : "", d["c" + i + "_wystarczy"] != null ? `wystarczająco dobrze: ${d["c" + i + "_wystarczy"]}/10` : ""].filter(Boolean).join(" · ");
+      out.push({ id: "p" + i, t: "scale", l: `Cel ${i}: ${t.length > 80 ? t.slice(0, 80) + "…" : t}`, h, lo: "daleko od celu", hi: "cel osiągnięty", c: "zd" });
+      if (d["c" + i + "_licze"]) out.push({ id: "ile" + i, t: "num", l: `Cel ${i}: ile razy w tym tygodniu?`, h: "To, co liczę: " + d["c" + i + "_licze"], jedn: "razy" });
+    });
+    if (!out.length) out.push({ id: "brak", t: "info", l: "Najpierw wypełnij arkusz <a href=\"#/cwiczenie/cele\">Moje cele w terapii</a>. Tutaj pojawią się wtedy Twoje cele do oceny." });
     return out.concat([
       { id: "pomoglo", t: "area", l: "Co mi w tym tygodniu pomogło?", c: "zd" },
       { id: "przeszkodzilo", t: "area", l: "Co przeszkodziło?", h: "Jeśli umiesz, nazwij tryb, który się włączył.", c: "kr" },
       { id: "krok", t: "text", l: "Mój następny mały krok", c: "zd" }
     ]);
   },
-  podsumowanie: es => [1, 2, 3].map(i => { const v = es.map(e => e.data["p" + i]).filter(x => x != null); return v.length ? `Cel ${i}: ${v[0]}/10 → ${v[v.length - 1]}/10 (ocen: ${v.length})` : null; }).filter(Boolean) },
+  podsumowanie: es => { const r = []; [1, 2, 3].forEach(i => { const v = es.map(e => e.data["p" + i]).filter(x => x != null); if (v.length) r.push(`Cel ${i}: ${v[0]}/10 → ${v[v.length - 1]}/10 (ocen: ${v.length})`); const n = es.map(e => e.data["ile" + i]).filter(x => x != null); if (n.length) r.push(`Cel ${i} – ile razy w tygodniu: ${n.join(" → ")}`); }); return r; } },
 
 { id: "bdi", etap: 1, tytul: "Mój wynik BDI-II", krotko: "Zapisuj łączny wynik kwestionariusza BDI-II. Od drugiego wyniku zobaczysz wykres zmian.", czas: "1 min", kiedy: "po każdym wypełnieniu BDI-II, gdy znasz swój wynik",
   opis: {

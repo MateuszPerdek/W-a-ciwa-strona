@@ -4,7 +4,7 @@
 const CONFIG = {
   nazwa: "My Map",
   gabinet: "Gabinety CBT Młyńska",
-  wersja: "1.0.0",
+  wersja: "1.1.0",
   /* Web address (GitHub Pages) */
   adresWWW: "https://mateuszperdek.github.io/W-a-ciwa-strona/en/",
   autor: "Mateusz Perdek, Gabinety CBT Młyńska",
@@ -109,7 +109,7 @@ addEventListener("hashchange", render);
 const NOWOSCI = {
   id: "2026-12-welcome-en",
   tytul: "Welcome to My Map",
-  tekst: "Start with the “My therapy goals” worksheet in the Exercises tab. Once you fill it in, your goals and progress will appear here on the Start screen.",
+  tekst: "Start with the “My goals in therapy” worksheet in the Exercises tab. Once you fill it in, your goals and progress will appear here on the Start screen.",
   przycisk: "Open the goals worksheet", link: "#/cwiczenie/cele"
 };
 

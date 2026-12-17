@@ -1,5 +1,5 @@
 /* Service worker: offline support. Bump the version after every content change. */
-const VERSION = "my-map-en-v1.0.0";
+const VERSION = "my-map-en-v1.1.0";
 const FILES = ["./", "./index.html", "./styles.css", "./manifest.webmanifest",
   "./js/content-lessons.js", "./js/content-exercises.js", "./js/app.js",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png", "./privacy-policy.html", "../fonts.css",

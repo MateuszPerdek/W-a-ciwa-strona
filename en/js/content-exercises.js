@@ -35,65 +35,54 @@ const przedPo = (es, a, b, jedn = "") => `${avg(es.map(e => e.data[a])) ?? "–"
 
 const CWICZENIA = [
 /* ═════════════ STAGE 1 · GETTING TO KNOW MYSELF ═════════════ */
-{ id: "cele", etap: 1, tytul: "My therapy goals", krotko: "A goals worksheet: what I want, how I’ll recognise progress, a first step and an “if–then” plan.", czas: "20–30 min", kiedy: "at the start of therapy, ideally together with your therapist; come back to it every 4–6 weeks", karta: true,
+{ id: "cele", etap: 1, tytul: "My goals in therapy", krotko: "Up to three goals, short sentences: what I’m aiming for, how I’ll know I’ve got there and how I’ll measure it.", czas: "15–20 min per goal", kiedy: "at the start of therapy, together with your therapist; we review it on an agreed date", karta: true,
   opis: {
-    cel: "Well-defined goals give therapy a direction. Psychotherapy research shows that the more client and therapist agree on goals, the better the outcomes. How a goal is phrased also helps: “approach” goals (“I want…”) are linked with greater improvement than “avoidance” goals (“I don’t want…”). And a specific “if–then” plan clearly increases the chance that an intention turns into action. This worksheet takes you through all of these steps: from an area of difficulty, through the goal and the need behind it, to a first small step.",
-    kiedy: "At the start of therapy. Fill in the first goal, and we’ll complete the rest together in a session. Every 4–6 weeks, come back to the worksheet and check whether the goals are still current. You track progress in the “Progress on my goals” exercise.",
-    kroki: ["Name the area of difficulty: what in your life isn’t working the way you’d like right now?", "Turn it into a goal in the form “I want…”. Instead of “I don’t want to be so anxious”, write what you want to do or feel, e.g. “I want to arrange to meet friends, even though I feel nervous”.", "Write down how you’ll know you’re closer to the goal: what you’ll be doing differently and what others will notice. This turns a general goal into something you can check.", "Mark which core need this goal will meet. A goal that grows out of an important need is easier to keep when things get hard.", "Choose a first small step for the coming week. One you’re sure you can do, even if it’s a bit uncomfortable.", "Make an “if–then” plan: in which situation you’re most likely to hesitate and what you’ll do then.", "Rate where you are now (0–10). This is your starting point, from which you’ll measure progress."],
-    przyklad: "Area: I avoid people and spend my evenings alone with my phone. Goal: I want to have two people I see regularly. How I’ll know: once a week I go out with someone, I suggest meeting up myself. Need: secure attachment. First step: this week I’ll message Anna from work. If–then: “If on Thursday after work I think nobody has time for me, I’ll send the message anyway before I sit down on the sofa”. Now: 2/10.",
-    wskazowki: ["1–3 goals are enough. One well-described goal is better than five general ones.", "A goal is not “to stop feeling anxious”. Emotions will keep coming. A goal is rather to do what matters, even when they come.", "Goals can change during therapy. That’s normal, and it’s good to talk about it in a session.", "Once a week, e.g. the day before your session, rate your progress in the “Progress on my goals” exercise. You’ll see a chart on this card."]
+    cel: "A well-described goal gives therapy a direction. We phrase it as something to move towards (“I want…”) rather than something to avoid (“I don’t want…”), because approach goals are linked with better outcomes. A goal doesn’t have to remove a problem: it can also bring something new into your life. To make it clear when the goal has been reached, we describe what will be different on an ordinary day and agree how we will measure progress.",
+    kiedy: "At the start of therapy. We fill it in together in a session. Start with one goal; you can add a second and a third (three at most). Short sentences are enough. You rate progress in the “Progress on my goals” exercise, and on the agreed date we review it together.",
+    kroki: ["My goal: what are you aiming for? It can be a change to something that’s already there, or something new you want to achieve or bring into your life. Start with “I want…”.", "How will I know I’ve reached it? Imagine an ordinary day when the goal has been reached. What is different? Write down what you do then, what you feel, what you think about yourself and what others will notice.", "How will I measure it? Write down what you can count, e.g. how many times a week or how many days.", "Rate how close to the goal you are today (0–10), and decide what level will be “good enough”. It doesn’t have to be 10.", "Agree a date when you’ll review progress together.", "If you like, describe a second and a third goal in the same way."],
+    przyklad: "My goal: I want to say directly what I need – at work and at home. I do: before agreeing to something, I say “I’ll let you know in an hour”; once a week I say no or suggest another time. I feel: less anxious about such conversations, more joy in a free evening. I think about myself: “My needs matter too”. Others will notice: the people close to me say they hear more often what I want. How I’ll measure it: I count how many times a week I said “no” or suggested another time (today 0, goal 2). Today 3/10, good enough 7/10. We’ll review it in 8 weeks.",
+    wskazowki: ["Example goals: “I want to say no when I don’t have the energy” or “I want to have a friend I see regularly”.", "Three goals at most. One well-described goal is better than several general ones.", "Once a week, e.g. the day before your session, rate your progress in the “Progress on my goals” exercise. You’ll see a chart on this card."]
   },
-  pola: [
-    { id: "s_c1", t: "sec", l: "Goal 1", c: "zd" },
-    { id: "c1_obszar", t: "area", l: "Area of difficulty: what isn’t working the way I’d like right now?" },
-    { id: "c1_cel", t: "area", l: "My goal: what do I want instead?", h: "Start with “I want…”. Write about what you want to do or feel, not about what you want to avoid.", c: "zd" },
-    { id: "c1_znak", t: "area", l: "How will I know I’m closer to my goal?", h: "What will I be doing differently? What will others notice?" },
-    { id: "c1_potrzeba", t: "chips", l: "Which need will this goal meet?", o: L.potrzeby, c: "dz" },
-    { id: "c1_wazne", t: "scale", l: "How important is this goal to me?", lo: "not very", hi: "very important" },
-    { id: "c1_krok", t: "text", l: "First small step (in the coming week)", c: "zd" },
-    { id: "c1_jesli", t: "area", l: "My “if–then” plan", h: "“If [a situation in which I’ll hesitate], then [what I’ll do]”.", c: "zd" },
-    { id: "c1_teraz", t: "scale", l: "Where am I now? (starting point)", lo: "far from the goal", hi: "goal reached" },
-    { id: "s_c2", t: "sec", l: "Goal 2", c: "zd", zwin: true, h: "The second and third goals are optional. You can add them later or together with your therapist." },
-    { id: "c2_obszar", t: "area", l: "Area of difficulty: what isn’t working the way I’d like right now?" },
-    { id: "c2_cel", t: "area", l: "My goal: what do I want instead?", h: "Start with “I want…”. Write about what you want to do or feel, not about what you want to avoid.", c: "zd" },
-    { id: "c2_znak", t: "area", l: "How will I know I’m closer to my goal?", h: "What will I be doing differently? What will others notice?" },
-    { id: "c2_potrzeba", t: "chips", l: "Which need will this goal meet?", o: L.potrzeby, c: "dz" },
-    { id: "c2_wazne", t: "scale", l: "How important is this goal to me?", lo: "not very", hi: "very important" },
-    { id: "c2_krok", t: "text", l: "First small step (in the coming week)", c: "zd" },
-    { id: "c2_jesli", t: "area", l: "My “if–then” plan", h: "“If [a situation in which I’ll hesitate], then [what I’ll do]”.", c: "zd" },
-    { id: "c2_teraz", t: "scale", l: "Where am I now? (starting point)", lo: "far from the goal", hi: "goal reached" },
-    { id: "s_c3", t: "sec", l: "Goal 3", c: "zd", zwin: true, h: "The second and third goals are optional. You can add them later or together with your therapist." },
-    { id: "c3_obszar", t: "area", l: "Area of difficulty: what isn’t working the way I’d like right now?" },
-    { id: "c3_cel", t: "area", l: "My goal: what do I want instead?", h: "Start with “I want…”. Write about what you want to do or feel, not about what you want to avoid.", c: "zd" },
-    { id: "c3_znak", t: "area", l: "How will I know I’m closer to my goal?", h: "What will I be doing differently? What will others notice?" },
-    { id: "c3_potrzeba", t: "chips", l: "Which need will this goal meet?", o: L.potrzeby, c: "dz" },
-    { id: "c3_wazne", t: "scale", l: "How important is this goal to me?", lo: "not very", hi: "very important" },
-    { id: "c3_krok", t: "text", l: "First small step (in the coming week)", c: "zd" },
-    { id: "c3_jesli", t: "area", l: "My “if–then” plan", h: "“If [a situation in which I’ll hesitate], then [what I’ll do]”.", c: "zd" },
-    { id: "c3_teraz", t: "scale", l: "Where am I now? (starting point)", lo: "far from the goal", hi: "goal reached" }
-  ],
-  podsumowanie: es => { const e = es[es.length - 1]; return [1, 2, 3].filter(i => e && e.data["c" + i + "_cel"]).map(i => `Goal ${i}: ${e.data["c" + i + "_cel"]} (start: ${e.data["c" + i + "_teraz"] ?? "–"}/10)`); } },
+  pola: [1, 2, 3].flatMap(i => [
+    { id: "s_c" + i, t: "sec", l: `Goal ${i}`, c: "zd", ...(i > 1 ? { zwin: true, h: "The second and third goals are optional. You can add them now or later, together with your therapist." } : {}) },
+    { id: "c" + i + "_cel", t: "area", l: "1. My goal: what am I aiming for?", h: "It can be a change to something that’s already there, or something new I want to achieve or bring into my life. Start with “I want…”, e.g. “I want to say no when I don’t have the energy”.", c: "zd" },
+    { id: "c" + i + "_i2", t: "info", l: "<b>2. How will I know I’ve reached my goal?</b> Imagine an ordinary day when the goal has been reached. What is different?" },
+    { id: "c" + i + "_robie", t: "area", l: "I do:" },
+    { id: "c" + i + "_czuje", t: "area", l: "I feel:" },
+    { id: "c" + i + "_mysle", t: "area", l: "I think about myself:" },
+    { id: "c" + i + "_inni", t: "area", l: "Others will notice:" },
+    { id: "c" + i + "_i3", t: "info", l: "<b>3. How will I measure it?</b>" },
+    { id: "c" + i + "_licze", t: "area", l: "What can I count?", h: "e.g. how many times a week, how many days" },
+    { id: "c" + i + "_teraz", t: "scale", l: "How close to my goal am I today?", lo: "far from the goal", hi: "goal reached" },
+    { id: "c" + i + "_wystarczy", t: "scale", l: "It will be good enough when I reach…", h: "What level will I consider good enough? It doesn’t have to be 10.", lo: "far from the goal", hi: "goal reached", c: "zd" },
+    { id: "c" + i + "_data", t: "text", l: "We’ll review it on (date)", h: "e.g. 10 February or “in 8 weeks”" }
+  ]),
+  podsumowanie: es => { const e = es[es.length - 1]; return e ? [1, 2, 3].filter(i => e.data["c" + i + "_cel"]).map(i => `Goal ${i}: ${e.data["c" + i + "_cel"]} (today: ${e.data["c" + i + "_teraz"] ?? "–"}/10, good enough: ${e.data["c" + i + "_wystarczy"] ?? "–"}/10, review: ${e.data["c" + i + "_data"] || "–"})`) : []; } },
 
-{ id: "cele-postep", etap: 1, tytul: "Progress on my goals", krotko: "Once a week: where I am with each of my goals, what helped, what got in the way.", czas: "3 min", kiedy: "once a week, ideally the day before your session",
+{ id: "cele-postep", etap: 1, tytul: "Progress on my goals", krotko: "Once a week: how close to each goal I am, what helped, what got in the way.", czas: "3 min", kiedy: "once a week, ideally the day before your session",
   opis: {
-    cel: "Checking progress regularly lets you see change that isn’t visible from day to day, and quickly notice when something is stuck. Your ratings form a chart on the “My therapy goals” card, so you and your therapist can see how each goal is changing.",
-    kiedy: "Once a week, ideally at a fixed time, e.g. the day before your session. First fill in the “My therapy goals” worksheet: that’s where the goal names come from.",
-    kroki: ["For each goal, rate where you are now (0–10). Compare yourself with how things were at the start, not with an ideal.", "Write down what helped this week: your actions, people, skills.", "Write down what got in the way. If you can, name the mode that switched on.", "Choose one small step for next week."],
-    przyklad: "Goal 1 (meeting friends): 4/10, last week 3/10. What helped: the “if–then” plan, I sent the message before I could change my mind. What got in the way: on Saturday the Critic (“you’ll be imposing”), I cancelled the meeting. Next step: I’ll suggest a walk to Anna on Sunday.",
+    cel: "Checking progress regularly lets you see change that isn’t visible from day to day, and quickly notice when something is stuck. Your ratings form a chart on the “My goals in therapy” card, so you and your therapist can see how each goal is changing.",
+    kiedy: "Once a week, ideally at a fixed time, e.g. the day before your session. First fill in the “My goals in therapy” worksheet: that’s where your goals and what you count come from.",
+    kroki: ["For each goal, rate how close you are now (0–10). Compare yourself with how things were at the start and with your “good enough” level, not with an ideal.", "Enter how many times this week you managed the thing you are counting.", "Write down what helped this week: your actions, people, skills.", "Write down what got in the way. If you can, name the mode that switched on.", "Choose one small step for next week."],
+    przyklad: "Goal 1 (saying directly what I need): 4/10, last week 3/10. This week: once I suggested another time. What helped: I said “I’ll let you know in an hour”. What got in the way: on Saturday the Critic (“they’ll be angry with you”), I agreed to extra work. Next step: on Wednesday I’ll tell my boss I’ll take this project from next week.",
     wskazowki: ["Dips are normal. Progress in therapy rarely goes in a straight line.", "If a goal hasn’t moved for several weeks, that’s valuable information for the session, not a failure."]
   },
   get pola() {
     const cele = (typeof S !== "undefined" ? S.entries : []).filter(e => e.ex === "cele").sort((a, b) => b.when.localeCompare(a.when))[0];
     const out = [];
-    [1, 2, 3].forEach(i => { const t = cele && cele.data["c" + i + "_cel"]; if (t) out.push({ id: "p" + i, t: "scale", l: `Goal ${i}: ${t.length > 80 ? t.slice(0, 80) + "…" : t}`, lo: "far from the goal", hi: "goal reached", c: "zd" }); });
-    if (!out.length) out.push({ id: "brak", t: "info", l: "First fill in the <a href=\"#/cwiczenie/cele\">My therapy goals</a> worksheet. Your goals will then appear here for rating." });
+    [1, 2, 3].forEach(i => { const d = cele ? cele.data : {}, t = d["c" + i + "_cel"]; if (!t) return;
+      const h = [d["c" + i + "_teraz"] != null ? `at the start: ${d["c" + i + "_teraz"]}/10` : "", d["c" + i + "_wystarczy"] != null ? `good enough: ${d["c" + i + "_wystarczy"]}/10` : ""].filter(Boolean).join(" · ");
+      out.push({ id: "p" + i, t: "scale", l: `Goal ${i}: ${t.length > 80 ? t.slice(0, 80) + "…" : t}`, h, lo: "far from the goal", hi: "goal reached", c: "zd" });
+      if (d["c" + i + "_licze"]) out.push({ id: "ile" + i, t: "num", l: `Goal ${i}: how many times this week?`, h: "What I count: " + d["c" + i + "_licze"], jedn: "times" });
+    });
+    if (!out.length) out.push({ id: "brak", t: "info", l: "First fill in the <a href=\"#/cwiczenie/cele\">My goals in therapy</a> worksheet. Your goals will then appear here for rating." });
     return out.concat([
       { id: "pomoglo", t: "area", l: "What helped me this week?", c: "zd" },
       { id: "przeszkodzilo", t: "area", l: "What got in the way?", h: "If you can, name the mode that switched on.", c: "kr" },
       { id: "krok", t: "text", l: "My next small step", c: "zd" }
     ]);
   },
-  podsumowanie: es => [1, 2, 3].map(i => { const v = es.map(e => e.data["p" + i]).filter(x => x != null); return v.length ? `Goal ${i}: ${v[0]}/10 → ${v[v.length - 1]}/10 (ratings: ${v.length})` : null; }).filter(Boolean) },
+  podsumowanie: es => { const r = []; [1, 2, 3].forEach(i => { const v = es.map(e => e.data["p" + i]).filter(x => x != null); if (v.length) r.push(`Goal ${i}: ${v[0]}/10 → ${v[v.length - 1]}/10 (ratings: ${v.length})`); const n = es.map(e => e.data["ile" + i]).filter(x => x != null); if (n.length) r.push(`Goal ${i} – times per week: ${n.join(" → ")}`); }); return r; } },
 
 { id: "bdi", etap: 1, tytul: "My BDI-II score", krotko: "Record your total BDI-II score. From the second score on, you’ll see a chart of changes.", czas: "1 min", kiedy: "each time you complete the BDI-II and know your score",
   opis: {
