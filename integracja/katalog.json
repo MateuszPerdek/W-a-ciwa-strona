@@ -11,9 +11,9 @@
   {
    "id": "cele",
    "typ": "ćwiczenie",
-   "tytul": "Moje cele terapii",
+   "tytul": "Moje cele w terapii",
    "grupa": "Poznaję siebie",
-   "opis": "Arkusz celów: czego chcę, po czym poznam postęp, pierwszy krok i plan „jeśli–to”.",
+   "opis": "Do trzech celów, krótkie zdania: do czego dążę, po czym poznam, że jestem u celu, i jak to zmierzę.",
    "link": "https://mateuszperdek.github.io/W-a-ciwa-strona/?zadania=cele"
   },
   {
@@ -21,7 +21,7 @@
    "typ": "ćwiczenie",
    "tytul": "Postęp w celach",
    "grupa": "Poznaję siebie",
-   "opis": "Raz w tygodniu: gdzie jestem w każdym z moich celów, co pomogło, co przeszkodziło.",
+   "opis": "Raz w tygodniu: jak blisko każdego celu jestem, co pomogło, co przeszkodziło.",
    "link": "https://mateuszperdek.github.io/W-a-ciwa-strona/?zadania=cele-postep"
   },
   {
@@ -353,6 +353,94 @@
    "link": "https://mateuszperdek.github.io/W-a-ciwa-strona/?zadania=rozmowa"
   },
   {
+   "id": "sen-dziennik",
+   "typ": "ćwiczenie",
+   "tytul": "Dzienniczek snu",
+   "grupa": "Sen",
+   "opis": "Kiedy skończyłem dzień, kiedy zasnąłem i wstałem, ile spałem i jak się czułem w ciągu dnia.",
+   "link": "https://mateuszperdek.github.io/W-a-ciwa-strona/?zadania=sen-dziennik"
+  },
+  {
+   "id": "sen-bilans",
+   "typ": "ćwiczenie",
+   "tytul": "Bilans: co daje mi noc",
+   "grupa": "Sen",
+   "opis": "Uczciwie: co zyskuję na późnych nocach, co tracę i czego tak naprawdę szukam w nocy.",
+   "link": "https://mateuszperdek.github.io/W-a-ciwa-strona/?zadania=sen-bilans"
+  },
+  {
+   "id": "sen-plan",
+   "typ": "ćwiczenie",
+   "tytul": "Mój plan snu",
+   "grupa": "Sen",
+   "opis": "Kotwica (stała pora wstawania), obecny krok pory snu, cel, alarmy schodkowe i poranna nagroda.",
+   "link": "https://mateuszperdek.github.io/W-a-ciwa-strona/?zadania=sen-plan"
+  },
+  {
+   "id": "sen-krok",
+   "typ": "ćwiczenie",
+   "tytul": "Krok przesunięcia snu",
+   "grupa": "Sen",
+   "opis": "Zapis każdego kroku: kładę się 15 minut wcześniej i sprawdzam, czy zasypiam.",
+   "link": "https://mateuszperdek.github.io/W-a-ciwa-strona/?zadania=sen-krok"
+  },
+  {
+   "id": "sen-ladowanie",
+   "typ": "ćwiczenie",
+   "tytul": "Wyjście z hiperfokusu",
+   "grupa": "Sen",
+   "opis": "Pięć pytań, zanim zacznę wieczorem coś wciągającego, i czy udało się wylądować na czas.",
+   "link": "https://mateuszperdek.github.io/W-a-ciwa-strona/?zadania=sen-ladowanie"
+  },
+  {
+   "id": "sen-notatka",
+   "typ": "ćwiczenie",
+   "tytul": "Notatka zatrzymania",
+   "grupa": "Sen",
+   "opis": "Gdzie skończyłem, jaki jest następny krok i kiedy do tego wrócę. Zapisane = bezpieczne.",
+   "link": "https://mateuszperdek.github.io/W-a-ciwa-strona/?zadania=sen-notatka"
+  },
+  {
+   "id": "sen-rytual",
+   "typ": "ćwiczenie",
+   "tytul": "Rytuał „Koniec dnia”",
+   "grupa": "Sen",
+   "opis": "Odhaczam kroki od alarmu do zgaszenia światła i sprawdzam, czy położyłem się o planowej porze.",
+   "link": "https://mateuszperdek.github.io/W-a-ciwa-strona/?zadania=sen-rytual"
+  },
+  {
+   "id": "sen-jesli",
+   "typ": "ćwiczenie",
+   "tytul": "Moje plany „jeśli–to”",
+   "grupa": "Sen",
+   "opis": "Decyzja podjęta wcześniej, a nie o 2:00 w nocy: konkretna sytuacja i konkretne działanie.",
+   "link": "https://mateuszperdek.github.io/W-a-ciwa-strona/?zadania=sen-jesli"
+  },
+  {
+   "id": "sen-eksperyment",
+   "typ": "ćwiczenie",
+   "tytul": "Eksperyment: dwa tygodnie wyspania",
+   "grupa": "Sen",
+   "opis": "Sprawdzam w praktyce, co się zmienia, gdy przez 14 dni śpię co najmniej 7 godzin.",
+   "link": "https://mateuszperdek.github.io/W-a-ciwa-strona/?zadania=sen-eksperyment"
+  },
+  {
+   "id": "sen-umowa",
+   "typ": "ćwiczenie",
+   "tytul": "Nasza umowa snu",
+   "grupa": "Sen",
+   "opis": "Wspólny plan pary: pora wstawania, godzina końca dnia, telefony i co mówimy na „jeszcze chwilę”.",
+   "link": "https://mateuszperdek.github.io/W-a-ciwa-strona/?zadania=sen-umowa"
+  },
+  {
+   "id": "sen-trudne",
+   "typ": "ćwiczenie",
+   "tytul": "Plan na trudne noce",
+   "grupa": "Sen",
+   "opis": "Co robię po złej nocy, moje sygnały ostrzegawcze i plan na sytuacje wysokiego ryzyka.",
+   "link": "https://mateuszperdek.github.io/W-a-ciwa-strona/?zadania=sen-trudne"
+  },
+  {
    "id": "l1-1",
    "typ": "lekcja",
    "tytul": "Czym jest terapia schematów?",
@@ -631,6 +719,46 @@
    "grupa": "Dla par",
    "opis": "Struktura rozmowy, w której oboje są wysłuchani.",
    "link": "https://mateuszperdek.github.io/W-a-ciwa-strona/?zadania=p-4"
+  },
+  {
+   "id": "sn-1",
+   "typ": "lekcja",
+   "tytul": "Dlaczego jestem niewyspany(-a), choć odsypiam?",
+   "grupa": "Sen i rytm dnia",
+   "opis": "Dwa zegary snu, dług senny i weekendowy jet lag.",
+   "link": "https://mateuszperdek.github.io/W-a-ciwa-strona/?zadania=sn-1"
+  },
+  {
+   "id": "sn-2",
+   "typ": "lekcja",
+   "tytul": "Błędne koło późnych nocy",
+   "grupa": "Sen i rytm dnia",
+   "opis": "Dlaczego wieczór tak wciąga i jak to się samo nakręca.",
+   "link": "https://mateuszperdek.github.io/W-a-ciwa-strona/?zadania=sn-2"
+  },
+  {
+   "id": "sn-3",
+   "typ": "lekcja",
+   "tytul": "Kotwica i małe kroki",
+   "grupa": "Sen i rytm dnia",
+   "opis": "Stała pora wstawania, światło rano i przesuwanie wieczoru po 15 minut.",
+   "link": "https://mateuszperdek.github.io/W-a-ciwa-strona/?zadania=sn-3"
+  },
+  {
+   "id": "sn-4",
+   "typ": "lekcja",
+   "tytul": "Lądowanie: jak skończyć dzień na czas",
+   "grupa": "Sen i rytm dnia",
+   "opis": "Alarmy schodkowe, notatka-stop, rytuał i plany „jeśli…, to…”.",
+   "link": "https://mateuszperdek.github.io/W-a-ciwa-strona/?zadania=sn-4"
+  },
+  {
+   "id": "sn-5",
+   "typ": "lekcja",
+   "tytul": "Sen we dwoje i trudne noce",
+   "grupa": "Sen i rytm dnia",
+   "opis": "Wspólna umowa z partnerem(-ką), eksperyment i plan na gorsze dni.",
+   "link": "https://mateuszperdek.github.io/W-a-ciwa-strona/?zadania=sn-5"
   },
   {
    "id": "s-1",

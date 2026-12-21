@@ -170,7 +170,7 @@ dl{margin:0 0 8px} dt{font-weight:650;margin-top:12px;color:var(--plum)} dd{marg
 .lbl{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:16px;margin-bottom:6px}
 .lbl output{color:var(--plum2);font-weight:700}
 .hint{display:block;font-size:14px;color:var(--mute);margin:-2px 0 8px}
-input[type=text],input[type=number],input[type=date],input[type=datetime-local],textarea{width:100%;font:inherit;font-size:16.5px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;outline:none;-webkit-appearance:none;appearance:none}
+input[type=text],input[type=number],input[type=date],input[type=datetime-local],input[type=time],textarea{width:100%;font:inherit;font-size:16.5px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;outline:none;-webkit-appearance:none;appearance:none}
 input:focus,textarea:focus{border-color:var(--rose)}
 textarea{resize:none;min-height:84px;line-height:1.45;overflow:hidden}
 #tmail{overflow:auto;font-size:14px;min-height:220px}

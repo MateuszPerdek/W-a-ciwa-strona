@@ -337,6 +337,7 @@ function fieldHTML(f, v, d) {
     case "info": return `<p class="info">${f.l}</p>`;
     case "text": return `<label class="fld${c}"><span class="lbl">${esc(f.l)}</span>${hint}<input type="text" data-f="${f.id}" value="${esc(v || "")}"></label>`;
     case "area": return `<label class="fld${c}"><span class="lbl">${esc(f.l)}</span>${hint}<textarea rows="3" data-f="${f.id}">${esc(v || "")}</textarea></label>`;
+    case "time": return `<label class="fld${c}"><span class="lbl">${esc(f.l)}</span>${hint}<span class="numw"><input type="time" data-f="${f.id}" value="${esc(v || "")}"></span></label>`;
     case "num": return `<label class="fld${c}"><span class="lbl">${esc(f.l)}</span>${hint}<span class="numw"><input type="number" inputmode="numeric" min="0"${f.max != null ? ` max="${f.max}" data-max="${f.max}"` : ""} data-f="${f.id}" value="${esc(v ?? "")}"><span>${esc(f.jedn || "")}</span></span></label>`;
     case "scale": case "pct": {
       const vals = f.t === "pct" ? SCALE10.map(x => x * 10) : SCALE10;
@@ -714,7 +715,7 @@ function vTerapeuta(m) {
   const base = NATIVE ? (CONFIG.adresWWW || "(adres strony nieustawiony)") : (CONFIG.adresWWW || location.origin + location.pathname);
   m.innerHTML = `<p class="lead">Zaznacz ćwiczenia i lekcje na najbliższy tydzień. Aplikacja przygotuje kod, link i gotowy fragment maila do wklejenia.</p>
   ${ETAPY_CW.map(et => `<div class="card"><b>${et.dodatkowy ? et.tytul : "Etap " + et.id + " · " + esc(et.tytul)}</b><div class="chips tsel">${CWICZENIA.filter(c => c.etap === et.id).map(c => `<button type="button" data-v="${c.id}">${esc(c.tytul)}</button>`).join("")}</div></div>`).join("")}
-  <div class="card"><b>Lekcje</b><div class="chips tsel">${LEKCJE.filter(l => l.etap !== 7).map(l => `<button type="button" data-v="${l.id}">${etapById(l.etap).dodatkowy ? "P" : l.etap}. ${esc(l.tytul)}</button>`).join("")}</div></div>
+  <div class="card"><b>Lekcje</b><div class="chips tsel">${LEKCJE.filter(l => l.etap !== 7).map(l => `<button type="button" data-v="${l.id}">${etapById(l.etap).dodatkowy ? (l.etap === 8 ? "S" : "P") : l.etap}. ${esc(l.tytul)}</button>`).join("")}</div></div>
   <div class="card"><span class="lbl">Kod zadań</span><input type="text" id="tcode" readonly>
   <span class="lbl">Link z zadaniami</span><input type="text" id="tlink" readonly>
   <span class="lbl">Fragment maila</span><textarea id="tmail" rows="12" readonly></textarea>

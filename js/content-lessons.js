@@ -9,6 +9,7 @@ const ETAPY = [
   { id: 4, tytul: "Umiejętności na co dzień", opis: "Interpretacje, uważność, dystans do myśli, złość, ugruntowanie i życzliwość wobec siebie." },
   { id: 5, tytul: "Głębsza zmiana", opis: "Granice dla Krytyka, troska o Dziecko, nowe zachowania, wartości i utrwalanie zmian." },
   { id: 6, tytul: "Dla par", opis: "Dodatkowy moduł dla osób w terapii par.", dodatkowy: true },
+  { id: 8, tytul: "Sen i rytm dnia", opis: "Wcześniejszy koniec dnia: dlaczego odsypianie nie wystarcza, kotwica, lądowanie wieczorem i sen we dwoje.", dodatkowy: true },
   { id: 7, tytul: "Słowniczek", opis: "Najważniejsze pojęcia w jednym miejscu.", dodatkowy: true }
 ];
 
@@ -109,6 +110,71 @@ const SVG = {
     <text x="170" y="166" text-anchor="middle" class="s">Pod powierzchnią:</text>
     <text x="170" y="182" text-anchor="middle" class="s">Wrażliwe Dziecko</text>
     <text x="170" y="216" text-anchor="middle" class="b">Potrzeba: bliskość, szacunek</text>
+  </svg>`,
+  senTydzien: `<svg viewBox="0 0 340 210" role="img" aria-label="Wykres snu w tygodniu: około 4,5 do 5,5 godziny w dni robocze i 12 do 13 godzin w weekend">
+    <line x1="34" y1="20" x2="34" y2="176" stroke="currentColor" opacity=".25"/>
+    <line x1="34" y1="176" x2="334" y2="176" stroke="currentColor" opacity=".25"/>
+    <text x="28" y="180" class="s mute" text-anchor="end">0</text>
+    <text x="28" y="128" class="s mute" text-anchor="end">4</text>
+    <text x="28" y="76" class="s mute" text-anchor="end">8</text>
+    <text x="28" y="24" class="s mute" text-anchor="end">12 h</text>
+    <rect x="44" y="111" width="30" height="65" rx="4" class="f-dz"/>
+    <rect x="86" y="118" width="30" height="58" rx="4" class="f-dz"/>
+    <rect x="128" y="105" width="30" height="71" rx="4" class="f-dz"/>
+    <rect x="170" y="118" width="30" height="58" rx="4" class="f-dz"/>
+    <rect x="212" y="124" width="30" height="52" rx="4" class="f-dz"/>
+    <rect x="254" y="7" width="30" height="169" rx="4" class="f-kr"/>
+    <rect x="296" y="20" width="30" height="156" rx="4" class="f-kr"/>
+    <line x1="34" y1="79" x2="334" y2="79" stroke="var(--zd)" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="40" y="73" class="s b" fill="var(--zd)">potrzeba ok. 7,5 h</text>
+    <text x="59" y="194" class="s" text-anchor="middle">Pn</text><text x="101" y="194" class="s" text-anchor="middle">Wt</text>
+    <text x="143" y="194" class="s" text-anchor="middle">Śr</text><text x="185" y="194" class="s" text-anchor="middle">Cz</text>
+    <text x="227" y="194" class="s" text-anchor="middle">Pt</text><text x="269" y="194" class="s" text-anchor="middle">Sb</text>
+    <text x="311" y="194" class="s" text-anchor="middle">Nd</text>
+  </svg>`,
+  senKolo: `<svg viewBox="0 0 340 260" role="img" aria-label="Błędne koło: wieczór wciąga, późne zasypianie, niewyspanie, dzień na rezerwie, wieczór jako mój czas">
+    <defs><marker id="snA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mute)"/></marker></defs>
+    <rect x="100" y="6" width="140" height="50" rx="12" class="f-em"/>
+    <text x="170" y="28" class="t-w b" text-anchor="middle">Wieczór wciąga</text>
+    <text x="170" y="45" class="t-w s" text-anchor="middle">„jeszcze tylko…”</text>
+    <rect x="214" y="96" width="122" height="50" rx="12" class="f-kr"/>
+    <text x="275" y="118" class="t-w b" text-anchor="middle">Zasypiam</text>
+    <text x="275" y="135" class="t-w s" text-anchor="middle">o 4–5 rano</text>
+    <rect x="160" y="200" width="140" height="50" rx="12" class="f-dz"/>
+    <text x="230" y="222" class="t-w b" text-anchor="middle">Niewyspanie</text>
+    <text x="230" y="239" class="t-w s" text-anchor="middle">dzień na rezerwie</text>
+    <rect x="20" y="200" width="122" height="50" rx="12" class="f-rs"/>
+    <text x="81" y="222" class="t-w b" text-anchor="middle">Odsypianie</text>
+    <text x="81" y="239" class="t-w s" text-anchor="middle">w weekend</text>
+    <rect x="4" y="96" width="122" height="50" rx="12" class="f-ink"/>
+    <text x="65" y="118" class="t-w b" text-anchor="middle">Wieczór to</text>
+    <text x="65" y="135" class="t-w s" text-anchor="middle">„mój czas”, brak senności</text>
+    <path d="M240 40 Q290 55 286 92" fill="none" stroke="var(--mute)" stroke-width="2" marker-end="url(#snA)"/>
+    <path d="M280 148 Q285 185 280 198" fill="none" stroke="var(--mute)" stroke-width="2" marker-end="url(#snA)"/>
+    <path d="M158 225 L146 225" fill="none" stroke="var(--mute)" stroke-width="2" marker-end="url(#snA)"/>
+    <path d="M60 198 Q55 175 60 150" fill="none" stroke="var(--mute)" stroke-width="2" marker-end="url(#snA)"/>
+    <path d="M60 94 Q60 45 96 33" fill="none" stroke="var(--mute)" stroke-width="2" marker-end="url(#snA)"/>
+  </svg>`,
+  senSchody: `<svg viewBox="0 0 340 210" role="img" aria-label="Schodki: pora kładzenia się przesuwa się co kilka dni o 15 minut, godzina wstawania stoi w miejscu">
+    <text x="6" y="30" class="s mute">4:30</text>
+    <text x="6" y="150" class="s mute">0:30</text>
+    <path d="M44 26 H84 V42 H124 V58 H164 V74 H204 V90 H244 V106 H284 V122 H330" fill="none" stroke="var(--dz)" stroke-width="4" stroke-linejoin="round"/>
+    <text x="90" y="20" class="s b" fill="var(--dz)">pora kładzenia się: −15 min co 3–4 dni</text>
+    <path d="M300 126 L300 146" stroke="var(--dz)" stroke-dasharray="3 3"/>
+    <text x="300" y="160" class="s mute" text-anchor="middle">dalej…</text>
+    <rect x="44" y="178" width="286" height="24" rx="8" class="f-zd"/>
+    <text x="187" y="195" class="t-w b" text-anchor="middle">Kotwica: wstaję o tej samej porze 7 dni w tygodniu</text>
+  </svg>`,
+  senAlarmy: `<svg viewBox="0 0 340 130" role="img" aria-label="Oś czasu: alarmy 90, 60 i 30 minut przed pójściem do łóżka">
+    <line x1="20" y1="60" x2="322" y2="60" stroke="var(--mute)" stroke-width="3"/>
+    <circle cx="30" cy="60" r="13" class="f-dz"/><text x="30" y="65" class="t-w b s" text-anchor="middle">−90</text>
+    <circle cx="120" cy="60" r="13" class="f-em"/><text x="120" y="65" class="t-w b s" text-anchor="middle">−60</text>
+    <circle cx="210" cy="60" r="13" class="f-zd"/><text x="210" y="65" class="t-w b s" text-anchor="middle">−30</text>
+    <circle cx="305" cy="60" r="15" class="f-ink"/><text x="305" y="65" class="t-w b" text-anchor="middle">☾</text>
+    <text x="30" y="30" class="s b">Wybierz</text><text x="30" y="44" class="s">miejsce lądowania</text>
+    <text x="120" y="96" class="s b" text-anchor="middle">Koniec dnia</text><text x="120" y="110" class="s" text-anchor="middle">notatka-stop, telefon</text>
+    <text x="210" y="30" class="s b" text-anchor="middle">Łazienka</text><text x="210" y="44" class="s" text-anchor="middle">rytuał</text>
+    <text x="305" y="96" class="s b" text-anchor="middle">Łóżko</text>
   </svg>`
 };
 
@@ -843,6 +909,108 @@ const LEKCJE = [
 <h3>Zamiana ról</h3>
 <p>Po kilku minutach zamieniacie się. Dopiero gdy oboje czujecie się wysłuchani, możecie szukać rozwiązań.</p>
 <div class="note">Na początku rozmowa może wydawać się sztuczna. To jak nauka tańca: najpierw liczymy kroki, potem przychodzi płynność.</div>`},
+/* ───────────── SEN · WCZEŚNIEJSZY KONIEC DNIA ───────────── */
+{ id: "sn-1", etap: 8, min: 6, tytul: "Dlaczego jestem niewyspany(-a), choć odsypiam?",
+  opis: "Dwa zegary snu, dług senny i weekendowy jet lag.",
+  cwiczenia: ["sen-dziennik"],
+  html: `
+<p>Jeśli w tygodniu śpisz 4–5 godzin, a w weekend 12–14, to brzmi jak sprawiedliwa wymiana. Organizm liczy to jednak inaczej. Odsypianie spłaca tylko część długu, a do tego przesuwa Twój wewnętrzny zegar jeszcze później.</p>
+<h3>Dwa mechanizmy, które sterują snem</h3>
+<div class="cards3 two">
+<div class="mini c-dz"><b>Głód snu</b><p>Im dłużej nie śpisz, tym większa senność. Długi sen w weekend „wyzerowuje” ten głód, więc w niedzielę wieczorem trudno poczuć zmęczenie.</p></div>
+<div class="mini c-em"><b>Zegar biologiczny</b><p>Ustawia, kiedy czujesz się rześko, a kiedy senność. Najmocniej nastawia go światło rano. Gdy wstajesz w południe, zegar przesuwa się później.</p></div>
+</div>
+<figure>${SVG.senTydzien}<figcaption>Typowy tydzień z dzienniczka: krótkie noce w tygodniu i bardzo długie w weekend.</figcaption></figure>
+<h3>Społeczny jet lag</h3>
+<p>Kiedy w tygodniu środek Twojego snu wypada około 8:00, a w weekend około 11:00, to tak, jakby co piątek lecieć do innej strefy czasowej i w poniedziałek wracać. Stąd poniedziałkowe „zombie”, gorsza koncentracja i to, że wieczorem znowu nie czujesz senności.</p>
+<div class="note">Dzienniczek snu w aplikacji sam liczy średni sen, różnicę tydzień–weekend i noce poniżej 6 godzin. Po dwóch tygodniach zobaczysz swój własny wzór.</div>
+<h3>Co z tego wynika?</h3>
+<ul>
+<li>Twój problem to nie „nie mogę zasnąć”, tylko <b>za późno kończę dzień</b>.</li>
+<li>Pierwszym krokiem jest <b>stała godzina wstawania</b>, także w weekend. To ona ustawia zegar.</li>
+<li>Pora zasypiania przesuwa się potem stopniowo, sama z siebie i dzięki małym krokom.</li>
+</ul>`},
+
+{ id: "sn-2", etap: 8, min: 5, tytul: "Błędne koło późnych nocy",
+  opis: "Dlaczego wieczór tak wciąga i jak to się samo nakręca.",
+  cwiczenia: ["sen-bilans"],
+  html: `
+<p>Późne kończenie dnia rzadko jest „lenistwem” albo brakiem silnej woli. Zwykle to koło, które samo się kręci.</p>
+<figure>${SVG.senKolo}<figcaption>Każdy element koła wzmacnia następny.</figcaption></figure>
+<h3>Dlaczego wieczór tak wciąga?</h3>
+<ul>
+<li><b>Wieczór to „mój czas”.</b> Po dniu obowiązków to jedyna pora bez wymagań. Kończenie go wydaje się stratą.</li>
+<li><b>Wciągnięcie w zadanie.</b> Kiedy coś Cię zainteresuje, uwaga zawęża się do tej jednej rzeczy. Czas przestaje płynąć, a sygnały zmęczenia są słabo słyszalne.</li>
+<li><b>„Jeszcze tylko…”</b> Zawsze jest jeszcze jeden odcinek, jeszcze jedna poprawka, jeszcze jeden poziom. Nie ma naturalnego punktu „koniec”.</li>
+<li><b>Nagroda teraz, koszt jutro.</b> Przyjemność jest natychmiastowa, a zmęczenie przychodzi dopiero rano.</li>
+</ul>
+<div class="note">Tak działa uwaga wielu osób. Dlatego zamiast liczyć na to, że „tym razem się zmuszę”, budujemy <b>zewnętrzne sygnały i gotowe plany</b>, które robią część pracy za Ciebie.</div>
+<h3>Twoje „za” i „przeciw”</h3>
+<p>Późne noce coś Ci dają, inaczej by ich nie było. Warto to uczciwie zapisać, razem z kosztami. Pomoże w tym ćwiczenie „Bilans późnych nocy”.</p>`},
+
+{ id: "sn-3", etap: 8, min: 6, tytul: "Kotwica i małe kroki",
+  opis: "Stała pora wstawania, światło rano i przesuwanie wieczoru po 15 minut.",
+  cwiczenia: ["sen-plan", "sen-krok"],
+  html: `
+<p>Nie przestawimy snu z 4:30 na 23:30 w jeden wieczór. Organizm na to nie pozwoli. Przesuwamy go małymi krokami, a punktem oparcia jest kotwica.</p>
+<h3>1. Kotwica: stała pora wstawania</h3>
+<p>Wybierz godzinę wstawania, którą utrzymasz <b>7 dni w tygodniu</b>. W weekend najwyżej godzinę później. To najważniejszy element całego planu.</p>
+<h3>2. Światło rano</h3>
+<p>Przez 15–30 minut po wstaniu wyjdź na zewnątrz albo usiądź przy oknie. Poranne światło przesuwa zegar biologiczny wcześniej, więc wieczorem senność przychodzi szybciej.</p>
+<h3>3. Wieczór po 15 minut</h3>
+<p>Pora kładzenia się przesuwa się o 15 minut co 3–4 dni, jeśli poprzedni krok się udał. Gdy było trudno, zostajesz na tym samym kroku dłużej. To nie porażka, tylko tempo dopasowane do Ciebie.</p>
+<figure>${SVG.senSchody}<figcaption>Kotwica stoi w miejscu, a pora snu schodzi po schodkach.</figcaption></figure>
+<h3>4. Nagroda rano</h3>
+<p>Zaplanuj coś miłego na pierwsze pół godziny dnia: ulubioną kawę na zewnątrz, odcinek podcastu, krótką grę. Poranek ma też być „Twoim czasem”, a nie tylko karą za wieczór.</p>
+<div class="tip">Weekendowe odsypianie ograniczamy stopniowo. Zamiast 12 godzin, najpierw 10, potem wstawanie najwyżej godzinę po kotwicy. Krótka drzemka (do 20 minut, przed 15:00) jest w porządku.</div>`},
+
+{ id: "sn-4", etap: 8, min: 7, tytul: "Lądowanie: jak skończyć dzień na czas",
+  opis: "Alarmy schodkowe, notatka-stop, rytuał i plany „jeśli…, to…”.",
+  cwiczenia: ["sen-ladowanie", "sen-notatka", "sen-rytual", "sen-jesli"],
+  html: `
+<p>Samolot nie zatrzymuje się w powietrzu. Podchodzi do lądowania stopniowo. Wieczór działa tak samo: trudno przerwać coś w pół zdania, łatwiej wylądować w kilku etapach.</p>
+<figure>${SVG.senAlarmy}<figcaption>Trzy alarmy przed planową porą kładzenia się.</figcaption></figure>
+<h3>Trzy alarmy</h3>
+<div class="cards3">
+<div class="mini c-dz"><b>−90 min: Wybierz miejsce lądowania</b><p>Zdecyduj, na czym skończysz: ten rozdział, ta funkcja, ten odcinek. Nie zaczynaj niczego nowego.</p></div>
+<div class="mini c-em"><b>−60 min: Koniec dnia</b><p>Zapisz notatkę-stop, zamknij laptopa, odłóż telefon do ładowania poza sypialnią.</p></div>
+<div class="mini c-zd"><b>−30 min: Łazienka</b><p>Rytuał wieczorny: przyciemnione światło, prysznic, coś spokojnego na papierze.</p></div>
+</div>
+<p>Ustaw alarmy w telefonie z tymi nazwami. Sama nazwa przypomina, co masz zrobić, gdy uwaga jest jeszcze w zadaniu.</p>
+<h3>Notatka-stop</h3>
+<p>Najtrudniej przerwać, gdy w głowie zostaje „gdzie ja byłem(-am)?”. Zapisz w 2 minuty: <b>co zrobiłem(-am)</b>, <b>od czego jutro zacznę</b>, <b>czego nie mogę zapomnieć</b>. Głowa dostaje sygnał, że nic nie przepadnie.</p>
+<h3>Plany „jeśli…, to…”</h3>
+<p>Przygotuj odpowiedź z góry na sytuacje, w których zwykle przegrywasz z wieczorem:</p>
+<div class="say">„<b>Jeśli</b> o 23:00 pomyślę »jeszcze tylko jeden odcinek«, <b>to</b> zapiszę go na jutro i zamknę laptopa”.</div>
+<h3>Otoczenie</h3>
+<ul>
+<li>Ładowarka telefonu poza sypialnią.</li>
+<li>Automatyczne wyłączanie routera, konsoli albo aplikacji o stałej porze.</li>
+<li>Ciepłe, przyciemnione światło po alarmie „Koniec dnia”.</li>
+</ul>`},
+
+{ id: "sn-5", etap: 8, min: 6, tytul: "Sen we dwoje i trudne noce",
+  opis: "Wspólna umowa z partnerem(-ką), eksperyment i plan na gorsze dni.",
+  cwiczenia: ["sen-umowa", "sen-eksperyment", "sen-trudne"],
+  html: `
+<p>Kiedy obie osoby kładą się późno, łatwo wciągać się nawzajem: „jeszcze jeden odcinek razem”. Zmiana idzie szybciej, gdy gracie do jednej bramki.</p>
+<h3>Umowa we dwoje</h3>
+<div class="cards3">
+<div class="mini c-dz"><b>Wspólny cel</b><p>Co chcemy mieć z wcześniejszych wieczorów? Więcej energii, wspólne poranki, mniej kłótni ze zmęczenia.</p></div>
+<div class="mini c-zd"><b>Wspólne sygnały</b><p>Jeden alarm „Koniec dnia” dla obojga. Wspólny rytuał zamiast wspólnego serialu do 3:00.</p></div>
+<div class="mini c-em"><b>Wsparcie bez kontroli</b><p>Umówione zdanie przypomnienia, np. „Lądujemy?”. Bez wypominania i bez pilnowania.</p></div>
+</div>
+<h3>Eksperyment na 2 tygodnie</h3>
+<p>Zamiast obiecywać sobie zmianę na zawsze, zrób eksperyment: przez 2 tygodnie trzymasz się planu i notujesz senność, nastrój i koncentrację. Potem porównujesz z tygodniami „przed”. Twoje dane są lepszym argumentem niż jakakolwiek rada.</p>
+<h3>Trudne noce się zdarzą</h3>
+<p>Premiera gry, wyjazd, termin w pracy, choroba. Jedna późna noc nie przekreśla planu. Ważne, co robisz <b>następnego dnia</b>:</p>
+<ul>
+<li>Wstajesz o kotwicy, nawet po krótkiej nocy (możesz dodać krótką drzemkę).</li>
+<li>Wychodzisz na światło rano.</li>
+<li>Wieczorem wracasz do swojego kroku, bez „odrabiania” i bez kary.</li>
+</ul>
+<div class="note">Zapisz w ćwiczeniu „Plan na trudne noce” swoje sygnały ostrzegawcze i to, co pomaga Ci wrócić na tor. Przyda się, gdy będzie gorszy tydzień.</div>`},
+
 { id: "s-1", etap: 7, min: 8, tytul: "Słowniczek pojęć",
   opis: "Krótkie wyjaśnienia najważniejszych pojęć terapii schematów.",
   cwiczenia: [],

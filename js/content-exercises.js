@@ -10,7 +10,8 @@ const ETAPY_CW = [
   { id: 2, tytul: "Rozpoznaję tryby", opis: "Uczysz się na bieżąco nazywać, która część Ciebie właśnie prowadzi: Krytyk, Dziecko, tryb ochronny czy Zdrowy Dorosły." },
   { id: 3, tytul: "Zmieniam reakcje", opis: "Wzmacniasz Zdrowego Dorosłego: stawiasz granice Krytykowi, opiekujesz się Dzieckiem, sprawdzasz interpretacje." },
   { id: 4, tytul: "Działam po nowemu", opis: "Przenosisz zmiany do codziennego życia: nowe zachowania, potrzeby wyrażane wprost, więcej radości." },
-  { id: 5, tytul: "Dla par", opis: "Ćwiczenia do terapii par: cykl trybów, przerwa w kłótni, rozmowa o potrzebach.", dodatkowy: true }
+  { id: 5, tytul: "Dla par", opis: "Ćwiczenia do terapii par: cykl trybów, przerwa w kłótni, rozmowa o potrzebach.", dodatkowy: true },
+  { id: 6, tytul: "Sen", opis: "Wcześniejszy koniec dnia: dzienniczek snu, plan snu, lądowanie wieczorem, eksperyment i plan na trudne noce.", dodatkowy: true }
 ];
 
 /* Stare identyfikatory → nowe (żeby działały wcześniejsze linki i kody) */
@@ -32,6 +33,22 @@ function topN(entries, field, n = 3) {
   return Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, n).map(([k, v]) => `${k} (${v})`).join(", ");
 }
 const przedPo = (es, a, b, jedn = "") => `${avg(es.map(e => e.data[a])) ?? "–"}${jedn} → ${avg(es.map(e => e.data[b])) ?? "–"}${jedn}`;
+
+/* Sen: pomocnicze obliczenia czasu (godziny w formacie "HH:MM") */
+function senMin(t) { const m = /^(\d{1,2}):(\d{2})$/.exec(t || ""); return m ? +m[1] * 60 + +m[2] : null; }
+function senCzas(d) {
+  if (d.bez === "tak") return 0;
+  const a = senMin(d.zgaszenie), b = senMin(d.obudzenie);
+  if (a == null || b == null) return null;
+  const wLozku = (b - a + 1440) % 1440;
+  return Math.max(0, wLozku - (+d.zasypianie || 0) - (+d.pobudki || 0));
+}
+function senSrodek(d) {
+  const a = senMin(d.zgaszenie), t = senCzas(d);
+  if (a == null || !t) return null;
+  return (a + (+d.zasypianie || 0) - 1080 + 1440) % 1440 + t / 2;
+}
+function senH(m) { if (m == null || isNaN(m)) return "–"; m = Math.round(m); return `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")} min`; }
 
 const CWICZENIA = [
 /* ═════════════ ETAP 1 · POZNAJĘ SIEBIE ═════════════ */
@@ -868,5 +885,264 @@ const CWICZENIA = [
     { id: "ustalenia", t: "area", l: "Co ustaliliśmy?", c: "zd" },
     { id: "wysluchanie", t: "scale", l: "Na ile czułem(-am) się wysłuchany(-a)?", lo: "wcale", hi: "w pełni" }
   ],
-  podsumowanie: es => [`Rozmowy: ${es.length}, średnie poczucie wysłuchania: ${avg(es.map(e => e.data.wysluchanie)) ?? "–"}/10`] }
+  podsumowanie: es => [`Rozmowy: ${es.length}, średnie poczucie wysłuchania: ${avg(es.map(e => e.data.wysluchanie)) ?? "–"}/10`] },
+
+/* ═════════════ SEN · WCZEŚNIEJSZY KONIEC DNIA ═════════════ */
+{ id: "sen-dziennik", etap: 6, tytul: "Dzienniczek snu", krotko: "Kiedy skończyłem dzień, kiedy zasnąłem i wstałem, ile spałem i jak się czułem w ciągu dnia.", czas: "2–3 min", kiedy: "codziennie rano, w ciągu 15 minut od wstania",
+  opis: {
+    cel: "Dzienniczek pokazuje, jak naprawdę wygląda Twój sen: ile śpisz w tygodniu, a ile w weekend, jak bardzo przesuwa się pora snu i jak krótki sen wpływa na senność, nastrój i koncentrację. Bez tych danych trudno zaplanować zmianę i trudno zobaczyć postęp.",
+    kiedy: "Codziennie rano, najlepiej zaraz po porannej nagrodzie. W polu „Kiedy to było?” zostaw datę dzisiejszego poranka. Oceny dnia dotyczą wczorajszego dnia.",
+    kroki: ["Wieczór: wpisz, o której zadzwonił alarm „Koniec dnia” i czy udało się skończyć w ciągu 15 minut. Jeśli nie, zapisz, co Cię zatrzymało.", "Noc: o której położyłeś(-aś) się do łóżka i zgasiłeś(-aś) światło, ile mniej więcej trwało zasypianie i ile łącznie trwały pobudki.", "Rano: o której się obudziłeś(-aś) i wstałeś(-aś) z łóżka.", "Dodaj ostatnią kofeinę i ile minut światła dziennego złapałeś(-aś) rano.", "Oceń wczorajszy dzień: senność, nastrój i koncentrację."],
+    przyklad: "Alarm 2:45, skończyłem w 15 min: nie, zatrzymało mnie „jeszcze jedna misja”. Łóżko 4:10, światło 4:15, zasypianie 10 min, pobudki 0. Obudzenie 9:45, wstanie 9:55. Kofeina 18:00, światło rano 20 min. Senność 7/10, nastrój 5/10, koncentracja 4/10.",
+    wskazowki: ["Szacuj, nie patrz na zegarek w nocy. Liczy się ogólny obraz, nie minuty.", "Brakujący dzień to nie problem. Wypełnij następny.", "Po nocy z mniej niż 5 godzinami snu nie prowadź samochodu."]
+  },
+  pola: [
+    { id: "s1", t: "sec", l: "Wieczór" },
+    { id: "alarm", t: "time", l: "O której zadzwonił alarm „Koniec dnia”?" },
+    { id: "w15", t: "choice", l: "Czy skończyłem(-am) w ciągu 15 minut?", o: ["tak", "nie"] },
+    { id: "zatrzymalo", t: "text", l: "Co mnie zatrzymało dłużej?" },
+    { id: "s2", t: "sec", l: "Noc" },
+    { id: "lozko", t: "time", l: "O której położyłem(-am) się do łóżka?" },
+    { id: "zgaszenie", t: "time", l: "O której zgasiłem(-am) światło?" },
+    { id: "zasypianie", t: "num", l: "Ile trwało zasypianie?", jedn: "min", max: 600 },
+    { id: "pobudki", t: "num", l: "Ile łącznie trwały pobudki w nocy?", jedn: "min", max: 600 },
+    { id: "bez", t: "choice", l: "Nie spałem(-am) tej nocy wcale", o: ["tak"] },
+    { id: "s3", t: "sec", l: "Rano" },
+    { id: "obudzenie", t: "time", l: "O której się obudziłem(-am)?" },
+    { id: "wstanie", t: "time", l: "O której wstałem(-am) z łóżka?" },
+    { id: "kofeina", t: "time", l: "Ostatnia kofeina wczoraj (godzina)" },
+    { id: "swiatlo", t: "num", l: "Światło dzienne rano", jedn: "min", max: 600 },
+    { id: "s4", t: "sec", l: "Wczorajszy dzień", c: "zd" },
+    { id: "sennosc", t: "scale", l: "Senność", lo: "rześki(-a)", hi: "zasypiam w ciągu dnia" },
+    { id: "nastroj", t: "scale", l: "Nastrój", lo: "bardzo zły", hi: "świetny" },
+    { id: "koncentracja", t: "scale", l: "Koncentracja", lo: "żadna", hi: "pełna" },
+    { id: "drzemka", t: "text", l: "Drzemka (od–do)", h: "np. 14:00–14:20" }
+  ],
+  podsumowanie: es => {
+    const we = e => [0, 6].includes(new Date(e.when).getDay());
+    const sr = a => { a = a.filter(v => v != null); return a.length ? a.reduce((s, v) => s + v, 0) / a.length : null; };
+    const czasy = g => g.map(e => senCzas(e.data));
+    const wd = es.filter(e => !we(e)), wk = es.filter(we);
+    const mWd = sr(wd.map(e => senSrodek(e.data))), mWk = sr(wk.map(e => senSrodek(e.data)));
+    const t = czasy(es).filter(v => v != null);
+    const z15 = es.filter(e => e.data.w15), z15t = z15.filter(e => e.data.w15 === "tak");
+    return [
+      `Noce: ${es.length}, średni sen: ${senH(sr(t))}`,
+      `Dni robocze: ${senH(sr(czasy(wd)))} · weekend: ${senH(sr(czasy(wk)))}`,
+      `Noce poniżej 6 h: ${t.filter(v => v < 360).length}, bez snu: ${es.filter(e => e.data.bez === "tak").length}`,
+      `Różnica środka snu weekend – tydzień (społeczny jet lag): ${mWd != null && mWk != null ? senH(Math.abs(mWk - mWd)) : "–"}`,
+      `Koniec dnia w 15 min: ${z15t.length} z ${z15.length} wieczorów`,
+      `Średnio: senność ${avg(es.map(e => e.data.sennosc)) ?? "–"}/10, nastrój ${avg(es.map(e => e.data.nastroj)) ?? "–"}/10, koncentracja ${avg(es.map(e => e.data.koncentracja)) ?? "–"}/10`
+    ];
+  } },
+
+{ id: "sen-bilans", etap: 6, tytul: "Bilans: co daje mi noc", krotko: "Uczciwie: co zyskuję na późnych nocach, co tracę i czego tak naprawdę szukam w nocy.", czas: "10–15 min", kiedy: "raz, na początku pracy nad snem (najlepiej na sesji)", karta: true,
+  opis: {
+    cel: "Późne noce coś dają: spokój, czas tylko dla siebie, poczucie postępu, przyjemność. Dopóki tego nie nazwiesz, zmiana będzie walką z samym sobą. Bilans pokazuje obie strony i pomaga znaleźć sposób, żeby dostać to, czego szukasz w nocy, w innej porze dnia.",
+    kiedy: "Raz, na początku. Warto wrócić do bilansu, gdy motywacja spada.",
+    kroki: ["Zacznij od zalet zostawania w nocy. Bądź szczery(-a), nikt tego nie ocenia.", "Wypisz wady obecnego rytmu.", "Wypisz zalety i wady wcześniejszego kończenia dnia.", "Nazwij, czego tak naprawdę szukasz w nocy.", "Zastanów się, czy możesz dostać to samo w innej porze dnia.", "Oceń, jak ważna jest dla Ciebie zmiana i jak bardzo jesteś pewny(-a), że dasz radę."],
+    przyklad: "Zalety nocy: nikt nie przeszkadza, mogę skończyć projekt, czuję, że to mój czas. Wady: rano jestem nieprzytomny, w pracy robię błędy, w weekend przesypiam pół dnia. Szukam: spokoju i poczucia, że coś posuwam do przodu. Inna pora: sobotnie przedpołudnie, godzina rano przed pracą. Ważność 7/10, pewność 4/10.",
+    wskazowki: ["Nie musisz rezygnować z tego, co lubisz. Szukamy dla tego lepszej pory.", "Odpowiedź na pytanie „co musiałoby się stać, żeby pewność była o punkt wyższa?” często podpowiada pierwszy krok."]
+  },
+  pola: [
+    { id: "nazwa", t: "text", l: "Tytuł", h: "np. „Mój bilans – grudzień”" },
+    { id: "s1", t: "sec", l: "Zostaję w nocy, jak teraz" },
+    { id: "zz", t: "area", l: "Zalety" },
+    { id: "zw", t: "area", l: "Wady", c: "kr" },
+    { id: "s2", t: "sec", l: "Kończę dzień wcześniej", c: "zd" },
+    { id: "kz", t: "area", l: "Zalety", c: "zd" },
+    { id: "kw", t: "area", l: "Wady" },
+    { id: "s3", t: "sec", l: "Czego szukam w nocy" },
+    { id: "szukam", t: "area", l: "Czego tak naprawdę szukam w nocy?", h: "np. spokój, czas tylko dla siebie, poczucie postępu, stymulacja" },
+    { id: "inna", t: "area", l: "Czy mogę dostać to samo w innej porze dnia? Kiedy?", c: "zd" },
+    { id: "s4", t: "sec", l: "Gotowość" },
+    { id: "waznosc", t: "scale", l: "Jak ważne jest dla mnie, żeby spać więcej?", lo: "wcale", hi: "najważniejsze" },
+    { id: "dlaczego", t: "text", l: "Dlaczego tyle, a nie mniej?" },
+    { id: "pewnosc", t: "scale", l: "Jak bardzo jestem pewny(-a), że dam radę?", lo: "wcale", hi: "całkowicie" },
+    { id: "punkt", t: "text", l: "Co musiałoby się stać, żeby było o 1 punkt więcej?" },
+    { id: "za3", t: "area", l: "Za 3 miesiące chciałbym(-abym), żeby mój dzień wyglądał tak:", c: "zd" }
+  ] },
+
+{ id: "sen-plan", etap: 6, tytul: "Mój plan snu", krotko: "Kotwica (stała pora wstawania), obecny krok pory snu, cel, alarmy schodkowe i poranna nagroda.", czas: "15 min", kiedy: "na sesji; aktualizuj przy każdym nowym kroku", karta: true,
+  opis: {
+    cel: "Plan zbiera w jednym miejscu najważniejsze ustalenia: o której wstajesz (codziennie, także w weekend), o której kładziesz się na obecnym etapie, dokąd zmierzasz i jakie alarmy pomagają Ci skończyć dzień.",
+    kiedy: "Ustalamy go razem na sesji. Gdy przechodzisz do kolejnego kroku, zmień „obecną porę” i godziny alarmów.",
+    kroki: ["Kotwica: wpisz porę wstawania w dni robocze. W weekend najwyżej godzinę później.", "Cel snu: zwykle 7,5 godziny. Docelowa pora kładzenia się = kotwica minus cel snu minus 15 minut.", "Obecny krok: na początek obecna pora zasypiania minus 15 minut.", "Alarmy: 90, 60 i 30 minut przed obecną porą snu. Wpisz godziny i ustaw je w telefonie z tymi nazwami.", "Zaplanuj światło rano i poranną nagrodę."],
+    przyklad: "Kotwica 9:00, weekend do 10:00. Cel 7,5 h, docelowo kładę się o 1:15. Obecnie 3:45. Alarmy: 2:15 „Wybierz miejsce lądowania”, 2:45 „Koniec dnia”, 3:15 „Łazienka”. Światło: kawa na balkonie. Nagroda: 20 minut ulubionej gry rano.",
+    wskazowki: ["Kotwica obowiązuje także po złej nocy. To ona przestawia zegar biologiczny.", "Nie zaczynamy od północy. Zaczynamy od tego, co już umiesz, i idziemy po 15 minut.", "Alarm ma dzwonić, nie tylko wibrować."]
+  },
+  pola: [
+    { id: "nazwa", t: "text", l: "Tytuł", h: "np. „Plan od 22 grudnia”" },
+    { id: "s1", t: "sec", l: "Kotwica i cel", c: "zd" },
+    { id: "kotwica", t: "time", l: "Wstaję codziennie o (kotwica)", c: "zd" },
+    { id: "weekend", t: "time", l: "W weekend najpóźniej o" },
+    { id: "cel", t: "num", l: "Cel snu", jedn: "godz.", max: 12 },
+    { id: "docelowa", t: "time", l: "Docelowa pora kładzenia się" },
+    { id: "s2", t: "sec", l: "Obecny krok" },
+    { id: "obecna", t: "time", l: "Na tym etapie kładę się o" },
+    { id: "od", t: "text", l: "Od kiedy", h: "np. 22.12" },
+    { id: "s3", t: "sec", l: "Alarmy schodkowe" },
+    { id: "a90", t: "time", l: "−90 min: „Wybierz miejsce lądowania”" },
+    { id: "a60", t: "time", l: "−60 min: „Koniec dnia”" },
+    { id: "a30", t: "time", l: "−30 min: „Łazienka”" },
+    { id: "s4", t: "sec", l: "Rano", c: "zd" },
+    { id: "swiatlo", t: "text", l: "Gdzie i jak łapię 20–30 min światła dziennego?" },
+    { id: "nagroda", t: "text", l: "Moja poranna nagroda", c: "zd" },
+    { id: "przeszkody", t: "area", l: "Co może przeszkodzić i co wtedy zrobię?" }
+  ] },
+
+{ id: "sen-krok", etap: 6, tytul: "Krok przesunięcia snu", krotko: "Zapis każdego kroku: kładę się 15 minut wcześniej i sprawdzam, czy zasypiam.", czas: "2 min", kiedy: "co 3–4 dni, przy każdym nowym kroku",
+  opis: {
+    cel: "Porę snu przesuwamy małymi krokami, bo zegar biologiczny nie przestawia się skokowo. Każdy krok zapisujesz osobno, dzięki czemu widać, jak daleko już doszedłeś(-aś).",
+    kiedy: "Gdy przez większość nocy na obecnym kroku zasypiasz w ciągu ok. 20 minut, przesuń porę o 15 minut wcześniej i zapisz krok.",
+    kroki: ["Wpisz poprzednią i nową porę kładzenia się.", "Przesuń alarmy schodkowe o tyle samo.", "Po kilku dniach oceń, czy zasypiasz w ok. 20 minut.", "Jeśli nie zasypiasz, zostań na tym kroku dłużej i powiedz o tym na sesji."],
+    przyklad: "Z 3:45 na 3:30. Alarmy: 2:00, 2:30, 3:00. Po 4 dniach: zasypiam w ok. 15 minut, idę dalej.",
+    wskazowki: ["Jeśli po położeniu się nie zasypiasz przez ok. 20 minut, wstań na chwilę do przyciemnionego pokoju i wróć, gdy poczujesz senność.", "Cofnięcie się o krok to nie porażka, tylko dopasowanie tempa."]
+  },
+  pola: [
+    { id: "poprzednia", t: "time", l: "Poprzednia pora kładzenia się" },
+    { id: "nowa", t: "time", l: "Nowa pora kładzenia się", c: "zd" },
+    { id: "alarmy", t: "choice", l: "Alarmy przesunięte?", o: ["tak", "jeszcze nie"] },
+    { id: "zasypiam", t: "choice", l: "Po kilku dniach: czy zasypiam w ok. 20 minut?", o: ["tak, idę dalej", "częściowo", "nie, zostaję na tym kroku"] },
+    { id: "uwagi", t: "area", l: "Uwagi" }
+  ],
+  podsumowanie: es => { const s = [...es].sort((a, b) => a.when.localeCompare(b.when)); return [`Kroki: ${es.length}`, `Ostatnia pora kładzenia się: ${s.length ? s[s.length - 1].data.nowa || "–" : "–"}`]; } },
+
+{ id: "sen-ladowanie", etap: 6, tytul: "Wyjście z hiperfokusu", krotko: "Pięć pytań, zanim zacznę wieczorem coś wciągającego, i czy udało się wylądować na czas.", czas: "2 min przed + 1 min po", kiedy: "wieczorem, zanim zaczniesz grę, projekt, serial albo coś, co zwykle trzyma Cię do rana",
+  opis: {
+    cel: "Kiedy coś Cię wciąga, czas znika i trudno się oderwać. To sposób działania uwagi, a nie brak silnej woli. O 3:00 nie da się tego wyłączyć siłą woli, ale da się zaplanować lądowanie, zanim zaczniesz.",
+    kiedy: "Wieczorem, przed wciągającym zajęciem. Część „Po” uzupełnij rano.",
+    kroki: ["Zapisz, co chcesz zacząć.", "Sprawdź, czy to ma naturalny koniec (rozdział, poziom, odcinek).", "Oszacuj, ile Ci to zajmie, i pomnóż przez 2.", "Zastanów się, czy możesz to zrobić jutro rano albo w weekendowe przedpołudnie.", "Wybierz miejsce lądowania, jeśli nie skończysz.", "Rano zapisz, czy udało się wylądować o czasie."],
+    przyklad: "Chcę: nowy dodatek do gry. Naturalny koniec: misja ma ok. 40 minut. Realnie: 80 minut. Rano: nie, ale mogę w sobotę o 10. Lądowanie: po pierwszej misji zapisuję stan gry. Po: wylądowałem 20 minut po alarmie.",
+    wskazowki: ["Wieczorem wybieraj zajęcia z naturalnym końcem: odcinek, a nie serial; rozdział, a nie cały projekt.", "Pomocnicy z zewnątrz działają lepiej niż postanowienia: widoczny zegar, automatyczne wyłączenie komputera, wspólny start rytuału z partnerem(-ką)."]
+  },
+  pola: [
+    { id: "s1", t: "sec", l: "Przed" },
+    { id: "co", t: "text", l: "Co chcę zacząć?" },
+    { id: "koniec", t: "text", l: "Czy to ma naturalny koniec? Jaki?" },
+    { id: "ile", t: "text", l: "Ile realnie mi to zajmie? (mój szacunek × 2)" },
+    { id: "rano", t: "text", l: "Czy mogę to zrobić jutro rano lub w weekend zamiast teraz?", c: "zd" },
+    { id: "lad", t: "text", l: "Gdzie wyląduję, jeśli nie skończę?", c: "zd" },
+    { id: "pomoc", t: "chips", l: "Pomocnicy z zewnątrz na dziś", o: ["widoczny zegar lub timer", "automatyczne wyłączenie sprzętu", "wspólny start rytuału z partnerem(-ką)", "audiobook lub podcast z wyłącznikiem", "wyjście z pokoju po alarmie"] },
+    { id: "s2", t: "sec", l: "Po (rano)", c: "zd" },
+    { id: "wyladowalem", t: "choice", l: "Czy wylądowałem(-am) o czasie?", o: ["tak, przy alarmie", "z opóźnieniem do 30 min", "z dużym opóźnieniem", "nie"] },
+    { id: "wniosek", t: "area", l: "Co pomogło? Co zmienić następnym razem?", c: "zd" }
+  ],
+  podsumowanie: es => [`Zaplanowane lądowania: ${es.length}, o czasie lub do 30 min: ${es.filter(e => /^(tak|z opóźnieniem do)/.test(e.data.wyladowalem || "")).length}`] },
+
+{ id: "sen-notatka", etap: 6, tytul: "Notatka zatrzymania", krotko: "Gdzie skończyłem, jaki jest następny krok i kiedy do tego wrócę. Zapisane = bezpieczne.", czas: "1–2 min", kiedy: "wieczorem, po alarmie „Koniec dnia”",
+  opis: {
+    cel: "Niedokończone zadanie „ciągnie” i nie daje odejść od biurka. Kiedy zapiszesz, gdzie skończyłeś(-aś) i co zrobisz dalej, mózg może odpuścić: wątek nie ucieknie.",
+    kiedy: "Codziennie po alarmie „Koniec dnia”, w ciągu 5 minut.",
+    kroki: ["Zatrzymaj się w najbliższym sensownym miejscu.", "Oceń, jak bardzo ciągnie Cię, żeby skończyć.", "Zapisz, nad czym pracowałeś(-aś), gdzie skończyłeś(-aś) i jaki jest następny krok.", "Zapisz, kiedy do tego wrócisz.", "Oceń jeszcze raz, jak bardzo ciągnie. Zamknij sprzęt."],
+    przyklad: "Projekt aplikacji. Skończyłem na ekranie logowania, działa formularz. Następny krok: walidacja hasła. Wracam jutro o 9:00. Ciągnie przed: 8/10, po: 4/10.",
+    wskazowki: ["Notatka może być krótka. Trzy zdania wystarczą.", "Możesz też trzymać karteczki przy biurku. Ważne, żeby zapisać."]
+  },
+  pola: [
+    { id: "przed", t: "scale", l: "Jak bardzo ciągnie mnie, żeby skończyć (przed notatką)?", lo: "wcale", hi: "bardzo" },
+    { id: "co", t: "text", l: "Nad czym pracowałem(-am)?" },
+    { id: "gdzie", t: "area", l: "Gdzie skończyłem(-am)?" },
+    { id: "dalej", t: "text", l: "Następny krok", c: "zd" },
+    { id: "kiedy", t: "text", l: "Kiedy do tego wrócę?", c: "zd" },
+    { id: "po", t: "scale", l: "Jak bardzo ciągnie teraz (po notatce)?", lo: "wcale", hi: "bardzo" }
+  ],
+  podsumowanie: es => [`Notatki: ${es.length}`, `Jak bardzo ciągnęło: ${przedPo(es, "przed", "po", "/10")}`] },
+
+{ id: "sen-rytual", etap: 6, tytul: "Rytuał „Koniec dnia”", krotko: "Odhaczam kroki od alarmu do zgaszenia światła i sprawdzam, czy położyłem się o planowej porze.", czas: "1 min", kiedy: "wieczorem, w trakcie rytuału albo zaraz po",
+  opis: {
+    cel: "Rytuał to pas startowy do snu: stała kolejność kroków, która prowadzi od wciągającego zajęcia do łóżka. Powtarzany codziennie zaczyna działać automatycznie.",
+    kiedy: "Codziennie, od alarmu „Koniec dnia” (60 minut przed planowaną porą snu).",
+    kroki: ["Alarm: zatrzymujesz się w najbliższym sensownym miejscu, najpóźniej w 5 minut.", "Notatka zatrzymania.", "Sprzęt wyłączony, telefon ładuje się poza sypialnią.", "Coś spokojnego z naturalnym końcem, przy przyciemnionym świetle.", "Łazienka i rzeczy na rano.", "Do łóżka, światło gaśnie."],
+    przyklad: "Alarm 2:45. Notatka, laptop zamknięty 2:52. Prysznic i audiobook z wyłącznikiem na 30 minut. Łóżko 3:45, o planowej porze.",
+    wskazowki: ["Wyciszenie nie musi być nudne. Ważne, żeby miało koniec.", "Możesz zaczynać rytuał razem z partnerem(-ką)."]
+  },
+  pola: [
+    { id: "kroki", t: "chips", l: "Co zrobiłem(-am)?", o: ["zatrzymałem(-am) się w 5 min", "notatka zatrzymania", "sprzęt wyłączony, telefon poza sypialnią", "spokojne zajęcie, przyciemnione światło", "łazienka i rzeczy na rano", "światło zgaszone"] },
+    { id: "planowo", t: "choice", l: "Czy położyłem(-am) się o planowej porze?", o: ["tak", "do 30 min później", "później"] },
+    { id: "uwagi", t: "text", l: "Co pomogło albo przeszkodziło?" }
+  ],
+  podsumowanie: es => [`Wieczory z rytuałem: ${es.length}, o planowej porze: ${es.filter(e => e.data.planowo === "tak").length}`, `Średnio kroków: ${avg(es.map(e => arr(e.data.kroki).length)) ?? "–"} z 6`] },
+
+{ id: "sen-jesli", etap: 6, tytul: "Moje plany „jeśli–to”", krotko: "Decyzja podjęta wcześniej, a nie o 2:00 w nocy: konkretna sytuacja i konkretne działanie.", czas: "10 min", kiedy: "raz, na sesji; dopisuj nowe plany, gdy pojawią się nowe trudności", karta: true,
+  opis: {
+    cel: "Plan „jeśli–to” łączy sytuację z działaniem. W trudnym momencie nie trzeba się zastanawiać ani walczyć ze sobą, wystarczy wykonać plan. To jedna z najlepiej sprawdzonych metod na odkładanie snu.",
+    kiedy: "Ułóż plany na sesji i przeczytaj je na głos. Przypomnij je sobie wieczorem.",
+    kroki: ["Pierwszy plan dotyczy alarmu „Koniec dnia”.", "Drugi plan dotyczy myśli „jeszcze tylko jedno”.", "Trzeci plan wybierz sam(a), np. nowy pomysł wieczorem albo propozycja partnera(-ki).", "Zaznacz zmiany w otoczeniu, które wprowadzasz."],
+    przyklad: "Jeśli zadzwoni alarm „Koniec dnia”, to w ciągu 5 minut zapisuję notatkę i zamykam laptop. Jeśli pomyślę „jeszcze tylko jedno”, to mówię sobie „zapisane, wrócę jutro o 9” i wstaję od biurka.",
+    wskazowki: ["Im konkretniej, tym lepiej: kiedy, gdzie, co dokładnie zrobisz.", "Zmiana otoczenia działa lepiej niż silna wola."]
+  },
+  pola: [
+    { id: "nazwa", t: "text", l: "Tytuł", h: "np. „Moje plany na wieczór”" },
+    { id: "j1", t: "text", l: "Jeśli…", h: "zadzwoni alarm „Koniec dnia”" },
+    { id: "t1", t: "text", l: "…to", h: "w ciągu 5 minut zapisuję notatkę i zamykam laptop", c: "zd" },
+    { id: "j2", t: "text", l: "Jeśli…", h: "pomyślę „jeszcze tylko jedno”" },
+    { id: "t2", t: "text", l: "…to", c: "zd" },
+    { id: "j3", t: "text", l: "Jeśli…" },
+    { id: "t3", t: "text", l: "…to", c: "zd" },
+    { id: "otoczenie", t: "chips", l: "Zmiany w otoczeniu", o: ["telefon ładuje się poza sypialnią", "automatyczne wyłączanie komputera lub Wi-Fi", "blokada aplikacji wieczorem", "wieczorem tylko zajęcia z naturalnym końcem", "wciągające projekty rano lub w weekend"], inne: true }
+  ] },
+
+{ id: "sen-eksperyment", etap: 6, tytul: "Eksperyment: dwa tygodnie wyspania", krotko: "Sprawdzam w praktyce, co się zmienia, gdy przez 14 dni śpię co najmniej 7 godzin.", czas: "10 min na start + 10 min na koniec", kiedy: "po kilku tygodniach pracy nad snem, zaplanowany na sesji", karta: true,
+  opis: {
+    cel: "Myśli typu „i tak nie poczuję różnicy” albo „w nocy jestem najbardziej produktywny” podtrzymują późne noce. Zamiast o nich dyskutować, sprawdzasz je w praktyce: dwa tygodnie wyspania i porównanie z tym, co było wcześniej.",
+    kiedy: "Planujemy go razem. Średnie z dzienniczka snu znajdziesz w raporcie (wybierz okres 14 dni).",
+    kroki: ["Zapisz przekonanie i oceń, na ile w nie wierzysz.", "Zapisz, co przewidujesz.", "Przez 14 dni śpij co najmniej 7 godzin i trzymaj kotwicę. Wypełniaj dzienniczek snu.", "Przepisz średnie z 2 tygodni przed i z 2 tygodni eksperymentu.", "Zapisz, co się okazało, i oceń przekonanie jeszcze raz."],
+    przyklad: "Przekonanie: „Noc to jedyny czas, kiedy jestem produktywny” (80%). Przed: sen 5,6 h, koncentracja 4/10. Eksperyment: sen 7,3 h, koncentracja 7/10, projekt posunął się w sobotnie przedpołudnia. Wiara po: 35%.",
+    wskazowki: ["Nie ma nieudanych eksperymentów. Każdy wynik coś mówi i omówimy go na sesji."]
+  },
+  pola: [
+    { id: "nazwa", t: "text", l: "Tytuł", h: "np. „Eksperyment od 5 stycznia”" },
+    { id: "s1", t: "sec", l: "Na start" },
+    { id: "przekonanie", t: "area", l: "Przekonanie, które sprawdzam", c: "kr" },
+    { id: "wiara_przed", t: "pct", l: "Na ile w nie wierzę?" },
+    { id: "przewiduje", t: "area", l: "Co przewiduję?" },
+    { id: "s2", t: "sec", l: "Wyniki (średnie z dzienniczka)" },
+    { id: "sen_przed", t: "text", l: "Sen: 2 tygodnie przed / w eksperymencie", h: "np. 5,6 h / 7,3 h" },
+    { id: "sennosc", t: "text", l: "Senność: przed / w eksperymencie", h: "np. 7 / 4" },
+    { id: "nastroj", t: "text", l: "Nastrój: przed / w eksperymencie" },
+    { id: "koncentracja", t: "text", l: "Koncentracja: przed / w eksperymencie" },
+    { id: "s3", t: "sec", l: "Wnioski", c: "zd" },
+    { id: "wynik", t: "area", l: "Co się okazało?", c: "zd" },
+    { id: "wiara_po", t: "pct", l: "Na ile teraz wierzę w przekonanie?" },
+    { id: "wniosek", t: "area", l: "Co z tego wynika dla mnie na przyszłość?", c: "zd" }
+  ] },
+
+{ id: "sen-umowa", etap: 6, tytul: "Nasza umowa snu", krotko: "Wspólny plan pary: pora wstawania, godzina końca dnia, telefony i co mówimy na „jeszcze chwilę”.", czas: "20 min", kiedy: "raz, razem z partnerem(-ką), najlepiej na wspólnej sesji", karta: true,
+  opis: {
+    cel: "Kiedy obie osoby kładą się późno, łatwo się nawzajem podtrzymywać w „jeszcze chwilę”. Umowa zamienia to we wspólny plan. Nie chodzi o pilnowanie siebie nawzajem, tylko o grę do tej samej bramki.",
+    kiedy: "Raz, wspólnie. Wróćcie do niej po kilku tygodniach i poprawcie, co nie działa.",
+    kroki: ["Ustalcie wspólną porę wstawania w tygodniu i w weekend.", "Ustalcie „godzinę końca dnia”, czyli wspólny start rytuału.", "Wybierzcie, co robicie razem w czasie wyciszenia.", "Ustalcie, gdzie nocują telefony.", "Ustalcie zdanie na „jeszcze chwilę” i to, jak się wspieracie bez wyrzutów.", "Zaplanujcie coś przyjemnego na weekendowe poranki."],
+    przyklad: "Wstajemy o 8:30, w weekend do 9:30. Koniec dnia o 0:15. Wyciszenie: herbata i rozmowa o dniu. Telefony w kuchni. Na „jeszcze chwilę” mówimy: „nasza godzina”. Bez wyrzutów rano. Sobota: śniadanie na mieście.",
+    wskazowki: ["Każde z was odpowiada za siebie. Partner(-ka) jest sojusznikiem, a nie policją snu."]
+  },
+  pola: [
+    { id: "nazwa", t: "text", l: "Tytuł", h: "np. „Nasza umowa – grudzień”" },
+    { id: "wstajemy", t: "text", l: "Wspólna pora wstawania (tydzień / weekend)" },
+    { id: "koniec", t: "text", l: "Nasza „godzina końca dnia”" },
+    { id: "razem", t: "area", l: "Co robimy razem w czasie wyciszenia", c: "zd" },
+    { id: "telefony", t: "text", l: "Gdzie nocują telefony" },
+    { id: "zdanie", t: "text", l: "Co mówimy, gdy jedno z nas chce „jeszcze chwilę”", c: "zd" },
+    { id: "wsparcie", t: "area", l: "Jak się wspieramy, a czego nie robimy" },
+    { id: "poranki", t: "area", l: "Weekendowe poranki: co fajnego robimy po wstaniu", c: "zd" },
+    { id: "zyski", t: "area", l: "Co każde z nas zyska, gdy będziemy się wysypiać?" }
+  ] },
+
+{ id: "sen-trudne", etap: 6, tytul: "Plan na trudne noce", krotko: "Co robię po złej nocy, moje sygnały ostrzegawcze i plan na sytuacje wysokiego ryzyka.", czas: "20 min", kiedy: "pod koniec pracy nad snem (warto aktualizować)", karta: true,
+  opis: {
+    cel: "Pojedyncza późna noc to nie porażka. Ważne jest, co robisz następnego dnia. Plan pomaga szybko wrócić do rytmu po wyjeździe, nowym projekcie czy imprezie.",
+    kiedy: "Pod koniec pracy nad snem, najlepiej na sesji.",
+    kroki: ["Przeczytaj zasady po złej nocy (we wskazówkach).", "Wypisz swoje sygnały ostrzegawcze, czyli po czym poznasz, że wracasz do starego schematu.", "Dla każdej sytuacji wysokiego ryzyka zapisz, co zrobisz.", "Zapisz, co pomogło Ci najbardziej."],
+    przyklad: "Sygnały: alarmy wyłączam bez reakcji, w weekend śpię do 13. Nowy projekt: pracuję nad nim tylko do alarmu i w sobotę rano. Wyjazd: trzymam kotwicę +1 h. Najbardziej pomogło: notatka zatrzymania i telefon w kuchni.",
+    wskazowki: ["Po złej nocy wstań o stałej porze i nie odsypiaj do południa.", "Przy dużej senności zrób drzemkę do 30 minut przed 15:00.", "Kolejnego wieczoru połóż się o planowej porze, a nie wcześniej „na zapas”.", "Nie prowadź samochodu po nocy z mniej niż 5 godzinami snu."]
+  },
+  pola: [
+    { id: "nazwa", t: "text", l: "Tytuł", h: "np. „Mój plan – styczeń”" },
+    { id: "sygnaly", t: "area", l: "Moje sygnały ostrzegawcze", c: "kr" },
+    { id: "s1", t: "sec", l: "Sytuacje wysokiego ryzyka: co zrobię?" },
+    { id: "projekt", t: "area", l: "Nowy wciągający projekt lub gra" },
+    { id: "wyjazd", t: "area", l: "Wyjazd, święta, urlop" },
+    { id: "termin", t: "area", l: "Termin w pracy" },
+    { id: "impreza", t: "area", l: "Impreza, spotkanie do późna" },
+    { id: "pomoglo", t: "area", l: "Co mi najbardziej pomogło?", c: "zd" }
+  ] }
 ];
