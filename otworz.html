@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Otwieram aplikację</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:20px;padding:24px;text-align:center;background:#faf8f2;color:#3d3b36;font:18px/1.5 system-ui,sans-serif}p{margin:0;max-width:34ch}a{background:#e0e5d8;color:inherit;text-decoration:none;padding:22px 36px;border-radius:16px;font-size:22px}</style>
+</head><body>
+<p id="t">Nieznany link.</p>
+<a id="o" href="#" hidden>Otwórz</a>
+<p style="font-size:15px;color:#706c62">Potem możesz zamknąć tę kartę.</p>
+<script>
+// Tylko przekazuje dalej: #dysk albo #notatka-ID. Innych adresów nie otwiera.
+var o = document.getElementById('o'), t = document.getElementById('t'), h = location.hash;
+var n = /^#notatka-([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})$/.exec(h);
+if (n) { // iPad otwiera notatkę w aplikacji tylko po dotknięciu linku
+  t.textContent = 'Dotknij przycisku, żeby otworzyć notatkę w aplikacji.';
+  o.textContent = 'Otwórz w Notability'; o.href = 'https://notability.com/app/note/' + n[1]; o.hidden = false;
+} else if (h === '#dysk') {
+  t.textContent = 'Otwieram Dysk Google…';
+  o.textContent = 'Otwórz Dysk Google'; o.href = 'googledrive://'; o.hidden = false;
+  setTimeout(function () { location.href = 'googledrive://'; }, 150);
+}
+</script>
+</body></html>
