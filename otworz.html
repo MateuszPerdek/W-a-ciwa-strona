@@ -9,16 +9,17 @@
 <a id="o" href="#" hidden>Otwórz</a>
 <p style="font-size:15px;color:#706c62">Potem możesz zamknąć tę kartę.</p>
 <script>
-// Tylko przekazuje dalej: #dysk albo #notatka-ID. Innych adresów nie otwiera.
+// Tylko przekazuje dalej: #dysk, #notability albo #notatka-ID. Innych adresów nie otwiera.
 var o = document.getElementById('o'), t = document.getElementById('t'), h = location.hash;
 var n = /^#notatka-([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})$/.exec(h);
 if (n) { // iPad otwiera notatkę w aplikacji tylko po dotknięciu linku
   t.textContent = 'Dotknij przycisku, żeby otworzyć notatkę w aplikacji.';
   o.textContent = 'Otwórz w Notability'; o.href = 'https://notability.com/app/note/' + n[1]; o.hidden = false;
-} else if (h === '#dysk') {
-  t.textContent = 'Otwieram Dysk Google…';
-  o.textContent = 'Otwórz Dysk Google'; o.href = 'googledrive://'; o.hidden = false;
-  setTimeout(function () { location.href = 'googledrive://'; }, 150);
+} else if (h === '#dysk' || h === '#notability') {
+  var d = h === '#dysk', u = d ? 'googledrive://' : 'notability://', z = d ? 'Dysk Google' : 'Notability';
+  t.textContent = 'Otwieram ' + z + '…';
+  o.textContent = 'Otwórz ' + z; o.href = u; o.hidden = false;
+  setTimeout(function () { location.href = u; }, 150);
 }
 </script>
 </body></html>
